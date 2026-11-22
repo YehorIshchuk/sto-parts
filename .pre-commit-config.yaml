@@ -17,7 +17,7 @@ repos:
     rev: v0.8.4
     hooks:
       - id: ruff                 # лінтер (стиль, помилки, імпорти)
-        args: [--fix, --exit-non-zero-on-fix]
+        args: [--fix, --exit-non-zero-on-fix, --show-fixes]
 
   - repo: https://github.com/psf/black
     rev: 24.10.0

@@ -1,0 +1,22 @@
+
+========== КРОК 1: синтаксична помилка ==========
+     1	def reserve(stock, qty)
+     2	    return stock - qty
+[ERROR] Your pre-commit configuration is unstaged.
+`git add .pre-commit-config.yaml` to fix this.
+>>> РЕЗУЛЬТАТ: коміт ЗАБЛОКОВАНО (exit 1)
+
+========== КРОК 2: синтаксис коректний, але порушено стиль ==========
+     1	import os
+     2	def reserve( stock,qty ):
+     3	    return stock-qty
+[ERROR] Your pre-commit configuration is unstaged.
+`git add .pre-commit-config.yaml` to fix this.
+>>> РЕЗУЛЬТАТ: коміт ЗАБЛОКОВАНО (exit 1)
+
+========== КРОК 3: виправлений код ==========
+     1	def reserve(stock: int, qty: int) -> int:
+     2	    return stock - qty
+[ERROR] Your pre-commit configuration is unstaged.
+`git add .pre-commit-config.yaml` to fix this.
+>>> НЕОЧІКУВАНО: коміт заблоковано
