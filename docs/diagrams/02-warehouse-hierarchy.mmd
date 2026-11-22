@@ -1,0 +1,26 @@
+flowchart TB
+    C["Центральний склад<br/><i>CENTRAL</i>"]
+    R1["Регіональний склад Захід<br/><i>REGIONAL</i>"]
+    R2["Регіональний склад Південь<br/><i>REGIONAL</i>"]
+    R3["Регіональний склад Схід<br/><i>REGIONAL</i>"]
+    S1["Склад СТО Львів-1"]
+    S2["Склад СТО Луцьк-1"]
+    S3["Склад СТО Одеса-1"]
+    S4["Склад СТО Миколаїв-1"]
+    S5["Склад СТО Харків-1"]
+    S6["Склад СТО Дніпро-1"]
+
+    C --> R1 & R2 & R3
+    R1 --> S1 & S2
+    R2 --> S3 & S4
+    R3 --> S5 & S6
+
+    S1 -. "заявка: залишок < min_level" .-> R1
+    R1 -. "поповнення з центру" .-> C
+
+    classDef central fill:#1f4e79,color:#fff,stroke:#1f4e79
+    classDef regional fill:#9dc3e6,color:#111,stroke:#2e75b6
+    classDef station fill:#e2efda,color:#111,stroke:#548235
+    class C central
+    class R1,R2,R3 regional
+    class S1,S2,S3,S4,S5,S6 station

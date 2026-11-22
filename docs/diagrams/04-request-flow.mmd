@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor M as Механік СТО
+    participant LB as Nginx
+    participant API as FastAPI
+    participant R as Redis
+    participant DB as PostgreSQL
+
+    M->>LB: GET /api/v1/stock?part=BP-2040
+    LB->>API: проксування на вільний екземпляр
+    API->>R: GET stock:BP-2040
+    alt є в кеші
+        R-->>API: залишки по складах
+    else немає в кеші
+        API->>DB: SELECT ... рекурсивний CTE по ієрархії
+        DB-->>API: рядки
+        API->>R: SETEX stock:BP-2040 (TTL)
+    end
+    API-->>M: найближчий склад з наявністю

@@ -1,0 +1,54 @@
+erDiagram
+    WAREHOUSES ||--o{ WAREHOUSES : "parent_id"
+    WAREHOUSES ||--o| SERVICE_STATIONS : "має"
+    WAREHOUSES ||--o{ STOCK_ITEMS : "зберігає"
+    PARTS ||--o{ STOCK_ITEMS : "залишок"
+    WAREHOUSES ||--o{ TRANSFERS : "source_id"
+    WAREHOUSES ||--o{ TRANSFERS : "destination_id"
+    TRANSFERS ||--|{ TRANSFER_ITEMS : "містить"
+    PARTS ||--o{ TRANSFER_ITEMS : "позиція"
+
+    WAREHOUSES {
+        int id PK
+        string code UK
+        string name
+        enum level "central|regional|station"
+        int parent_id FK
+        bool is_active
+    }
+    SERVICE_STATIONS {
+        int id PK
+        string name
+        string city
+        string phone
+        int warehouse_id FK,UK
+    }
+    PARTS {
+        int id PK
+        string sku UK
+        string name
+        string brand
+        string category
+        decimal unit_price
+    }
+    STOCK_ITEMS {
+        int id PK
+        int warehouse_id FK
+        int part_id FK
+        int quantity "CHECK >= 0"
+        int reserved "CHECK <= quantity"
+        int min_level
+    }
+    TRANSFERS {
+        int id PK
+        int source_id FK
+        int destination_id FK
+        enum status "draft..received"
+        string comment
+    }
+    TRANSFER_ITEMS {
+        int id PK
+        int transfer_id FK
+        int part_id FK
+        int quantity "CHECK > 0"
+    }
