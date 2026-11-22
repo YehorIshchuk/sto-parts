@@ -1,0 +1,7 @@
+endpoint,scenario,rps,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms,errors
+tree,direct,670.34,74.54,75.78,93.84,150.47,0
+tree,nginx-1,618.10,80.74,80.94,106.96,151.19,0
+tree,nginx-3,704.98,74.25,69.26,145.34,215.08,0
+health,direct,2242.01,23.28,20.65,27.59,77.05,0
+health,nginx-1,2273.46,22.75,20.50,25.94,75.19,0
+health,nginx-3,2961.65,18.40,16.45,35.42,75.57,0

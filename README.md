@@ -4,7 +4,7 @@
 (центральний склад → регіональні склади → склади СТО).
 
 Стек: Python 3.12 · FastAPI · SQLAlchemy 2 (async) · PostgreSQL 16 · Alembic · Docker ·
-Ruff · Black · pre-commit. Далі в планах: Redis, Nginx, черга повідомлень.
+Ruff · Black · pre-commit · Nginx (балансування на 3 репліки).
 
 ![Архітектура](docs/diagrams/01-architecture.png)
 
@@ -22,7 +22,7 @@ sto-parts/
 │   └── main.py           #   точка входу FastAPI
 ├── migrations/           # Міграції Alembic
 ├── tests/                # Pytest
-├── config/nginx/         # Конфігурація балансувальника
+├── config/nginx/         # Nginx: nginx.conf + upstreams/ (алгоритми балансування)
 ├── docs/                 # Документація та схеми (Mermaid + PNG/SVG)
 ├── scripts/              # Seed-дані, демонстрація pre-commit
 ├── docker-compose.yml
@@ -36,8 +36,9 @@ sto-parts/
 ### Варіант A — Docker
 
 ```bash
-docker compose up --build        # PostgreSQL + міграції + API
-# http://localhost:8000/docs
+docker compose up --build        # PostgreSQL + міграції + 3 репліки API + Nginx
+curl localhost/api/v1/whoami     # яка репліка відповіла
+# Swagger: http://localhost/docs (через балансувальник) або http://localhost:8001/docs
 ```
 
 ### Варіант B — локально
@@ -73,3 +74,4 @@ bash scripts/precommit_demo.sh   # демонстрація блокування
 1. [Предметна область та обґрунтування](docs/01-domain.md)
 2. [Архітектура](docs/02-architecture.md)
 3. [Контроль якості коду](docs/03-code-quality.md)
+4. [ЛР6: балансування навантаження Nginx](docs/06-load-balancing.md)

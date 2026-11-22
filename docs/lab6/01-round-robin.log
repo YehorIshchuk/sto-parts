@@ -1,0 +1,31 @@
+>>> Алгоритм балансування: round_robin
+
+=== 18 послідовних запитів GET http://localhost/api/v1/whoami ===
+  1  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.004s
+  2  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.001s
+  3  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+  4  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+  5  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.002s
+  6  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+  7  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+  8  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.001s
+  9  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.003s
+ 10  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.002s
+ 11  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.002s
+ 12  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+ 13  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 14  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.001s
+ 15  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+ 16  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.002s
+ 17  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.001s
+ 18  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+
+Розподіл:
+    api-1  →   6
+    api-2  →   6
+    api-3  →   6
+
+Відповідь API (JSON) — кожна репліка рахує власні запити:
+{"instance_id":"api-1","hostname":"vm","pid":1925,"uptime_s":12.0,"requests_served":8}
+{"instance_id":"api-2","hostname":"vm","pid":1482,"uptime_s":71.8,"requests_served":1469}
+{"instance_id":"api-3","hostname":"vm","pid":1351,"uptime_s":78.3,"requests_served":1555}

@@ -1,0 +1,63 @@
+############ 1. Weighted Round Robin (weight 3:1:1) ############
+>>> Алгоритм балансування: weighted
+  1  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.002s
+  2  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.002s
+  3  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+  4  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+  5  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+  6  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+  7  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.002s
+  8  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+  9  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+ 10  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 11  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 12  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.001s
+ 13  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 14  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+ 15  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 16  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 17  HTTP 200  api-2   upstream=127.0.0.1:8002                    0.001s
+ 18  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.001s
+ 19  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+ 20  HTTP 200  api-1   upstream=127.0.0.1:8001                    0.002s
+Розподіл 20 запитів (очікуємо 12 : 4 : 4):
+    api-1  →  12
+    api-2  →   4
+    api-3  →   4
+
+############ 2. IP Hash (липкі сесії) ############
+>>> Алгоритм балансування: ip_hash
+  1  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+  2  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+  3  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+  4  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+  5  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+  6  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+  7  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+  8  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+  9  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.002s
+ 10  HTTP 200  api-3   upstream=127.0.0.1:8003                    0.001s
+Розподіл (один клієнт → завжди одна репліка):
+    api-3  →  10
+
+############ 3. Least Connections vs Round Robin ############
+Умова: api-1 повільна (+150 мс на кожен запит), 30 паралельних клієнтів, 900 запитів.
+api-1 up (:8001, latency=150ms)
+
+>>> Алгоритм балансування: round_robin
+    Failed requests:        0
+    Requests per second:    514.30 [#/sec] (mean)
+    Time per request:       58.331 [ms] (mean)
+  Розподіл за access-логом Nginx:
+    instance=api-1  →   300  (33.3%)
+    instance=api-2  →   300  (33.3%)
+    instance=api-3  →   300  (33.3%)
+
+>>> Алгоритм балансування: least_conn
+    Failed requests:        0
+    Requests per second:    1909.00 [#/sec] (mean)
+    Time per request:       15.715 [ms] (mean)
+  Розподіл за access-логом Nginx:
+    instance=api-1  →    21  ( 2.3%)
+    instance=api-2  →   390  (43.3%)
+    instance=api-3  →   489  (54.3%)

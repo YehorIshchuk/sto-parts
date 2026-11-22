@@ -1,0 +1,13 @@
+Running 20s test @ http://localhost/api/v1/health
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    22.75ms    9.12ms 106.35ms   95.34%
+    Req/Sec     1.14k   189.10     1.51k    85.75%
+  Latency Distribution
+     50%   20.50ms
+     75%   22.43ms
+     90%   25.94ms
+     99%   75.19ms
+  45518 requests in 20.02s, 13.98MB read
+Requests/sec:   2273.46
+Transfer/sec:    714.90KB

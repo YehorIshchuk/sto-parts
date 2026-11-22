@@ -1,0 +1,33 @@
+Розподіл CPU під навантаженням (wrk -t2 -c50, вікно 10 с, хост: 2 vCPU)
+
+## direct  /api/v1/warehouses/tree
+  uvicorn   0.95 ядра
+  postgres  0.23 ядра
+  nginx     0.00 ядра
+  wrk       0.02 ядра
+  РАЗОМ     1.20 з 2 ядер
+  нових сесій PostgreSQL: 1
+
+## direct  /api/v1/health
+  uvicorn   1.00 ядра
+  postgres  0.00 ядра
+  nginx     0.00 ядра
+  wrk       0.05 ядра
+  РАЗОМ     1.05 з 2 ядер
+  нових сесій PostgreSQL: 1
+
+## nginx-3  /api/v1/warehouses/tree
+  uvicorn   1.47 ядра
+  postgres  0.39 ядра
+  nginx     0.08 ядра
+  wrk       0.02 ядра
+  РАЗОМ     1.95 з 2 ядер
+  нових сесій PostgreSQL: 1
+
+## nginx-3  /api/v1/health
+  uvicorn   1.67 ядра
+  postgres  0.00 ядра
+  nginx     0.22 ядра
+  wrk       0.05 ядра
+  РАЗОМ     1.95 з 2 ядер
+  нових сесій PostgreSQL: 1

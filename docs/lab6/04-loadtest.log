@@ -1,0 +1,13 @@
+wrk: 2 потоки, 50 з'єднань, 20 с на сценарій; CPU: 2 ядер
+
+=== /api/v1/warehouses/tree ===
+  tree     direct   RPS=   670.34  avg=  74.54 ms  p50=  75.78  p99= 150.47  errors=0
+  tree     nginx-1  RPS=   618.10  avg=  80.74 ms  p50=  80.94  p99= 151.19  errors=0
+  tree     nginx-3  RPS=   704.98  avg=  74.25 ms  p50=  69.26  p99= 215.08  errors=0
+
+=== /api/v1/health ===
+  health   direct   RPS=  2242.01  avg=  23.28 ms  p50=  20.65  p99=  77.05  errors=0
+  health   nginx-1  RPS=  2273.46  avg=  22.75 ms  p50=  20.50  p99=  75.19  errors=0
+  health   nginx-3  RPS=  2961.65  avg=  18.40 ms  p50=  16.45  p99=  75.57  errors=0
+
+Збережено: /home/claude/sto-parts/docs/lab6/loadtest/results.csv

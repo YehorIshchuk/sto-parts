@@ -1,0 +1,20 @@
+flowchart TB
+    C["Клієнти — веб-панель, планшети СТО"]
+    N["<b>Nginx :80</b> — єдина точка входу<br/>upstream sto_api · zone 64k<br/>алгоритм: round_robin | least_conn | weighted | ip_hash<br/>health checks: max_fails=2 · fail_timeout=10s · proxy_next_upstream"]
+    A1["api-1<br/>INSTANCE_ID=api-1"]
+    A2["api-2<br/>INSTANCE_ID=api-2"]
+    A3["api-3<br/>INSTANCE_ID=api-3"]
+    DB[("PostgreSQL<br/>30 з'єднань у пулі кожної репліки")]
+
+    C -->|"HTTP запит / відповідь з X-Instance-Id"| N
+    N -->|proxy_pass| A1
+    N -->|proxy_pass| A2
+    N -->|proxy_pass| A3
+    A1 --> DB
+    A2 --> DB
+    A3 --> DB
+
+    classDef nginx fill:#e8eef7,stroke:#2a78d6,color:#0b0b0b
+    classDef api fill:#d6ecd2,stroke:#2e7d32,color:#0b0b0b
+    class N nginx
+    class A1,A2,A3 api

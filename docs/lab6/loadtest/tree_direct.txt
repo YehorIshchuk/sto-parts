@@ -1,0 +1,13 @@
+Running 20s test @ http://localhost:8001/api/v1/warehouses/tree
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    74.54ms   21.22ms 235.01ms   75.55%
+    Req/Sec   336.76     76.19   525.00     71.50%
+  Latency Distribution
+     50%   75.78ms
+     75%   85.69ms
+     90%   93.84ms
+     99%  150.47ms
+  13425 requests in 20.03s, 21.43MB read
+Requests/sec:    670.34
+Transfer/sec:      1.07MB
