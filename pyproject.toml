@@ -1,0 +1,41 @@
+[project]
+name = "sto-parts"
+version = "0.1.0"
+description = "Система обліку та розподілу запчастин для мережі СТО з ієрархією складів"
+requires-python = ">=3.12"
+
+# ---------- Ruff: лінтер + сортування імпортів ----------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (невикористані імпорти, невизначені імена)
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+    "SIM", # flake8-simplify
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "B008", # Depends(...) у дефолтних аргументах — стандартний патерн FastAPI
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+# ---------- Black: форматування ----------
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+extend-exclude = "migrations/versions"
+
+# ---------- Pytest ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
