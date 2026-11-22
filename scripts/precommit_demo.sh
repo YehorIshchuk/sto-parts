@@ -13,6 +13,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Робоче дерево не чисте — закомітьте або сховайте зміни (git stash) перед демо."
+    exit 1
+fi
+
 pre-commit install >/dev/null
 
 step "КРОК 1: синтаксична помилка"
@@ -53,7 +58,7 @@ if git commit -m "demo: clean code"; then
     echo ">>> РЕЗУЛЬТАТ: коміт ПРОЙШОВ"
     git log --oneline -1
     # Прибираємо демонстраційний коміт, щоб не засмічувати історію.
-    git reset -q --hard HEAD~1
+    git reset -q --soft HEAD~1
     echo ">>> (демо-коміт відкочено)"
 else
     echo ">>> НЕОЧІКУВАНО: коміт заблоковано"; exit 1
