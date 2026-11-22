@@ -5,6 +5,7 @@
 локально, у Docker та в кількох екземплярах за балансувальником.
 """
 
+import socket
 from functools import lru_cache
 
 from pydantic import Field, computed_field
@@ -25,6 +26,12 @@ class Settings(BaseSettings):
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
 
+    # Ідентифікатор репліки. Якщо не задано — hostname (у Docker це ID/ім'я контейнера).
+    instance_id: str = Field(default_factory=socket.gethostname)
+    # Лише для експериментів із балансуванням: штучна затримка кожної відповіді,
+    # що імітує повільнішу репліку. У продакшені — 0.
+    simulated_latency_ms: int = 0
+
     # --- PostgreSQL ---
     postgres_host: str = "localhost"
     postgres_port: int = 5432
@@ -32,10 +39,13 @@ class Settings(BaseSettings):
     postgres_password: str = "sto"
     postgres_db: str = "sto_parts"
 
-    # Пул з'єднань: важливо для високого навантаження, коли
-    # кілька екземплярів API працюють з однією БД.
-    db_pool_size: int = 10
-    db_max_overflow: int = 20
+    # Пул з'єднань. Сесія тримає з'єднання весь час обробки запиту, тому пул
+    # має покривати пікову кількість одночасних запитів на репліку. Overflow
+    # вимкнено: тимчасові з'єднання під навантаженням постійно відкриваються й
+    # закриваються (fork + автентифікація в PostgreSQL) — див. docs/06-load-balancing.md.
+    # Обмеження: репліки x (pool_size + max_overflow) < max_connections PostgreSQL.
+    db_pool_size: int = 30
+    db_max_overflow: int = 0
     db_echo: bool = False
 
     # --- Redis (кешування, наступні етапи) ---

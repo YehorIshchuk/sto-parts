@@ -1,12 +1,14 @@
 """Точка входу FastAPI-застосунку."""
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 from app.api.router import api_router
 from app.core.config import settings
+from app.core.instance import next_request_number
 from app.db.session import engine
 
 
@@ -25,6 +27,17 @@ def create_app() -> FastAPI:
         debug=settings.debug,
         lifespan=lifespan,
     )
+
+    @app.middleware("http")
+    async def tag_instance(request: Request, call_next):
+        # Кожна відповідь позначається ID репліки — так видно роботу балансувальника.
+        request.state.request_number = next_request_number()
+        if settings.simulated_latency_ms:
+            await asyncio.sleep(settings.simulated_latency_ms / 1000)
+        response = await call_next(request)
+        response.headers["X-Instance-Id"] = settings.instance_id
+        return response
+
     app.include_router(api_router, prefix=settings.api_v1_prefix)
     return app
 

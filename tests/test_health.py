@@ -48,3 +48,18 @@ def test_all_tables_registered():
         "transfer_items",
     }
     assert expected <= set(Base.metadata.tables)
+
+
+async def test_instance_header_and_whoami(client: AsyncClient):
+    first = await client.get("/api/v1/whoami")
+    second = await client.get("/api/v1/whoami")
+    assert first.status_code == 200
+    body = first.json()
+    assert first.headers["X-Instance-Id"] == body["instance_id"]
+    assert second.json()["requests_served"] > body["requests_served"]
+
+
+async def test_warehouse_tree_empty(client: AsyncClient):
+    response = await client.get("/api/v1/warehouses/tree")
+    assert response.status_code == 200
+    assert response.json() == []
