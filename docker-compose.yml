@@ -1,6 +1,28 @@
-# Етап 1: API + PostgreSQL.
-# Redis та Nginx описані, але вмикаються профілем `full` (наступні лабораторні):
-#   docker compose --profile full up --scale api=3
+# STO Parts Network — 3 репліки API за балансувальником Nginx.
+#
+#   docker compose up --build -d
+#   curl -s localhost/api/v1/whoami          # через балансувальник
+#
+# Алгоритм балансування: LB_ALGO=round_robin | least_conn | weighted | ip_hash
+#   LB_ALGO=least_conn docker compose up -d --force-recreate nginx
+
+x-api: &api
+  build: .
+  env_file: .env.example
+  environment: &api-env
+    POSTGRES_HOST: db
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD", "python", "-c",
+           "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+    interval: 5s
+    timeout: 2s
+    retries: 3
+  restart: unless-stopped
+
 services:
   db:
     image: postgres:16-alpine
@@ -8,6 +30,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-sto}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sto}
       POSTGRES_DB: ${POSTGRES_DB:-sto_parts}
+      # Більше з'єднань: 3 репліки x (pool_size + max_overflow).
+    command: ["postgres", "-c", "max_connections=200"]
     ports:
       - "5432:5432"
     volumes:
@@ -20,7 +44,7 @@ services:
 
   migrate:
     build: .
-    command: alembic upgrade head
+    command: sh -c "alembic upgrade head && python -m scripts.seed"
     env_file: .env.example
     environment:
       POSTGRES_HOST: db
@@ -28,31 +52,51 @@ services:
       db:
         condition: service_healthy
 
-  api:
-    build: .
-    env_file: .env.example
+  # --- Репліки бекенду (однаковий образ, різні INSTANCE_ID) ---
+  api-1:
+    <<: *api
+    hostname: api-1
     environment:
-      POSTGRES_HOST: db
-      REDIS_URL: redis://redis:6379/0
+      <<: *api-env
+      INSTANCE_ID: api-1
+      # Для експерименту з least_conn: API1_LATENCY_MS=150 docker compose up -d api-1
+      SIMULATED_LATENCY_MS: ${API1_LATENCY_MS:-0}
     ports:
-      - "8000:8000"
+      - "8001:8000"   # прямий доступ лише для порівняльного навантажувального тесту
+
+  api-2:
+    <<: *api
+    hostname: api-2
+    environment:
+      <<: *api-env
+      INSTANCE_ID: api-2
+
+  api-3:
+    <<: *api
+    hostname: api-3
+    environment:
+      <<: *api-env
+      INSTANCE_ID: api-3
+
+  # --- Балансувальник — єдина точка входу ---
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./config/nginx/upstreams/${LB_ALGO:-round_robin}.conf:/etc/nginx/upstream.conf:ro
+    ports:
+      - "80:80"
     depends_on:
-      migrate:
-        condition: service_completed_successfully
+      api-1:
+        condition: service_healthy
+      api-2:
+        condition: service_healthy
+      api-3:
+        condition: service_healthy
 
   redis:
     image: redis:7-alpine
     profiles: ["full"]
-
-  nginx:
-    image: nginx:1.27-alpine
-    profiles: ["full"]
-    volumes:
-      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    ports:
-      - "80:80"
-    depends_on:
-      - api
 
 volumes:
   pgdata:
