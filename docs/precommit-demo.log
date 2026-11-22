@@ -2,21 +2,105 @@
 ========== КРОК 1: синтаксична помилка ==========
      1	def reserve(stock, qty)
      2	    return stock - qty
-[ERROR] Your pre-commit configuration is unstaged.
-`git add .pre-commit-config.yaml` to fix this.
+check python ast.........................................................Failed
+- hook id: check-ast
+- exit code: 1
+
+app/services/demo_check.py: failed parsing with CPython 3.13.18:
+
+    Traceback (most recent call last):
+      File "~/.cache/pre-commit/.../py_env-python3.13/lib/python3.13/site-packages/pre_commit_hooks/check_ast.py", line 21, in main
+        ast.parse(f.read(), filename=filename)
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/usr/local/lib/python3.13/ast.py", line 50, in parse
+        return compile(source, filename, mode, flags,
+                       _feature_version=feature_version, optimize=optimize)
+      File "app/services/demo_check.py", line 1
+        def reserve(stock, qty)
+                               ^
+    SyntaxError: expected ':'
+
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+detect private key.......................................................Passed
+ruff.....................................................................Failed
+- hook id: ruff
+- exit code: 1
+
+app/services/demo_check.py:1:24: SyntaxError: Expected ':', found newline
+  |
+1 | def reserve(stock, qty)
+  |                        ^
+2 |     return stock - qty
+  |
+
+Found 1 error.
+
+black....................................................................Failed
+- hook id: black
+- exit code: 123
+
+error: cannot format app/services/demo_check.py: Cannot parse for target version Python 3.12: 1:23: def reserve(stock, qty)
+
+Oh no! 💥 💔 💥
+1 file failed to reformat.
+
 >>> РЕЗУЛЬТАТ: коміт ЗАБЛОКОВАНО (exit 1)
 
 ========== КРОК 2: синтаксис коректний, але порушено стиль ==========
      1	import os
      2	def reserve( stock,qty ):
      3	    return stock-qty
-[ERROR] Your pre-commit configuration is unstaged.
-`git add .pre-commit-config.yaml` to fix this.
+check python ast.........................................................Passed
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+detect private key.......................................................Passed
+ruff.....................................................................Failed
+- hook id: ruff
+- exit code: 1
+- files were modified by this hook
+
+Fixed 1 error:
+- app/services/demo_check.py:
+    1 × F401 (unused-import)
+
+Found 1 error (1 fixed, 0 remaining).
+
+black....................................................................Failed
+- hook id: black
+- files were modified by this hook
+
+reformatted app/services/demo_check.py
+
+All done! ✨ 🍰 ✨
+1 file reformatted.
+
 >>> РЕЗУЛЬТАТ: коміт ЗАБЛОКОВАНО (exit 1)
 
 ========== КРОК 3: виправлений код ==========
      1	def reserve(stock: int, qty: int) -> int:
      2	    return stock - qty
-[ERROR] Your pre-commit configuration is unstaged.
-`git add .pre-commit-config.yaml` to fix this.
->>> НЕОЧІКУВАНО: коміт заблоковано
+check python ast.........................................................Passed
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+detect private key.......................................................Passed
+ruff.....................................................................Passed
+black....................................................................Passed
+[main 5f674f2] demo: clean code
+ 1 file changed, 2 insertions(+)
+ create mode 100644 app/services/demo_check.py
+>>> РЕЗУЛЬТАТ: коміт ПРОЙШОВ
+5f674f2 demo: clean code
+>>> (демо-коміт відкочено)
