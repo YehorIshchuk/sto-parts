@@ -48,7 +48,7 @@ run() {   # $1 = сценарій, $2 = базовий URL, $3 = шлях
         "$tag" "$name" "$rps" "$avg" "$p50" "$p99" "$errors"
 }
 
-echo "wrk: $THREADS потоки, $CONNS з'єднань, ${DURATION} с на сценарій; CPU: $(nproc) ядер"
+echo "wrk: $THREADS потоки, $CONNS з'єднань, ${DURATION} с на сценарій; CPU клієнта: $(getconf _NPROCESSORS_ONLN) ядер"
 for path in /api/v1/warehouses/tree /api/v1/health; do
     echo
     echo "=== $path ==="
