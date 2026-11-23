@@ -1,7 +1,9 @@
 """Асинхронне підключення до PostgreSQL (SQLAlchemy 2.x + asyncpg)."""
 
 from collections.abc import AsyncIterator
+from contextvars import ContextVar
 
+from sqlalchemy import event
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -25,6 +27,19 @@ def build_engine(url: str | None = None) -> AsyncEngine:
 
 
 engine: AsyncEngine = build_engine()
+
+# Кількість SQL-запитів у межах поточного HTTP-запиту (заголовок X-DB-Queries).
+# Дешевий інструмент спостереження: одразу видно проблему N+1.
+db_query_count: ContextVar[list[int] | None] = ContextVar("db_query_count", default=None)
+
+
+@event.listens_for(engine.sync_engine, "before_cursor_execute")
+def _count_query(*_args) -> None:
+    counter = db_query_count.get()
+    if counter is not None:
+        counter[0] += 1
+
+
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False, autoflush=False)
 
 

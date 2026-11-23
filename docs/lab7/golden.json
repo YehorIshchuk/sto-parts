@@ -1,0 +1,1198 @@
+{
+"/api/v1/parts/P-002653/availability?station_id=39&limit=20": [
+200,
+"25038ac1886b6389e732707fbc133396308a2b1adca60064ccd1c3cadce343d1"
+],
+"/api/v1/parts/P-000396/availability?station_id=19&limit=50": [
+200,
+"9f250d702ea5587567590037d2cd985e0c7efbc99f6d79db8f0cd078e5dc682b"
+],
+"/api/v1/parts/P-000772/availability?station_id=94&limit=50": [
+200,
+"6934c266cbd10ca32681bd008f903e25cb10fb6094118aaa63ab49798cfc2b8d"
+],
+"/api/v1/parts/P-000476/availability?station_id=130&limit=5": [
+200,
+"366a1375fdccba2a23bd44570d2e29a1d66e06470cb3203d7c0c24d732f91147"
+],
+"/api/v1/parts/P-000308/availability?station_id=23&limit=20": [
+200,
+"46182f0aab33b5ce70ec700df5cdffb8d00bcd48a0263b45dd96c5f4a68e0b27"
+],
+"/api/v1/parts/P-003426/availability?station_id=18&limit=5": [
+200,
+"4aa4cd7d0410572ec7fe2cf916d1fbc33537f266988560348f1d593b75ae41cc"
+],
+"/api/v1/parts/P-000744/availability?station_id=142&limit=20": [
+200,
+"956eabcb6aa63e64d1ef8a80842ac89c3336951209f6ece8d15aaef610f76764"
+],
+"/api/v1/parts/P-000485/availability?station_id=145&limit=5": [
+200,
+"809ab5f2bac88f5d8b5904eb90b16b41c829b34d1f38539d2c1c60d53789e2ef"
+],
+"/api/v1/parts/P-001829/availability?station_id=162&limit=50": [
+200,
+"35718cba502ef40939fe31ae607a235d6f8ded0b90c04fc17e14437dda7b0b8d"
+],
+"/api/v1/parts/P-004776/availability?station_id=16&limit=50": [
+200,
+"d64c82efb05e0f86b7b5672b6616cddcea7acf18a789d717f96ddbd7b438ab32"
+],
+"/api/v1/parts/P-004797/availability?station_id=102&limit=5": [
+200,
+"792c7d2e68b04b3cf8a03bdec034a95c22fc0c0a73a420049ca55ba6d5fa6de8"
+],
+"/api/v1/parts/P-001812/availability?station_id=12&limit=50": [
+200,
+"9daad49f1d6087dd35fa4711aeac4b364532ed4e287622981a609f30ef46cb2c"
+],
+"/api/v1/parts/P-001091/availability?station_id=75&limit=20": [
+200,
+"4a8aca489ccf6fa57a37a3ee7530333e67d6a585a466a208e6b054c9e5628491"
+],
+"/api/v1/parts/P-001182/availability?station_id=139&limit=5": [
+200,
+"4f034d52495954de78aab9766d5b6f4ef696075e96b33a440b1e640a25090d13"
+],
+"/api/v1/parts/P-004677/availability?station_id=79&limit=50": [
+200,
+"aa3dea5de8d788414d7b22ac302998cb0276e4b66b143dc2b38cdaf8c5a30f75"
+],
+"/api/v1/parts/P-001481/availability?station_id=27&limit=50": [
+200,
+"bb2f2b8294151e0d908375d0a34c15f5b18eed691db3707e053a5a8605b94eaa"
+],
+"/api/v1/parts/P-004680/availability?station_id=164&limit=5": [
+200,
+"59a6fd40f1e882cddef04dc830cdf946d52553083ce6acaf97d1c13033e37c96"
+],
+"/api/v1/parts/P-003051/availability?station_id=25&limit=50": [
+200,
+"42aaa6810f6fb198fef044d5b0a263e9a078120a902468bf0fe678cc8cbc86bf"
+],
+"/api/v1/parts/P-000515/availability?station_id=145&limit=5": [
+200,
+"fa655d20b32aefc8f56b19b84f68de0e2ce92feaf2c4f56de7a6a1f675ef5807"
+],
+"/api/v1/parts/P-001688/availability?station_id=128&limit=50": [
+200,
+"32f260153cbf4ab4e7c925d9d3f7ce39ac16d80d5011b9c6047364b0063dacec"
+],
+"/api/v1/parts/P-004356/availability?station_id=110&limit=20": [
+200,
+"f7d2622cb2f72a021f424f4d75851219202cf01521a3ac4b1415afed019cf906"
+],
+"/api/v1/parts/P-003815/availability?station_id=150&limit=20": [
+200,
+"a926d2f61ce11bdf1538e4936912f217585fb4acb2139b8dec4895ae3c034086"
+],
+"/api/v1/parts/P-002963/availability?station_id=77&limit=5": [
+200,
+"e7f9987ee9a8ddfd55b7c03dd9c9834f8600c1cbd626ebb9e7ac950b8068ad91"
+],
+"/api/v1/parts/P-001473/availability?station_id=179&limit=5": [
+200,
+"29ef10ceca4f2aaf0b182391692fd3bb050de0664504fbf056dd8d8b7a7a9357"
+],
+"/api/v1/parts/P-000671/availability?station_id=148&limit=20": [
+200,
+"bf2e047b3338344b2eb3782ca78d7121c6198840822d2d276431c7ae2d818481"
+],
+"/api/v1/parts/P-004303/availability?station_id=127&limit=20": [
+200,
+"26b12c3890a20f977b7da0099457dde4247fbc0fa7037077efc75c7256f06230"
+],
+"/api/v1/parts/P-003677/availability?station_id=74&limit=50": [
+200,
+"de49368815185d66112359ed9016f9bde65d703926df6edab44a0ffe8770fbad"
+],
+"/api/v1/parts/P-000600/availability?station_id=31&limit=50": [
+200,
+"8d0ef9fada9c89d81458a3b9c24bddf7c0e1fff9c32b173b0fed19876c9027a3"
+],
+"/api/v1/parts/P-003426/availability?station_id=43&limit=20": [
+200,
+"ac45943911c121b66b8e75ec312e8bc4d1bb90f51d1f247b4a93206a8c63f055"
+],
+"/api/v1/parts/P-001246/availability?station_id=126&limit=20": [
+200,
+"6b69608a50a3b0fde4ca79c7c7b7c1d5439c324b71d59cbd0ec703a4a487cf7d"
+],
+"/api/v1/parts/P-000322/availability?station_id=172&limit=5": [
+200,
+"e59d7c07acc0164620cd461dda3eec6a756650a01a209ca0286232ef016d9a14"
+],
+"/api/v1/parts/P-004572/availability?station_id=147&limit=20": [
+200,
+"74130144f16f5e6d63a9d2843655bbaa27ad100f46481d3bf77dd475f1378955"
+],
+"/api/v1/parts/P-002787/availability?station_id=178&limit=20": [
+200,
+"d3b8c260ec664796a9041304f678dd82d9707b77849dece20ca1cc49706abd50"
+],
+"/api/v1/parts/P-004870/availability?station_id=128&limit=50": [
+200,
+"e2cfdc87166c97cff667de17b4c35a6132939ee92e470e3323abf8e4a2422c8c"
+],
+"/api/v1/parts/P-003738/availability?station_id=18&limit=5": [
+200,
+"83f93e5420cfad0a37cbc9a69f695a741f15d163cd84b073575bb0f92bf52081"
+],
+"/api/v1/parts/P-002212/availability?station_id=122&limit=50": [
+200,
+"887512e95e21df311b8a05b2b8e0d35d2b2e07da45b9d196059cf60cc37b94c3"
+],
+"/api/v1/parts/P-000533/availability?station_id=16&limit=50": [
+200,
+"a5464cb57ebb97ac94e7001d68fda1e64f806f0b2d01746b02b02d93395fcae4"
+],
+"/api/v1/parts/P-002537/availability?station_id=166&limit=50": [
+200,
+"7cba5c7b7ddffdccf77c9b21befcd86e198e1d6c330d54ed5a968d3130a42656"
+],
+"/api/v1/parts/P-003651/availability?station_id=73&limit=50": [
+200,
+"489cf70648c05483538c90920c169ae9a803c29c62dab74bf420075b935d4785"
+],
+"/api/v1/parts/P-003161/availability?station_id=172&limit=20": [
+200,
+"df34fe4a2cd3a68cc93215c44033cb1bc930ec2dfb6f9e13b6a7ed6b5718d2d8"
+],
+"/api/v1/parts/P-000185/availability?station_id=119&limit=20": [
+200,
+"5419cc35f620ddd9c4be185b90faf61ef43fa762fa6177ab068d8bdaea68e1c1"
+],
+"/api/v1/parts/P-001377/availability?station_id=157&limit=5": [
+200,
+"29a9b52ce853eee8238cb891935981c313c6a4e9f209449a3d3a48be0fd3b30f"
+],
+"/api/v1/parts/P-004045/availability?station_id=16&limit=5": [
+200,
+"680a62fd5af823ed0adb01501156eed04e66e3a8e703ad045c175fa7acffac1a"
+],
+"/api/v1/parts/P-002355/availability?station_id=34&limit=50": [
+200,
+"e95b07e1f127a625e3766cbaa59a2997c5be81c80aa0a06ab33209afc34e350f"
+],
+"/api/v1/parts/P-002029/availability?station_id=102&limit=20": [
+200,
+"412b0f5cf045b3ce9df062c8c4d58b038d7b460d99dcd3805da6cd51b7fbc08a"
+],
+"/api/v1/parts/P-004068/availability?station_id=21&limit=5": [
+200,
+"bd9e7cd498dff97efd50634425460b3d0c35606f555d0da55418aab7512b1a54"
+],
+"/api/v1/parts/P-003680/availability?station_id=103&limit=50": [
+200,
+"fb96d319d8e8d7e07fd8d1e3e54320d2216982d1da0eaef86ac0d2befa5166ce"
+],
+"/api/v1/parts/P-002277/availability?station_id=36&limit=20": [
+200,
+"33de86a539c5b42096796966afd43be6709dabbba91c400c14f9a2162629719e"
+],
+"/api/v1/parts/P-004508/availability?station_id=72&limit=50": [
+200,
+"e00cd784965e99a1e2f5c16652671ddca015dc03e3f532265467f9a661c6f89b"
+],
+"/api/v1/parts/P-003403/availability?station_id=92&limit=50": [
+200,
+"7dcf9f3a3c78671f661c90490fec96d5f578a2d6b78ade28f999bf873ee6816e"
+],
+"/api/v1/parts/P-003117/availability?station_id=60&limit=5": [
+200,
+"c5ad167d0ce71d80d0023cbc367f7569c6144d43ee4f6ec9e496cc0b8674af6c"
+],
+"/api/v1/parts/P-000680/availability?station_id=46&limit=5": [
+200,
+"237de2005ad90be2d12fc93bad10abc5fbf89153337a001fc8c959b6004daf9f"
+],
+"/api/v1/parts/P-001901/availability?station_id=169&limit=5": [
+200,
+"266cf49af62c2c4d59606159fb69adb1eb15ff0ca8885df9d0c82eafb90662b4"
+],
+"/api/v1/parts/P-000099/availability?station_id=125&limit=50": [
+200,
+"b6f6253654d114615b89a487f41cee5ad7f97c752f584371534eb08c22f901d5"
+],
+"/api/v1/parts/P-001494/availability?station_id=68&limit=20": [
+200,
+"bc68ada3c9cde6ee0a6adaf3a6a5520b0c7b5f3fb97231deefa453cdbc9416f8"
+],
+"/api/v1/parts/P-000034/availability?station_id=38&limit=20": [
+200,
+"f5f446a9db365ccd6ad279516daefd2c93e9d0e2953ac73e723ca545ef7c59ba"
+],
+"/api/v1/parts/P-004380/availability?station_id=95&limit=50": [
+200,
+"f22a6d4b0cf654a40ec7bcf779749af873d1490e222559634ea6e2c760370981"
+],
+"/api/v1/parts/P-004640/availability?station_id=82&limit=5": [
+200,
+"13f7608c4513c1f80914b2a9b9eb3974da345662eb8a40492d414cc8658fd553"
+],
+"/api/v1/parts/P-004223/availability?station_id=159&limit=50": [
+200,
+"e5b1ee58ee2a0ede33b2ff15ca8b16b4ad87fbc671d188cd114b0dbaa451cd32"
+],
+"/api/v1/parts/P-000443/availability?station_id=117&limit=50": [
+200,
+"7bef3d32a3c38f7a6b8f22cf38f00081d6eaf5a595e1238959f4e7ec9ea11226"
+],
+"/api/v1/parts/P-004582/availability?station_id=101&limit=20": [
+200,
+"13033e1e94ff77583909a34aa3cc9e788276e593194a2fcd0a5fb2cd046b076b"
+],
+"/api/v1/parts/P-003269/availability?station_id=101&limit=5": [
+200,
+"99cdc49520b1e6249b652a8cf4fc8ad6f2ebc57568e36b72a7ea6730c8bb4740"
+],
+"/api/v1/parts/P-003945/availability?station_id=163&limit=20": [
+200,
+"ef687753818a44ad0e5b031a19ae4858b7eb4ca40ad8a8d9abe52d981b1f8aaa"
+],
+"/api/v1/parts/P-000510/availability?station_id=49&limit=5": [
+200,
+"ffa086551b4e0cb704a71f28054585ed7ad1e122427b5776bda374227ba50d41"
+],
+"/api/v1/parts/P-001711/availability?station_id=113&limit=5": [
+200,
+"93cddee710bcf409dc4d11e5db3f18486820e95cab144324044e1dee0bc7884b"
+],
+"/api/v1/parts/P-000901/availability?station_id=88&limit=50": [
+200,
+"6324605249647c698257b7d62d1d6c836398655ed8200149a12b0b82b290f77d"
+],
+"/api/v1/parts/P-000431/availability?station_id=27&limit=5": [
+200,
+"7b679415dbcb34ba795bf4767994033cc38cc4632babdb57b38e12ef28064131"
+],
+"/api/v1/parts/P-004644/availability?station_id=39&limit=50": [
+200,
+"5ac2e3c13a193ccb22531314ea3bec1930f8e6c9d57741fd996545da550fc02d"
+],
+"/api/v1/parts/P-000832/availability?station_id=94&limit=50": [
+200,
+"50d13d4dcaa0477cf5213e2299bc859ec40145424d7a8df0853fc59f0b04c0d9"
+],
+"/api/v1/parts/P-000209/availability?station_id=19&limit=5": [
+200,
+"1790b6a7d381b5d12743e119f1ac3914a64d634173832be040c1d7783ae20814"
+],
+"/api/v1/parts/P-003083/availability?station_id=39&limit=50": [
+200,
+"d0e6b21a701ffa7f68ddab461cc21d64a7fd8286ed684319b428a61621bc5391"
+],
+"/api/v1/parts/P-002067/availability?station_id=89&limit=50": [
+200,
+"3e27e5d701a8da7ba7fad42ea5b18834a1b04a49d390f9b1f9103f74250689ac"
+],
+"/api/v1/parts/P-002984/availability?station_id=122&limit=5": [
+200,
+"ba96f27437d8f4784b043c054b93d5296e605c49415981aacd8c57d98a2d5ba1"
+],
+"/api/v1/parts/P-000945/availability?station_id=125&limit=20": [
+200,
+"2a433a8c27d4d6c98e201fa7611dcef86a3a5f376aab72a2a2dfc199d2fc77fe"
+],
+"/api/v1/parts/P-003936/availability?station_id=124&limit=20": [
+200,
+"f75c0ea932555cf8c5ba7da0ea15c66b9878020a8d0b6a34a193f210fdc172be"
+],
+"/api/v1/parts/P-000704/availability?station_id=37&limit=5": [
+200,
+"c7fd8255e4682e010fa3566129a8fc876ea0bcd69715626695c79d787c362275"
+],
+"/api/v1/parts/P-002807/availability?station_id=190&limit=20": [
+200,
+"cd6a62bf630ebd4c216fb4e9a1cdfe6f5c447715b6f64cb6f2d88a3145f22a3b"
+],
+"/api/v1/parts/P-003921/availability?station_id=178&limit=5": [
+200,
+"0dc545a821ddc32b880d57447750f74b555f948cf7a7bc9292809caae408908e"
+],
+"/api/v1/parts/P-004230/availability?station_id=6&limit=5": [
+200,
+"0763b5c1a711f1649241572002937ed6a2503c7353e47a25f962c2ed3197e25f"
+],
+"/api/v1/parts/P-004328/availability?station_id=93&limit=5": [
+200,
+"d43329fde94e214ea84e30095a0b9e5e5b15da6c331565a618838e15a07e81fb"
+],
+"/api/v1/parts/P-004450/availability?station_id=7&limit=50": [
+200,
+"c86f32256da2261e3bbcaf9ec583e8f497736315e9f3fa3815ac80432d2e0cb6"
+],
+"/api/v1/parts/P-002442/availability?station_id=165&limit=5": [
+200,
+"fb606d21ea923f1b4c89eda0d365754fa49e9a6d795736822013cf8bf52ca046"
+],
+"/api/v1/parts/P-002140/availability?station_id=133&limit=20": [
+200,
+"3472f62ac3500451eaec64d2a999a449a69163b001f7c6d20c52835fd590676f"
+],
+"/api/v1/parts/P-001369/availability?station_id=92&limit=5": [
+200,
+"06aaccae9a007b9d4d68c80cbd16e0d57929f7e1058921493a1abdec2f57f473"
+],
+"/api/v1/parts/P-004363/availability?station_id=139&limit=50": [
+200,
+"b34d8358b07a1208b42c6c33f4c485f89a8b6533a25371ad3e036399c4d7b89e"
+],
+"/api/v1/parts/P-002701/availability?station_id=163&limit=5": [
+200,
+"734e7b89af2624ec7380f9adbdf8b93b89ecd7c1b9f704822f29f6430d12cd9a"
+],
+"/api/v1/parts/P-001599/availability?station_id=62&limit=20": [
+200,
+"5f8584c5d49c99a6c9b6195040e65ab75f9eea1e6fb57405391fca84c0d1f8a0"
+],
+"/api/v1/parts/P-001858/availability?station_id=52&limit=50": [
+200,
+"23857035e74f29d6361a9e788d84a85655eec61c3b39b5fbc47aa23327440586"
+],
+"/api/v1/parts/P-004037/availability?station_id=92&limit=50": [
+200,
+"5a26f9f693537c2e781665ef045ca51c2faa3f2d32856051f90f362002346fa4"
+],
+"/api/v1/parts/P-000238/availability?station_id=8&limit=20": [
+200,
+"8c16f0841a077e46481ce556832b21deb4715c58766755b729821b8a92f99a0b"
+],
+"/api/v1/parts/P-003869/availability?station_id=67&limit=5": [
+200,
+"4c6690ace448969a861331dedcdc0b460c2371b3ccdac197fca8b594f48544fd"
+],
+"/api/v1/parts/P-004958/availability?station_id=89&limit=20": [
+200,
+"52a17581020d3d4cb8b9329a38b42054cbb870c6df1b35998012b38659caebff"
+],
+"/api/v1/parts/P-002864/availability?station_id=94&limit=5": [
+200,
+"044281d881036b9f60bf762186f1641318b2983221d09491b861aec42c751306"
+],
+"/api/v1/parts/P-001807/availability?station_id=27&limit=5": [
+200,
+"e5a9297201f9323fa879722f916b133a84cac35ee62dcbb43b654f8e218a0622"
+],
+"/api/v1/parts/P-003851/availability?station_id=51&limit=20": [
+200,
+"10e4082b720b714a07808b3076eb536689add3391643daf495ab02228a85329b"
+],
+"/api/v1/parts/P-001675/availability?station_id=124&limit=50": [
+200,
+"a76feec22af4c49de2ba1a8302fae95f68277f0ae261b8868ca39d985d47a8e0"
+],
+"/api/v1/parts/P-005000/availability?station_id=1&limit=20": [
+200,
+"2e1313c3023752974a78c2453ff626d25035f34654cb8eea02773949c3a602f7"
+],
+"/api/v1/parts/P-002819/availability?station_id=165&limit=5": [
+200,
+"70725788da933f09427e8629353fd060846425b9020a3de678ef6760451dd31a"
+],
+"/api/v1/parts/P-000983/availability?station_id=100&limit=50": [
+200,
+"f6f50a9b04aa681fb88191bf8799911f742b70a6482f85a64b2b4cad2376f833"
+],
+"/api/v1/parts/P-001633/availability?station_id=123&limit=5": [
+200,
+"a7ca2158c626ffb53fa90750fe9f076ac0a15604c73da2cd3cdc9cbbbb6c60d1"
+],
+"/api/v1/parts/P-003555/availability?station_id=163&limit=20": [
+200,
+"b356c9d81ec5237046422f5c76b9cfb53f9bbfb9ca557c6d1b9392bcd8a819ad"
+],
+"/api/v1/parts/P-000711/availability?station_id=185&limit=20": [
+200,
+"0ecc92499f559a3948c70d269db9c723cc93c25be953686f446e0f96a7261be5"
+],
+"/api/v1/parts/P-003795/availability?station_id=103&limit=50": [
+200,
+"edcb9f847300e5353e77c1dad576d7ccbbbed5f15469af4aece722ed2ad8121c"
+],
+"/api/v1/parts/P-000696/availability?station_id=186&limit=5": [
+200,
+"f296a8b41e1994aa608f5d21d40f8bfe63f83e948f9c3e370c5cd06649320222"
+],
+"/api/v1/parts/P-001393/availability?station_id=33&limit=5": [
+200,
+"81d6fd25548c6af80840baf4056375b1bf1717a6e2473619677db623410f3dae"
+],
+"/api/v1/parts/P-001239/availability?station_id=152&limit=20": [
+200,
+"ddcb74d08f591ee611fee7be7533ea92c843b10b349d85711830802e69b3bff1"
+],
+"/api/v1/parts/P-001198/availability?station_id=157&limit=50": [
+200,
+"5441ed3247823c7641a9dd289ba349ddbb56faa89c31f9ed65c8a4b7a1646913"
+],
+"/api/v1/parts/P-003886/availability?station_id=169&limit=20": [
+200,
+"740dd80e523ab609ae36486da417f1083f0fb5228e38e33c0e8a864e7a9f6c4c"
+],
+"/api/v1/parts/P-001278/availability?station_id=141&limit=50": [
+200,
+"9a67c6193abea71ab6f1ebf650763fd271fb3518f5b82a1a52b8f7f0efca6860"
+],
+"/api/v1/parts/P-001074/availability?station_id=6&limit=5": [
+200,
+"09fbaa98d8ebc92c6aef526e69fb174d135cbb293bdb0da793cbd226585d5952"
+],
+"/api/v1/parts/P-000842/availability?station_id=135&limit=50": [
+200,
+"f5de057178cf53ede6c3d8cd27e048248a30e4d5c77bae6b777cb3887247520d"
+],
+"/api/v1/parts/P-001141/availability?station_id=112&limit=5": [
+200,
+"9bfbc76e12cd73946c3bea315f821da3f5caca0631245e1f133b436b97182574"
+],
+"/api/v1/parts/P-001729/availability?station_id=8&limit=20": [
+200,
+"9be0dcd8a29c85f46d6e02a868eb30c2dd27ac04ff4f3bfdf6269c9f73b46536"
+],
+"/api/v1/parts/P-001744/availability?station_id=75&limit=50": [
+200,
+"24f7de63c19c7c8d1792d02bbd4e32cf128676e710f670666988ac92dba1b2e8"
+],
+"/api/v1/parts/P-001971/availability?station_id=196&limit=50": [
+200,
+"9a415f34678c21a1f7fa3b75e8ed445a302571faf04202c95a0851472f827eb7"
+],
+"/api/v1/parts/P-002671/availability?station_id=67&limit=50": [
+200,
+"93cb6eea4ddea822065994ff8f98d308d7a0454d5f905558510f2bd0cb9bda4a"
+],
+"/api/v1/parts/P-003433/availability?station_id=34&limit=5": [
+200,
+"846086769e0649d0685d226fac9c1cc72bebd92375ccbdb4c8e301f57f6099f7"
+],
+"/api/v1/parts/P-002899/availability?station_id=118&limit=50": [
+200,
+"7f3c127ccddfb6db06c104ee882d146f8e514951f34af1e139ec14d68fef616e"
+],
+"/api/v1/parts/P-004779/availability?station_id=133&limit=20": [
+200,
+"3ba7e26649f99cb8324cea57689addfa222086bbb8fe6fc8a2fbba36d937ea2b"
+],
+"/api/v1/parts/P-004110/availability?station_id=34&limit=50": [
+200,
+"1be3e3444caac193a30e4120a533e20d092b3b58394298757190b44ed3dada36"
+],
+"/api/v1/warehouses/156/stock?page=1&size=20": [
+200,
+"117f8646d99416bef53ffc12a2f0917dfaf731e1c6e6a43d7600397eca74628d"
+],
+"/api/v1/warehouses/186/stock?page=1&size=20&low_only=true": [
+200,
+"75829231ecd1891204a8b1c2cfb71b24e22af322410bd19db903dd5c1fb3a6a8"
+],
+"/api/v1/warehouses/143/stock?page=1&size=20": [
+200,
+"21e5926ab703667c74ea442bff1a4a841ee5898be73703c10625cb18241050b6"
+],
+"/api/v1/warehouses/71/stock?page=2&size=20&category=%D0%93%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0": [
+200,
+"c77c6a958bf80870624aa0802cf6d0589dcdb746631bb98b36649e4887e564a1"
+],
+"/api/v1/warehouses/195/stock?page=1&size=20": [
+200,
+"ddfba648374a90bbf12a22de77147e16510e260be9c25b789393e48fad76c12a"
+],
+"/api/v1/warehouses/156/stock?page=1&size=50": [
+200,
+"57e8569ef5db5bf6237722e3314241973e83dac8425d47c8155f5449955724e2"
+],
+"/api/v1/warehouses/137/stock?page=3&size=20": [
+200,
+"1b38995e1001ee31482ca095ae377f628ff9f284948ef8caa7af91e06202407c"
+],
+"/api/v1/warehouses/67/stock?page=2&size=20": [
+200,
+"ce6e4fc9eb5867f4fae91b65a0ecbbf1fb5eeb03547fc6a9e8f8eb1eac66d84a"
+],
+"/api/v1/warehouses/101/stock?page=3&size=20&category=%D0%A4%D1%96%D0%BB%D1%8C%D1%82%D1%80%D0%B8": [
+200,
+"b3e86c613d08fa667d4ab4a9feee6ac6e9e4e271a9824424e04b7f88ca42fcc0"
+],
+"/api/v1/warehouses/55/stock?page=2&size=50&low_only=true&category=%D0%A4%D1%96%D0%BB%D1%8C%D1%82%D1%80%D0%B8": [
+200,
+"bc56e8cb72d81cd946fb52feab89acb8a6450dae0d1a74ce6120ec0b9eec4320"
+],
+"/api/v1/warehouses/40/stock?page=3&size=50": [
+200,
+"f1bf4830e243ca0ea19c2dddf2eef4600cc8b978d8254a69a6777518e833daa4"
+],
+"/api/v1/warehouses/120/stock?page=3&size=50&low_only=true": [
+200,
+"a63707cc9e24b91773dc31c07a728d41356f2191528000cfda1ae33a27e52a50"
+],
+"/api/v1/warehouses/171/stock?page=1&size=20": [
+200,
+"2c44475165eca97875cac3b6a3094d6e868f0b671d20e9524fbd9394723e0d11"
+],
+"/api/v1/warehouses/104/stock?page=1&size=20": [
+200,
+"3f333dbb35820af081c0af85b9762f697903f138744c2b5ba2478485b860a3f1"
+],
+"/api/v1/warehouses/185/stock?page=2&size=50&low_only=true": [
+200,
+"e4689013fce3a2d00972456092c393faa4e70c75fb54d905d6b2e8b25fd3c9c9"
+],
+"/api/v1/warehouses/181/stock?page=2&size=20": [
+200,
+"ed2d8cc4cb8b36f4c310935424aa13020c150bdbecff9cbca5cfca3c0b5f7f15"
+],
+"/api/v1/warehouses/132/stock?page=1&size=50": [
+200,
+"07d8508a91bf1eb5a03f31c9f5054732cc514ab69308ca38903bd5c946c34f80"
+],
+"/api/v1/warehouses/27/stock?page=1&size=20": [
+200,
+"1ea35c8feabb31eb9b862fe492489e7ce68e5c153ea124f35017227ddb04efe1"
+],
+"/api/v1/warehouses/47/stock?page=1&size=50&low_only=true": [
+200,
+"5f7145f0200d395fcd4e60f566fdbe18f5d77b96071af27e7d75d0af1c4c6ab7"
+],
+"/api/v1/warehouses/174/stock?page=2&size=20": [
+200,
+"0ab607aa761201fc02a33781a9ad1a8d3a71c10a07653d2a2e8372cb572a62f9"
+],
+"/api/v1/warehouses/147/stock?page=2&size=50&low_only=true": [
+200,
+"03cd04e63bbce0bbfb827f103cbcf3ea39ccf3d93d0e4273da6bc0e5387b2366"
+],
+"/api/v1/warehouses/109/stock?page=2&size=50&low_only=true&category=%D0%93%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0": [
+200,
+"51d885bbf8be2b30ba8c01f14b76a633c4809a321a6590ed1af930beabf53b4c"
+],
+"/api/v1/warehouses/206/stock?page=1&size=50": [
+200,
+"ba81b753d65deeda222ac47e50d7052843a844d82c9e27a3d28504fc1791c5ab"
+],
+"/api/v1/warehouses/32/stock?page=2&size=20&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"42d33388438892664d383d0de658529b9bb3e8ffe8b4d1c3059f777ab08c7edc"
+],
+"/api/v1/warehouses/69/stock?page=2&size=20": [
+200,
+"4187173d35960f506ac82c679f7c4317665ff027782efe3e503e9dfb65e8d530"
+],
+"/api/v1/warehouses/29/stock?page=3&size=20&low_only=true": [
+200,
+"50647df70a7050e2a9d9b55e5c6ed269bb5452e832f58cf3019a10c9f90eab17"
+],
+"/api/v1/warehouses/161/stock?page=1&size=50&low_only=true&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"b653bd38fec2b5aa64b73dd7cda50e24d44f134ebff04279b7fbb1a26db547f6"
+],
+"/api/v1/warehouses/46/stock?page=2&size=20&low_only=true": [
+200,
+"36a8bf399b6e5353c391c320d14de61f9a2a3bff61abb61b85ddc3b2566f1c29"
+],
+"/api/v1/warehouses/10/stock?page=2&size=50": [
+200,
+"874ba840f77cac1cda181374831c23eb8fa8327212a692c9c124bc69138793fb"
+],
+"/api/v1/warehouses/49/stock?page=1&size=20": [
+200,
+"4fcd89462f041c827a7a97da0106ae2ae3474d5267241e474db6d2393ae50911"
+],
+"/api/v1/warehouses/169/stock?page=3&size=50&low_only=true": [
+200,
+"56657d8614d64715e94c6b973e23ba751cac866709504799401800812bedfa32"
+],
+"/api/v1/warehouses/101/stock?page=3&size=50": [
+200,
+"9ab880ef11231fc21578049fa852792b73ff4192bbf79a5cbff0295374656b8e"
+],
+"/api/v1/warehouses/88/stock?page=3&size=50": [
+200,
+"6092f2980e318e34060665d29922cd67decbc424bd29200c06f601030fde1a87"
+],
+"/api/v1/warehouses/14/stock?page=1&size=20": [
+200,
+"05e67cfd6a5138e4031b032ba7619952bb7fca820a22e2b511507efd481e54fa"
+],
+"/api/v1/warehouses/66/stock?page=1&size=20&low_only=true": [
+200,
+"9b4d77ca2eeb9472f26bee6246df26a4ede929ff56cd3e58799395297b390127"
+],
+"/api/v1/warehouses/98/stock?page=2&size=20&low_only=true": [
+200,
+"81d32d804f4b8256d60b52653c6069f430f7367aaa45ba1d207efdd100eaf9f7"
+],
+"/api/v1/warehouses/12/stock?page=3&size=50": [
+200,
+"6bf1fe318b20a94aa70c27b0ead059e94e89f32f8662c1d8b0b536b94855768d"
+],
+"/api/v1/warehouses/68/stock?page=2&size=20&low_only=true": [
+200,
+"bf5b1007149f179f45b616e01e1a0738488e9eba748a6a89b1408a76eb65e617"
+],
+"/api/v1/warehouses/63/stock?page=2&size=50": [
+200,
+"6ea41240e1c47e92436b3da430837a4e42ed7b9897a35530347d992854ad6c59"
+],
+"/api/v1/warehouses/98/stock?page=1&size=50&low_only=true&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"1d0ca0e34d9a06880f61f6051ff042855aff96d8d2e697b5437fd49250390257"
+],
+"/api/v1/warehouses/64/stock?page=1&size=50&low_only=true": [
+200,
+"b3038cc47d4f367b2ac7f350dc3075bb074d4b9fb603a0a95b94190cb9d52700"
+],
+"/api/v1/warehouses/37/stock?page=3&size=20&low_only=true": [
+200,
+"5f9ffc319388e32f36c75ccf8673513dfc8071bb69fd3806ea7d346fcf48c0e1"
+],
+"/api/v1/warehouses/22/stock?page=2&size=20&category=%D0%93%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0": [
+200,
+"4d71aee6e30b626bb8c809a569da29a2945c95e388e24bc8dde13959b1fc77bb"
+],
+"/api/v1/warehouses/153/stock?page=3&size=20": [
+200,
+"53f62833dd1841a175e455f339bc11ad0180512f182d180e83dff2be625c6044"
+],
+"/api/v1/warehouses/73/stock?page=2&size=50": [
+200,
+"a8a4c3df4b3c8ab99eaca1bafd7b76bbc2e6f027273b8245883c51c82c20fb32"
+],
+"/api/v1/warehouses/132/stock?page=3&size=20&low_only=true": [
+200,
+"081a6c357944c738e8170410636687f56a3189dbc1a37568f6c3066ec2d1ffb3"
+],
+"/api/v1/warehouses/36/stock?page=3&size=50": [
+200,
+"ef010d456c874e7a059fb1f91db1cc1bb660e66f54b4f197b700cedb3e0e3e4d"
+],
+"/api/v1/warehouses/183/stock?page=3&size=20": [
+200,
+"ac2240c95dd560f00ae614aab208dbd137ddf721882930513f64acc9fa6e0cce"
+],
+"/api/v1/warehouses/27/stock?page=3&size=20&low_only=true&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"7e39c7eb7a9a70f8d2c210b754613094aa873dcd4183e2a281752ae904117fad"
+],
+"/api/v1/warehouses/161/stock?page=2&size=50": [
+200,
+"db5e20ac850f83c069baac14eca91ba6282c99220b92560c9032011567ca0899"
+],
+"/api/v1/warehouses/192/stock?page=3&size=20&category=%D0%A4%D1%96%D0%BB%D1%8C%D1%82%D1%80%D0%B8": [
+200,
+"298bceff8bba08d4ce2e5865b72e82435fb3621facdf91c83f53c410afab638b"
+],
+"/api/v1/warehouses/65/stock?page=3&size=20&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"0e8950c409205227ab945269b063ad85dfeb134f8ad0a8daf70bc506df9f2a4e"
+],
+"/api/v1/warehouses/60/stock?page=1&size=50&low_only=true": [
+200,
+"4533e213f2217d965ac03ff87036606fad7f4364fa024ba510ec62a9aa497c65"
+],
+"/api/v1/warehouses/123/stock?page=3&size=50": [
+200,
+"241fb569ce3c9d8dfbf70b5642ea30f9189748beef7f7b1809931125d45fe0ff"
+],
+"/api/v1/warehouses/165/stock?page=3&size=50": [
+200,
+"ca7674fd53ad2c2c930b05421109256be169476dd5f69020ab62989b494e172c"
+],
+"/api/v1/warehouses/167/stock?page=1&size=20": [
+200,
+"1cec981611ad33737d6ee3a4771573428d04f00f3617baae1a02b0eb27755367"
+],
+"/api/v1/warehouses/16/stock?page=3&size=50&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"564c3c595499820a769e6d7ccf978fc60b7443e62ae173b7009e752b7f06b0a9"
+],
+"/api/v1/warehouses/173/stock?page=2&size=50&category=%D0%93%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0": [
+200,
+"bd81e843822f6aa22e5a1f1caecb4ac097634b796b7ec1a75741707f833d9073"
+],
+"/api/v1/warehouses/120/stock?page=2&size=50&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"97563433885747c300562d6e5ace4b1b31ac9f2fc71500e88a1181c943973954"
+],
+"/api/v1/warehouses/5/stock?page=1&size=20&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"f9f37a075e868c562ce32d3c9d5910a900826d4ec3e3327064d18a87ef975e3d"
+],
+"/api/v1/warehouses/116/stock?page=2&size=50&low_only=true": [
+200,
+"7e9cd3694f8cf1056598789d569e45a50447644f223eb387521fb6cd53c1149d"
+],
+"/api/v1/warehouses/54/stock?page=2&size=50&low_only=true": [
+200,
+"819fb5397c5e4c61135c16f6f03f21da3218cfe94815b7efb35c43cb0543e3a1"
+],
+"/api/v1/warehouses/93/stock?page=1&size=20&low_only=true": [
+200,
+"db6bc6e50db1d71c194f7b89c2ace7e2f9761ec57adbf69badd8ad75d4db79c9"
+],
+"/api/v1/warehouses/60/stock?page=1&size=50": [
+200,
+"b79cedc4190984ce4a50dba43bb2b3feae71953dcaf276824d77d35945fdbeaf"
+],
+"/api/v1/warehouses/175/stock?page=2&size=50&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"523a14b5d7bfef08ed5bff93f14038dbc294281b08d093bcd6f35cf9845254c4"
+],
+"/api/v1/warehouses/97/stock?page=2&size=50&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"60c919026fdb78d3fc53187ac2df3740b3d65a73f24952b8caa72e347a8ec6ed"
+],
+"/api/v1/warehouses/102/stock?page=2&size=20&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"50aa273bb3b8492b8a782b02c96f88972cc74fd0adde629be6c6244df0179fbd"
+],
+"/api/v1/warehouses/75/stock?page=1&size=20": [
+200,
+"b26bf45d38844080432ec0f896aaef54e031dec8f516981e42c39f8417533c09"
+],
+"/api/v1/warehouses/151/stock?page=2&size=50&low_only=true": [
+200,
+"8847ea4165ad9d43a7348c37cc64364509138631608fbe9bb59e1cbeba31f931"
+],
+"/api/v1/warehouses/13/stock?page=1&size=50": [
+200,
+"8ffd72cdf2008822cb77d587885a995bc9eb223d8f00683cf59c07a83b7dfde1"
+],
+"/api/v1/warehouses/163/stock?page=2&size=20&low_only=true": [
+200,
+"6a838764907320519db84a0a74bb75d018a29f7f632ba1a0df5fccec0121dc5b"
+],
+"/api/v1/warehouses/81/stock?page=1&size=20": [
+200,
+"ab618dd3cdbf8e810b7d1f9c42940457256181585e16ca6cf29ded2b5972cad6"
+],
+"/api/v1/warehouses/8/stock?page=1&size=50": [
+200,
+"5ef52476a0de9d1359e4e9ab76af6d5836062d305369e4372726a8d21bf2f085"
+],
+"/api/v1/warehouses/141/stock?page=3&size=50": [
+200,
+"c9a79d7312f59ac8daf445c3f4441f013180fff8766ba272173119729cc67f96"
+],
+"/api/v1/warehouses/116/stock?page=1&size=20&low_only=true": [
+200,
+"b16ec90c6b4fa672bd73bc0bd56e7009af1637f8d90850c15b02e43f1a247e01"
+],
+"/api/v1/warehouses/141/stock?page=3&size=20&category=%D0%A4%D1%96%D0%BB%D1%8C%D1%82%D1%80%D0%B8": [
+200,
+"e2cbdf95dafb3b592a54cf25e25bda39efc49193bc86a7a2105cfcb5a4f504d9"
+],
+"/api/v1/warehouses/77/stock?page=1&size=20": [
+200,
+"0c727113f943f94d5d185e008a3d6e69119e3742b17f8731e76263ebe835a591"
+],
+"/api/v1/warehouses/143/stock?page=2&size=50&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"697d57f32a006cc757208b6c3707e110bd39392baf097c34aad7f6d92c01d7a9"
+],
+"/api/v1/warehouses/20/stock?page=3&size=50&low_only=true": [
+200,
+"57ef78b7e547cbe05d03dc3e171694ece750c7a8bdebd87575887d5aafa3152b"
+],
+"/api/v1/warehouses/86/stock?page=1&size=50": [
+200,
+"ae6fbbce89c6982ae6a30e623181c1808a6f5bfe5941d42b47b449035d4b0671"
+],
+"/api/v1/warehouses/45/stock?page=2&size=50&low_only=true&category=%D0%A4%D1%96%D0%BB%D1%8C%D1%82%D1%80%D0%B8": [
+200,
+"07f659eb8ce3902ffeb33c3b6579b6d3e82c0b13780e967cd0ffe0e39711dadb"
+],
+"/api/v1/warehouses/146/stock?page=2&size=20": [
+200,
+"861afb646fa406d5db28ab5c3a3e07a6b5e5a2402e8d933dc76c3d12d3bc70a6"
+],
+"/api/v1/warehouses/106/stock?page=1&size=20": [
+200,
+"5b8116956197a89fab6d63dc532470daff5b7627d97b50308efb2671a49ebd41"
+],
+"/api/v1/warehouses/16/stock?page=3&size=20": [
+200,
+"9fa5d8e55aa0ecd83f00023597ab79d40a3afe7b0d24779e5df8a18d4deef24a"
+],
+"/api/v1/warehouses/176/stock?page=2&size=50": [
+200,
+"f88cdca85ea80da52111f8764a15ecb51d4f3298e43719b41272583fd2f7d4a9"
+],
+"/api/v1/warehouses/99/stock?page=3&size=20&low_only=true": [
+200,
+"2eb18466415b00a8b78f29e347c2ad3736c6c7d0ce68a68ed1587f570a444ef3"
+],
+"/api/v1/warehouses/6/stock?page=2&size=50": [
+200,
+"30e1942e7e991ad82fbd48a693ed4d2be136e9523d037c1814c06eed5135cfba"
+],
+"/api/v1/warehouses/206/stock?page=1&size=20": [
+200,
+"3f600db39b19ef3a5ab6630a26896a04b4bc477324a94563784eaecdb4633bd1"
+],
+"/api/v1/warehouses/136/stock?page=2&size=50&low_only=true": [
+200,
+"ceb41454e14dbd5b81b00f8fc12f5a9860b118fe211a27d46f730d97c84afc52"
+],
+"/api/v1/warehouses/39/stock?page=2&size=50&low_only=true&category=%D0%93%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0": [
+200,
+"96829ee693410548db29cd4be7afe4e0d60b6f6206ec4c0e1f33cb243e858677"
+],
+"/api/v1/warehouses/166/stock?page=3&size=20": [
+200,
+"4c37e9bd4f484bf995763c712740ee13874f9fa18352594c135709bf08a78e49"
+],
+"/api/v1/warehouses/60/stock?page=2&size=20&category=%D0%93%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0": [
+200,
+"84a24f664d1069c3d81956815ee37a1153f22e08468bc590bbab8eb4a0a6579c"
+],
+"/api/v1/warehouses/33/stock?page=3&size=20": [
+200,
+"94e44eb69a76939c139b350e2066a0e64eb4716f84c3361dd502cc24e21f045b"
+],
+"/api/v1/warehouses/196/stock?page=3&size=50": [
+200,
+"95584bd5dde838b1c41ff177dc1141434c4dae68a66a75e88cb97ba23a001f1a"
+],
+"/api/v1/warehouses/150/stock?page=1&size=20&low_only=true": [
+200,
+"9d0d32d6462add9be4f6aa2d1454360ef16246f504467cc4379a443d6720f69c"
+],
+"/api/v1/warehouses/1/stock?page=1&size=50&low_only=true": [
+200,
+"45660ae6188b78caa0ed7ebbeaabf294e642bd55edce20fc7b782b2f4fbfc673"
+],
+"/api/v1/warehouses/166/stock?page=1&size=50&category=%D0%9F%D1%96%D0%B4%D0%B2%D1%96%D1%81%D0%BA%D0%B0": [
+200,
+"8d6825ef806cd266f79c5458094530e7f69b0ff9935f6bb4b0160ad349d346ce"
+],
+"/api/v1/warehouses/21/stock?page=2&size=50&low_only=true&category=%D0%94%D0%B2%D0%B8%D0%B3%D1%83%D0%BD": [
+200,
+"1dbad9ba1649da8c2719dc77b5960d725970b2f817ffb8d68022094990144f8d"
+],
+"/api/v1/warehouses/59/stock?page=2&size=20": [
+200,
+"a35396beb1dd641019677e1fcad5b59b590b6c9a440cbee3a5e63e79cc47907b"
+],
+"/api/v1/warehouses/1/stock?page=2&size=100": [
+200,
+"c818d0adb7b6fab0d94659e89ef604c496916d119cc8f988c7a8c98eb7cd2b6f"
+],
+"/api/v1/warehouses/2/stock?page=2&size=100": [
+200,
+"d51820b6c4bfbee3335b0d815f4ad4e81025e9bca80221f511b17fcdee586736"
+],
+"/api/v1/warehouses/3/stock?page=2&size=100": [
+200,
+"2f704f34129061dedb397c58cdba6b068a504390dfbfaec39fc8c08de6b2b66d"
+],
+"/api/v1/warehouses/4/stock?page=2&size=100": [
+200,
+"290114cd433121dac815543bb2a973ee4f3b73cc86c772447059d1e507d35a8f"
+],
+"/api/v1/warehouses/5/stock?page=2&size=100": [
+200,
+"501db81db70a76459c99de8825a2fae87da886b9d87cc385d6cc8dfca0416b4f"
+],
+"/api/v1/warehouses/6/stock?page=2&size=100": [
+200,
+"b896ae8fee96e8e87cb4ec3251f55acde99a2eac6a61e2136743da69be32d57d"
+],
+"/api/v1/parts/P-004039/movements?limit=10": [
+200,
+"620280b4b057f88158f0b645c526b04879627953ce2d4d5054029d8d34e872ff"
+],
+"/api/v1/parts/P-002770/movements?limit=50": [
+200,
+"ce0ac7a2b85f33ed80afa59ad58529a86a70fb42b220c7ccf4b9d765bb7e0cd0"
+],
+"/api/v1/parts/P-003446/movements?limit=20": [
+200,
+"51079accfe98f5d5433640e279cd51cb823bbe92a89b6f217c1c880b890f9c45"
+],
+"/api/v1/parts/P-003247/movements?limit=10": [
+200,
+"b19f6dcf19dda54cfa9aedfe8e56eef9f5aa985b57e08a7165f6829e830e9408"
+],
+"/api/v1/parts/P-000056/movements?limit=20": [
+200,
+"03d1db1b975ba20b2659f0ce3f6a404976aa4043df59500a6e109768fab06d00"
+],
+"/api/v1/parts/P-004136/movements?limit=10": [
+200,
+"ece261047d62f1885aa9de35eb1b43a13413828519961686a63340be7a12c05f"
+],
+"/api/v1/parts/P-001682/movements?limit=20": [
+200,
+"30e5f27b7bab790dca2b85f1dd486c8f8d3f8f22091ef4562631e846d581f97b"
+],
+"/api/v1/parts/P-001642/movements?limit=20": [
+200,
+"bba2d163710544e0a97216940dc40d78e48d41cded4323aa7a3fa68248fdd1d2"
+],
+"/api/v1/parts/P-001589/movements?limit=10": [
+200,
+"d96e7d8039202e0c5a6568773e6def5ee65244643eeaf8a65e0b179e028bc76f"
+],
+"/api/v1/parts/P-003811/movements?limit=10": [
+200,
+"ea820164f21788fb173c4dc2db2feb9857213f3a6d5afc598835883fea3ef99f"
+],
+"/api/v1/parts/P-002172/movements?limit=20": [
+200,
+"909cd3a5222fa8e7b1d0f71c6df1462fefec822f81035d7ee3e4988376967741"
+],
+"/api/v1/parts/P-000893/movements?limit=50": [
+200,
+"f38afea5322941c0974477a6405515c7cef276659c92ccc4458dd93f48b50e68"
+],
+"/api/v1/parts/P-004062/movements?limit=50": [
+200,
+"57555405c84f17b866732f5f05c3f8888961205dee4fa001498695f045d16cc8"
+],
+"/api/v1/parts/P-001535/movements?limit=10": [
+200,
+"86f9f2680259fecfdbcf58a330fecdbe69383eeddb22544a76c04e1944890b6d"
+],
+"/api/v1/parts/P-003974/movements?limit=20": [
+200,
+"c904a162fce477bbee7a7da56dce595144626e12896d55b7f299490c11042339"
+],
+"/api/v1/parts/P-000463/movements?limit=50": [
+200,
+"029f0eb2633990c24209c526b5d896c669b5af020412ab011f3d52c9ff04db31"
+],
+"/api/v1/parts/P-001200/movements?limit=20": [
+200,
+"6825377f2e1213db74b8054fa6f464b06710be760eba7f936e1859af9ceed9e1"
+],
+"/api/v1/parts/P-000446/movements?limit=10": [
+200,
+"bf0bda82f47999454db3dd45a88d88694444e01d46825b2d310337bdf87522bf"
+],
+"/api/v1/parts/P-000194/movements?limit=50": [
+200,
+"1ff0263e8157f814245f2b0dcc0170097a0a793c83cf49ee63aec5122ff8e01e"
+],
+"/api/v1/parts/P-001163/movements?limit=20": [
+200,
+"e3a52704cd4bc67994717979ede8d71821a4df362574a6630f9673b30904b608"
+],
+"/api/v1/parts/P-000425/movements?limit=50": [
+200,
+"bd8ffc79f9357c6ed31281f6d8a5374d6a69dcb8a7e77eae61af626b21ecda63"
+],
+"/api/v1/parts/P-000493/movements?limit=10": [
+200,
+"74f6d29d6eb0372fee5d5f5f6af987fbab242b80fd31553e82000066e2b2b325"
+],
+"/api/v1/parts/P-003223/movements?limit=20": [
+200,
+"8be4d41059771bd673ac9006078c34f1746ed94605873504ce3611036a04eda6"
+],
+"/api/v1/parts/P-002574/movements?limit=50": [
+200,
+"cb46f3a51e619123e1310dc12ec6f5ab3608e07619b76695d23ccdfa4e105edf"
+],
+"/api/v1/parts/P-000928/movements?limit=10": [
+200,
+"af563bccd028977f93bf4d0f78af814707317aa366e2505bb0a239f95d4e3726"
+],
+"/api/v1/parts/P-001357/movements?limit=20": [
+200,
+"aa2b7dbe133eec9063d7550cabda81da577a30ba4b59bbda54385726efd7fabc"
+],
+"/api/v1/parts/P-001563/movements?limit=10": [
+200,
+"77aeb29b0cc2a4cff47d17becbc980ed80c5f1a490a71894e2d63f356e806378"
+],
+"/api/v1/parts/P-004300/movements?limit=50": [
+200,
+"17019b9b3a3a720b84c9bcdddb17940dd5711191a6227e724bcb2fd19e6f5c13"
+],
+"/api/v1/parts/P-003831/movements?limit=10": [
+200,
+"311e5787679f8c8bd12e432f824b40c871c458b2671ad9c59e868b2850763e89"
+],
+"/api/v1/parts/P-002555/movements?limit=50": [
+200,
+"e39eca3fda723c23136d5dad89ad001632b18052b07501ac696dc3691685d572"
+],
+"/api/v1/parts/P-003102/movements?limit=20": [
+200,
+"f0e4f3300bb66d8cb9e0de1039bedcb53eb93b6b44a23b510db5f9243a02ae7a"
+],
+"/api/v1/parts/P-002718/movements?limit=20": [
+200,
+"49c046c0d86145a987e4f0e1c54ff54176231a346b82bdaa9a2eb6ebb14e500b"
+],
+"/api/v1/parts/P-001387/movements?limit=10": [
+200,
+"2e3bbb0eef24e734c72b68e0be6882897971cdb17676544a2649e1ac0d78f8ea"
+],
+"/api/v1/parts/P-000024/movements?limit=10": [
+200,
+"3b20e92e3947bbc9395ad977044ef185e9eb359139fec4985103bc5ffe813f71"
+],
+"/api/v1/parts/P-002293/movements?limit=10": [
+200,
+"49131d368fe6761f09e4a3420537fb5f8a47ef7d880595cf8f4dcb63e38cf021"
+],
+"/api/v1/parts/P-002880/movements?limit=20": [
+200,
+"40481834d8c8dc4e154974d9e78dae93de17d06c8ca75fd24a22a37f1d22b6fe"
+],
+"/api/v1/parts/P-001014/movements?limit=50": [
+200,
+"1d41c36216a02f572ea0ad2e6caeca9da431939b271cc0b7e85c5ad93081e110"
+],
+"/api/v1/parts/P-001700/movements?limit=20": [
+200,
+"0f2d79dd04cc4a4dd89874c6fe221c9abdadbd9d4bc79f0fd91078500ce893b7"
+],
+"/api/v1/parts/P-002922/movements?limit=20": [
+200,
+"a887973b966abb6ed36505e8f1c51e290e131401899fc84634d80595172a87a4"
+],
+"/api/v1/parts/P-003543/movements?limit=10": [
+200,
+"0ef37df4fb3e190a0ae2ef8c230e0441bc83a57213635d0e08a27cb6fc1e975d"
+],
+"/api/v1/parts/P-000404/movements?limit=50": [
+200,
+"fcfae9a83c0d978d59ba764f979f2b7c676bbade47f38ef238ddd9c36ed3254d"
+],
+"/api/v1/parts/P-003879/movements?limit=10": [
+200,
+"11ff2cef014a3d3387683f499a113c7de5f2d3d0d80b0532397b7c80fb31a9b4"
+],
+"/api/v1/parts/P-003054/movements?limit=50": [
+200,
+"82a42463228480fac44ccd636456be248e82269252d0ef9e721110c930962cb4"
+],
+"/api/v1/parts/P-003657/movements?limit=10": [
+200,
+"a7e5bdee72bd1b01fa23dca0d6aa7da9bb267d5fbd288ccf5ea48f09a0d3c7d8"
+],
+"/api/v1/parts/P-002649/movements?limit=20": [
+200,
+"0bab040c45e43aa75f8671c78af454a13163c4596437a306a5609eb675bae758"
+],
+"/api/v1/parts/P-003888/movements?limit=10": [
+200,
+"340b07307a66ed00542b0b51d09d2602de628e6594c71697c5cb25bee983726e"
+],
+"/api/v1/parts/P-003366/movements?limit=10": [
+200,
+"8a6d432ace78963d9b22a54985a02f0e1fe23cebe786606d339d071375bd83a0"
+],
+"/api/v1/parts/P-003316/movements?limit=10": [
+200,
+"e4547ac0adde6e3032d24090335afe0e116976d14cab5ba123e7925f92dfa71f"
+],
+"/api/v1/parts/P-003077/movements?limit=10": [
+200,
+"93a6059a2e13927d835dd380c0f3aff6aa620399addafd9f83c7590de910d28b"
+],
+"/api/v1/parts/P-003802/movements?limit=10": [
+200,
+"80fbb3078a24fcd72c7eaea0a7d4afed4716e2ad66195427f677f05688ca9aad"
+],
+"/api/v1/parts/P-000508/movements?limit=20": [
+200,
+"4eea75289f1ee9138cf00d45af1b9314011580c517bcfc294273b9b5158ef2c0"
+],
+"/api/v1/parts/P-001597/movements?limit=50": [
+200,
+"3b8950cc1ed6ebe54cf95cc47b4fe904abbcc1947ff09940913db455f3dcd64e"
+],
+"/api/v1/parts/P-000515/movements?limit=50": [
+200,
+"58f8115fc727c5b0159b6abdeb5411593c0d8fbd562917281ba6049380cadee3"
+],
+"/api/v1/parts/P-002778/movements?limit=20": [
+200,
+"5353d3dfdc7bd7d52e749f82f62fa25df5b7ba36eca7e508fd0ce5d3f93b56b0"
+],
+"/api/v1/parts/P-002231/movements?limit=20": [
+200,
+"7f34a633b8e43aec9177e1bbeaa872b4c0f222fcc14ee5fe82c02eefcb0d7559"
+],
+"/api/v1/parts/P-000358/movements?limit=20": [
+200,
+"5557c80e5c0cd931ab967f9852e9f2706f7c51afcadf0f0b91953a7cfa9e64fc"
+],
+"/api/v1/parts/P-002593/movements?limit=20": [
+200,
+"f226a47ced4685e0db31b3b1fe6025445d8cbe2a0464da755caf11001da25291"
+],
+"/api/v1/parts/P-002437/movements?limit=10": [
+200,
+"5452107515d5cf31129ccdcb7471a4a685731339313eb3485bf6a910e918e82c"
+],
+"/api/v1/parts/P-004879/movements?limit=50": [
+200,
+"7d5675603c2a995df962f750b9576a4de85fc8b2a83c4d51da8090a569c90d8d"
+],
+"/api/v1/parts/P-000536/movements?limit=10": [
+200,
+"86ccb525bc68ab8ce44fd1fb30af03616ad9f214b5b32a2bf46ab3708e974612"
+],
+"/api/v1/parts/P-001916/movements?limit=10": [
+200,
+"fb029b30441292fccef2b99a7cc0150b4b901925296952e547e45a28522b24e7"
+],
+"/api/v1/parts/P-003893/movements?limit=50": [
+200,
+"04c2e0af35aaedadda6f95986173ebca11730977db10e2ba811901b38c420e0a"
+],
+"/api/v1/parts/P-003816/movements?limit=20": [
+200,
+"354a0420c6ea3cc1885bad9992ebbe4724314e74612d9577692b41047ca2ebb0"
+],
+"/api/v1/parts/P-002057/movements?limit=20": [
+200,
+"6785f0326c530f495efacb22bfaea20a2656f019d000ce92160dfd587203a077"
+],
+"/api/v1/parts/P-004043/movements?limit=10": [
+200,
+"64e07359cfac75b3934ecdf09de740ccbf7672a539a04c477b2d711f78367ed9"
+],
+"/api/v1/parts/P-004068/movements?limit=10": [
+200,
+"695eb5429bb380a08e889c2696838eeb687bf9c92e9c3ba710dfcb2fdb5ccf80"
+],
+"/api/v1/parts/P-000072/movements?limit=50": [
+200,
+"81c165e2c4b615aa566cac68852ee3997af23369ca644519e498142f5da57654"
+],
+"/api/v1/parts/P-002485/movements?limit=50": [
+200,
+"e2e8c1e3694ebc6e376e9b16178ad2601f76d470d60c107c0725940bb810c2eb"
+],
+"/api/v1/parts/P-001240/movements?limit=50": [
+200,
+"5342afbeea1f1d9795bcfbd08bcfd5ed8c067f2373af38b68c57f5179f6ec6b2"
+],
+"/api/v1/parts/P-001935/movements?limit=20": [
+200,
+"f12a6051e2ea094adc4e2a4f90c3588c510980eb3a61681105aa9c03df41ea23"
+],
+"/api/v1/reports/low-stock": [
+200,
+"213b2825eea5ba9fd1e044c019ce0c658d762d3aac4c37107f8ddf68c810bd9e"
+],
+"/api/v1/warehouses/tree": [
+200,
+"a2ed987bbbc27b2614b889ebfd5ab480c52f0ff1d506523c55406a5c8d324f03"
+],
+"/api/v1/parts/P-999999/availability?station_id=1": [
+404,
+"bdde2f5883ffaa2d5210dd8392bee47e58a68a41ab29a46556fad5594d00b818"
+],
+"/api/v1/warehouses/9999/stock": [
+404,
+"522ef4b24e7f9e363e599ea63550334c32e13eb3df3a3a253dd286c88d3220bf"
+]
+}
