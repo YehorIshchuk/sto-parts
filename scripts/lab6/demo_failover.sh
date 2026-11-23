@@ -28,7 +28,7 @@ echo "Невдалих відповідей клієнту: $fails"
 
 echo
 echo "Журнал помилок Nginx (виявлення збою та виключення репліки):"
-nginx_error_log | grep -E "connect\(\) failed|upstream server temporarily disabled|no live upstreams" \
+nginx_error_log | grep -E "connect\(\) failed|timed out|upstream server temporarily disabled|no live upstreams" \
     | sed -E 's/^[0-9\/]+ //; s/, client:.*upstream: /  upstream: /; s/, host:.*//' | head -6
 
 echo

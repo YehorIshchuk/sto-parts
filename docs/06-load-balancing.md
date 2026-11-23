@@ -57,22 +57,22 @@ Round Robin. Послідовні запити потрапляють на рі�
 у спільну пам'ять. Після цього чергування стало суворим `1 → 2 → 3`, а позначки збоїв стали
 спільними для всіх воркерів.
 
-## 3. Round Robin — 18 послідовних запитів
+## 3. Round Robin — серія послідовних запитів
 
-`bash scripts/lab6/demo_round_robin.sh` → повний лог: [`lab6/01-round-robin.log`](lab6/01-round-robin.log)
+`bash scripts/lab6/demo_round_robin.sh` (18 запитів) і етап 1 демо відмови (Docker, Colima):
 
 ```
-  1  HTTP 200  api-1   upstream=127.0.0.1:8001
-  2  HTTP 200  api-2   upstream=127.0.0.1:8002
-  3  HTTP 200  api-3   upstream=127.0.0.1:8003
-  4  HTTP 200  api-1   upstream=127.0.0.1:8001
-  5  HTTP 200  api-2   upstream=127.0.0.1:8002
-  6  HTTP 200  api-3   upstream=127.0.0.1:8003
-  ...
- 18  HTTP 200  api-3   upstream=127.0.0.1:8003
-
-Розподіл:  api-1 → 6   api-2 → 6   api-3 → 6
+  1  HTTP 200  api-1   upstream=172.18.0.4:8000
+  2  HTTP 200  api-2   upstream=172.18.0.3:8000
+  3  HTTP 200  api-3   upstream=172.18.0.5:8000
+  4  HTTP 200  api-1   upstream=172.18.0.4:8000
+  5  HTTP 200  api-2   upstream=172.18.0.3:8000
+  6  HTTP 200  api-3   upstream=172.18.0.5:8000
 ```
+
+Nginx почергово передає запити api-1 → api-2 → api-3 → api-1… Для 18 запитів розподіл —
+6 / 6 / 6. Кожна репліка відповідає власним `instance_id`, а заголовок `X-Upstream-Addr`
+показує IP контейнера в мережі Docker.
 
 ## 4. Відмовостійкість (health checks)
 
@@ -86,28 +86,38 @@ Open-source Nginx має **пасивні** health checks: стан реплік
 | `proxy_connect_timeout 1s` | `location` | репліку, що «зависла», визнають недоступною за 1 с, а не за 60 с |
 | `zone sto_api 64k` | `upstream` | позначка «недоступна» спільна для всіх воркерів |
 
-`bash scripts/lab6/demo_failover.sh` → [`lab6/02-failover.log`](lab6/02-failover.log)
+`bash scripts/lab6/demo_failover.sh` (Docker, `docker compose stop api-2`):
 
 ```
 === Етап 3. 12 запитів, поки api-2 недоступна ===
-  1  HTTP 200  api-1   upstream=127.0.0.1:8001
-  2  HTTP 200  api-3   upstream=127.0.0.1:8002, 127.0.0.1:8003   <- спроба api-2, повтор на api-3
-  3  HTTP 200  api-3   upstream=127.0.0.1:8003
-  4  HTTP 200  api-1   upstream=127.0.0.1:8001
-  5  HTTP 200  api-3   upstream=127.0.0.1:8002, 127.0.0.1:8003   <- 2-га невдача -> api-2 виключено
-  6  HTTP 200  api-1   upstream=127.0.0.1:8001
-  7  HTTP 200  api-3   upstream=127.0.0.1:8003                   <- далі api-2 навіть не пробується
+  1  HTTP 200  api-1   upstream=172.18.0.4:8000                     0.002s
+  2  HTTP 200  api-3   upstream=172.18.0.3:8000, 172.18.0.5:8000   1.012s  <- спроба api-2, таймаут 1 с, повтор на api-3
+  3  HTTP 200  api-3   upstream=172.18.0.5:8000                     0.004s
+  4  HTTP 200  api-1   upstream=172.18.0.4:8000                     0.003s
+  5  HTTP 200  api-3   upstream=172.18.0.3:8000, 172.18.0.5:8000   1.003s  <- 2-га невдача -> api-2 виключено
+  6  HTTP 200  api-1   upstream=172.18.0.4:8000                     0.002s
+  7  HTTP 200  api-3   upstream=172.18.0.5:8000                     0.002s  <- далі api-2 не пробується
   ...
 Розподіл: api-1 → 6   api-3 → 6
 Невдалих відповідей клієнту: 0
 
-[error] connect() failed (111: Connection refused) ... upstream: "http://127.0.0.1:8002/..."
-[error] connect() failed (111: Connection refused) ... upstream: "http://127.0.0.1:8002/..."
-[warn]  upstream server temporarily disabled ... upstream: "http://127.0.0.1:8002/..."
+[warn] upstream server temporarily disabled while connecting to upstream
+       upstream: "http://172.18.0.3:8000/api/v1/whoami"
 ```
 
+**Чому повторні запити тривали ~1 с.** IP зупиненого контейнера не відповідає взагалі:
+пакети не отримують відмови (RST), як було б від запущеної машини без процесу на порту.
+Тому Nginx чекає `proxy_connect_timeout` і лише після нього переходить до наступної репліки.
+Саме тому таймаут з'єднання знижено з типових 60 с до **1 с**. Інакше кожен запит, що
+потрапив на «мертву» репліку, висів би хвилину. Після двох таких спроб (`max_fails=2`)
+репліка виключається, і решта запитів обробляється за 2–4 мс.
+
 Після перезапуску `api-2` і закінчення `fail_timeout` Nginx знову надсилає їй пробний запит
-і повертає в ротацію: етап 5 логу показує розподіл `3 / 3 / 3`.
+і повертає в ротацію: на етапі 5 розподіл знову `3 / 3 / 3`. Контейнер `api-2` після
+`docker compose start` отримав ту саму IP-адресу (172.18.0.3), тому Nginx знайшов його без
+перезапуску. Обмеження open-source Nginx: адреси реплік визначаються при старті. Якщо
+контейнер отримає нову IP, потрібно `docker compose restart nginx` або директива `resolve`
+(Nginx ≥ 1.27.3).
 
 ## 5. Альтернативні алгоритми (додаткове завдання 1)
 
@@ -217,8 +227,8 @@ p99 452 мс). Діагностика через `pg_stat_database.sessions`:
    Кожна відповідь містить `X-Instance-Id`, тож розподіл видно напряму.
 2. Round Robin розподіляє запити суворо по черзі (6/6/6 з 18). Для коректної роботи з
    кількома воркерами Nginx потрібна директива `zone`.
-3. Пасивні health checks (`max_fails`, `fail_timeout`, `proxy_next_upstream`) виключають
-   недоступну репліку після двох невдалих спроб. Клієнти **не отримали жодної помилки**, а
+3. Пасивні health checks (`max_fails`, `fail_timeout`, `proxy_next_upstream`,
+   `proxy_connect_timeout 1s`) виключають недоступну репліку після двох невдалих спроб. Клієнти **не отримали жодної помилки**, а
    після відновлення репліка автоматично повернулась у ротацію.
 4. Для реплік різної потужності `least_conn` дає ×5.8 RPS порівняно з Round Robin: повільна
    репліка отримує лише 1.2% запитів. `weight` дозволяє явно задати пропорції, а `ip_hash` —
