@@ -4,7 +4,7 @@
 (центральний склад → регіональні склади → склади СТО).
 
 Стек: Python 3.12 · FastAPI · SQLAlchemy 2 (async) · PostgreSQL 16 · Alembic · Docker ·
-Ruff · Black · pre-commit · Nginx (балансування на 3 репліки).
+Ruff · Black · pre-commit · Nginx (балансування на 3 репліки) · Redis (кеш).
 
 ![Архітектура](docs/diagrams/01-architecture.png)
 
@@ -75,3 +75,4 @@ bash scripts/precommit_demo.sh   # демонстрація блокування
 2. [Архітектура](docs/02-architecture.md)
 3. [Контроль якості коду](docs/03-code-quality.md)
 4. [ЛР6: балансування навантаження Nginx](docs/06-load-balancing.md)
+5. [ЛР7: оптимізація продуктивності](docs/07-optimization.md)

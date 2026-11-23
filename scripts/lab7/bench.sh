@@ -21,7 +21,7 @@ STRESS_CONNS="${STRESS_CONNS:-50}"
 MODE="${MODE:-local}"
 BASE_URL="${BASE_URL:-http://localhost}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$(cd "$HERE/../.." && pwd)"
+ROOT="${PROJECT_ROOT:-$(cd "$HERE/../.." && pwd)}"
 RESULTS_DIR="${RESULTS_DIR:-$ROOT/docs/lab7/results}"
 mkdir -p "$RESULTS_DIR"
 
@@ -29,6 +29,7 @@ if [ "$MODE" = "docker" ]; then
     MONITOR_MODE=docker
     reset_stack() {
         (cd "$ROOT" && docker compose restart api-1 api-2 api-3 nginx >/dev/null 2>&1)
+        (cd "$ROOT" && docker compose exec -T redis redis-cli flushall >/dev/null 2>&1) || true
         for _ in $(seq 60); do curl -fs "$BASE_URL/api/v1/health" >/dev/null && break; sleep 1; done
         sleep 3
     }
