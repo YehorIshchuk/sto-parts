@@ -1,0 +1,13 @@
+-- Базова версія: історія переміщень, запит позицій за part_id (+ N+1 на transfers/warehouses)
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM transfer_items WHERE part_id = 123;
+                                                  QUERY PLAN
+--------------------------------------------------------------------------------------------------------------
+ Seq Scan on transfer_items  (cost=0.00..2171.01 rows=24 width=16) (actual time=0.074..4.940 rows=25 loops=1)
+   Filter: (part_id = 123)
+   Rows Removed by Filter: 119896
+   Buffers: shared hit=672
+ Planning:
+   Buffers: shared hit=88
+ Planning Time: 0.328 ms
+ Execution Time: 4.976 ms
+(8 rows)

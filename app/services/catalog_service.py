@@ -1,10 +1,15 @@
-"""Бізнес-логіка: наявність запчастин, залишки складів, переміщення, звіт про дефіцит."""
+"""Бізнес-логіка: наявність запчастин, залишки складів, переміщення, звіт про дефіцит.
+
+Оптимізація (ЛР7, етап 1): кожен ендпоінт виконує фіксовану кількість SQL-запитів
+(1–3) замість N+1. Фільтрація, сортування, пагінація та агрегація виконуються в
+PostgreSQL, а в Python потрапляють лише рядки, потрібні для відповіді, —
+без створення ORM-об'єктів.
+"""
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Part, ServiceStation, StockItem, TransferItem, Warehouse, WarehouseLevel
 from app.schemas.catalog import (
     AvailabilityLocation,
     LowStockReport,
@@ -17,61 +22,88 @@ from app.schemas.catalog import (
 )
 
 
-async def _get_part(session: AsyncSession, sku: str) -> Part:
-    part = await session.scalar(select(Part).where(Part.sku == sku))
+async def _get_part(session: AsyncSession, sku: str):
+    part = (
+        await session.execute(
+            text("SELECT id, sku, name FROM parts WHERE sku = :sku"), {"sku": sku}
+        )
+    ).first()
     if part is None:
         raise HTTPException(status_code=404, detail=f"Запчастину {sku} не знайдено")
     return part
 
 
-def _distance(wh: Warehouse, own_id: int, region_id: int | None) -> int:
-    if wh.id == own_id:
-        return 0
-    if wh.id == region_id:
-        return 1
-    if wh.level == WarehouseLevel.STATION and wh.parent_id == region_id:
-        return 2
-    if wh.level == WarehouseLevel.CENTRAL:
-        return 3
-    if wh.level == WarehouseLevel.REGIONAL:
-        return 4
-    return 5
+# Відстань в ієрархії складів обчислюється в SQL одним виразом CASE.
+AVAILABILITY_SQL = text(
+    """
+    SELECT w.id, w.code, w.name, w.level,
+           si.quantity - si.reserved AS available,
+           CASE
+               WHEN w.id = :own_id THEN 0
+               WHEN w.id = :region_id THEN 1
+               WHEN w.level = 'station' AND w.parent_id = :region_id THEN 2
+               WHEN w.level = 'central' THEN 3
+               WHEN w.level = 'regional' THEN 4
+               ELSE 5
+           END AS distance,
+           SUM(si.quantity - si.reserved) OVER () AS total_available
+    FROM stock_items si
+    JOIN warehouses w ON w.id = si.warehouse_id
+    WHERE si.part_id = :part_id AND si.quantity > si.reserved
+    ORDER BY distance, available DESC, w.code
+    LIMIT :limit
+"""
+)
 
 
 async def get_part_availability(
     session: AsyncSession, sku: str, station_id: int, limit: int
 ) -> PartAvailability:
     part = await _get_part(session, sku)
-    station = await session.get(ServiceStation, station_id)
-    if station is None:
-        raise HTTPException(status_code=404, detail=f"СТО {station_id} не знайдено")
-    own = await station.awaitable_attrs.warehouse
-
-    items = (await session.scalars(select(StockItem).where(StockItem.part_id == part.id))).all()
-    locations = []
-    for item in items:
-        available = item.quantity - item.reserved
-        if available <= 0:
-            continue
-        wh = await item.awaitable_attrs.warehouse
-        locations.append(
-            AvailabilityLocation(
-                warehouse_id=wh.id,
-                code=wh.code,
-                name=wh.name,
-                level=wh.level,
-                distance=_distance(wh, own.id, own.parent_id),
-                available=available,
-            )
+    own = (
+        await session.execute(
+            text(
+                "SELECT w.id, w.parent_id FROM service_stations s"
+                " JOIN warehouses w ON w.id = s.warehouse_id WHERE s.id = :sid"
+            ),
+            {"sid": station_id},
         )
-    locations.sort(key=lambda loc: (loc.distance, -loc.available, loc.code))
+    ).first()
+    if own is None:
+        raise HTTPException(status_code=404, detail=f"СТО {station_id} не знайдено")
+
+    rows = (
+        await session.execute(
+            AVAILABILITY_SQL,
+            {"own_id": own.id, "region_id": own.parent_id, "part_id": part.id, "limit": limit},
+        )
+    ).all()
     return PartAvailability(
         sku=part.sku,
         part_name=part.name,
         station_id=station_id,
-        total_available=sum(loc.available for loc in locations),
-        locations=locations[:limit],
+        total_available=rows[0].total_available if rows else 0,
+        locations=[
+            AvailabilityLocation(
+                warehouse_id=r.id,
+                code=r.code,
+                name=r.name,
+                level=r.level,
+                distance=r.distance,
+                available=r.available,
+            )
+            for r in rows
+        ],
     )
+
+
+def _stock_filters(category: str | None, low_only: bool) -> str:
+    sql = "si.warehouse_id = :wid"
+    if category:
+        sql += " AND p.category = :category"
+    if low_only:
+        sql += " AND si.quantity < si.min_level"
+    return sql
 
 
 async def get_warehouse_stock(
@@ -82,118 +114,153 @@ async def get_warehouse_stock(
     page: int,
     size: int,
 ) -> StockPage:
-    if await session.get(Warehouse, warehouse_id) is None:
+    exists = await session.scalar(
+        text("SELECT 1 FROM warehouses WHERE id = :wid"), {"wid": warehouse_id}
+    )
+    if exists is None:
         raise HTTPException(status_code=404, detail=f"Склад {warehouse_id} не знайдено")
 
-    items = (
-        await session.scalars(select(StockItem).where(StockItem.warehouse_id == warehouse_id))
-    ).all()
-    rows = []
-    for item in items:
-        part = await item.awaitable_attrs.part
-        if category and part.category != category:
-            continue
-        is_low = item.quantity < item.min_level
-        if low_only and not is_low:
-            continue
-        rows.append(
-            StockRow(
-                sku=part.sku,
-                name=part.name,
-                brand=part.brand,
-                category=part.category,
-                quantity=item.quantity,
-                reserved=item.reserved,
-                available=item.quantity - item.reserved,
-                min_level=item.min_level,
-                is_low=is_low,
-            )
+    where = _stock_filters(category, low_only)
+    params = {"wid": warehouse_id, "category": category, "size": size, "offset": (page - 1) * size}
+    rows = (
+        await session.execute(
+            text(
+                f"""
+                SELECT p.sku, p.name, p.brand, p.category,
+                       si.quantity, si.reserved, si.min_level,
+                       COUNT(*) OVER () AS total
+                FROM stock_items si
+                JOIN parts p ON p.id = si.part_id
+                WHERE {where}
+                ORDER BY p.sku
+                LIMIT :size OFFSET :offset
+            """
+            ),
+            params,
         )
-    rows.sort(key=lambda r: r.sku)
-    start = (page - 1) * size
+    ).all()
+    if rows:
+        total = rows[0].total
+    else:  # сторінка за межами результату — загальну кількість рахуємо окремо
+        total = await session.scalar(
+            text(
+                "SELECT COUNT(*) FROM stock_items si JOIN parts p ON p.id = si.part_id"
+                f" WHERE {where}"
+            ),
+            params,
+        )
     return StockPage(
         warehouse_id=warehouse_id,
-        total=len(rows),
+        total=total,
         page=page,
         size=size,
-        items=rows[start : start + size],
+        items=[
+            StockRow(
+                sku=r.sku,
+                name=r.name,
+                brand=r.brand,
+                category=r.category,
+                quantity=r.quantity,
+                reserved=r.reserved,
+                available=r.quantity - r.reserved,
+                min_level=r.min_level,
+                is_low=r.quantity < r.min_level,
+            )
+            for r in rows
+        ],
     )
+
+
+MOVEMENTS_SQL = text(
+    """
+    SELECT t.id, t.created_at, t.status, src.code AS source_code,
+           dst.code AS destination_code, ti.quantity
+    FROM transfer_items ti
+    JOIN transfers t ON t.id = ti.transfer_id
+    JOIN warehouses src ON src.id = t.source_id
+    JOIN warehouses dst ON dst.id = t.destination_id
+    WHERE ti.part_id = :part_id
+    ORDER BY t.created_at DESC, t.id DESC
+    LIMIT :limit
+"""
+)
 
 
 async def get_part_movements(session: AsyncSession, sku: str, limit: int) -> list[PartMovement]:
     part = await _get_part(session, sku)
-    items = (
-        await session.scalars(select(TransferItem).where(TransferItem.part_id == part.id))
-    ).all()
-    movements = []
-    for item in items:
-        transfer = await item.awaitable_attrs.transfer
-        source = await session.get(Warehouse, transfer.source_id)
-        destination = await session.get(Warehouse, transfer.destination_id)
-        movements.append(
-            PartMovement(
-                transfer_id=transfer.id,
-                created_at=transfer.created_at,
-                status=transfer.status,
-                source_code=source.code,
-                destination_code=destination.code,
-                quantity=item.quantity,
-            )
+    rows = (await session.execute(MOVEMENTS_SQL, {"part_id": part.id, "limit": limit})).all()
+    return [
+        PartMovement(
+            transfer_id=r.id,
+            created_at=r.created_at,
+            status=r.status,
+            source_code=r.source_code,
+            destination_code=r.destination_code,
+            quantity=r.quantity,
         )
-    movements.sort(key=lambda m: (m.created_at, m.transfer_id), reverse=True)
-    return movements[:limit]
+        for r in rows
+    ]
+
+
+# Регіон складу: для СТО — батьківський регіональний склад, для інших — сам склад.
+REPORT_BY_REGION_SQL = text(
+    """
+    WITH s AS (
+        SELECT si.warehouse_id, si.quantity, si.min_level,
+               CASE WHEN w.level = 'station' THEN w.parent_id ELSE w.id END AS region_id
+        FROM stock_items si
+        JOIN warehouses w ON w.id = si.warehouse_id
+    )
+    SELECT r.code, r.name,
+           COUNT(DISTINCT s.warehouse_id) AS warehouses,
+           COUNT(*) AS positions,
+           COUNT(*) FILTER (WHERE s.quantity < s.min_level) AS low_positions,
+           COALESCE(SUM(s.min_level - s.quantity) FILTER (WHERE s.quantity < s.min_level), 0)
+               AS deficit_units
+    FROM s
+    JOIN warehouses r ON r.id = s.region_id
+    GROUP BY r.code, r.name
+    ORDER BY deficit_units DESC, r.code
+"""
+)
+
+REPORT_TOP_PARTS_SQL = text(
+    """
+    SELECT p.sku, p.name, COUNT(*) AS low_locations,
+           SUM(si.min_level - si.quantity) AS deficit_units
+    FROM stock_items si
+    JOIN parts p ON p.id = si.part_id
+    WHERE si.quantity < si.min_level
+    GROUP BY p.sku, p.name
+    ORDER BY deficit_units DESC, p.sku
+    LIMIT :top
+"""
+)
 
 
 async def get_low_stock_report(session: AsyncSession, top: int = 10) -> LowStockReport:
-    warehouses = {w.id: w for w in (await session.scalars(select(Warehouse))).all()}
-    parts = {p.id: p for p in (await session.scalars(select(Part))).all()}
-    stock = (await session.scalars(select(StockItem))).all()
-
-    def region_of(wh: Warehouse) -> Warehouse:
-        return warehouses[wh.parent_id] if wh.level == WarehouseLevel.STATION else wh
-
-    regions: dict[str, dict] = {}
-    by_part: dict[int, list[int]] = {}
-    low_total = 0
-    for item in stock:
-        region = region_of(warehouses[item.warehouse_id])
-        entry = regions.setdefault(
-            region.code,
-            {"name": region.name, "warehouses": set(), "low": 0, "deficit": 0},
-        )
-        entry["warehouses"].add(item.warehouse_id)
-        if item.quantity < item.min_level:
-            deficit = item.min_level - item.quantity
-            low_total += 1
-            entry["low"] += 1
-            entry["deficit"] += deficit
-            by_part.setdefault(item.part_id, []).append(deficit)
-
-    by_region = [
-        RegionDeficit(
-            region_code=code,
-            region_name=e["name"],
-            warehouses=len(e["warehouses"]),
-            low_positions=e["low"],
-            deficit_units=e["deficit"],
-        )
-        for code, e in regions.items()
-    ]
-    by_region.sort(key=lambda r: (-r.deficit_units, r.region_code))
-
-    top_parts = [
-        PartDeficit(
-            sku=parts[pid].sku,
-            name=parts[pid].name,
-            low_locations=len(deficits),
-            deficit_units=sum(deficits),
-        )
-        for pid, deficits in by_part.items()
-    ]
-    top_parts.sort(key=lambda p: (-p.deficit_units, p.sku))
+    regions = (await session.execute(REPORT_BY_REGION_SQL)).all()
+    parts = (await session.execute(REPORT_TOP_PARTS_SQL, {"top": top})).all()
     return LowStockReport(
-        total_positions=len(stock),
-        low_positions=low_total,
-        by_region=by_region,
-        top_parts=top_parts[:top],
+        total_positions=sum(r.positions for r in regions),
+        low_positions=sum(r.low_positions for r in regions),
+        by_region=[
+            RegionDeficit(
+                region_code=r.code,
+                region_name=r.name,
+                warehouses=r.warehouses,
+                low_positions=r.low_positions,
+                deficit_units=r.deficit_units,
+            )
+            for r in regions
+        ],
+        top_parts=[
+            PartDeficit(
+                sku=p.sku,
+                name=p.name,
+                low_locations=p.low_locations,
+                deficit_units=p.deficit_units,
+            )
+            for p in parts
+        ],
     )

@@ -1,7 +1,7 @@
 -- Профіль навантаження ЛР7: змішаний сценарій роботи мережі СТО.
 -- Однаковий для всіх етапів («ДО» і «ПІСЛЯ»), тож метрики порівнянні.
 --
---   wrk -t2 -c50 -d60s --timeout 10s -s scripts/lab7/profile.lua http://host
+--   wrk -t2 -c8 -d60s --timeout 10s -s scripts/lab7/profile.lua http://host
 --   ENDPOINT=availability wrk ... -s profile.lua ...   # лише один тип запиту
 --
 -- Частки запитів:
@@ -67,10 +67,11 @@ function done(summary, latency, requests)
   local errors = e.connect + e.read + e.write + e.timeout + e.status
   io.write(string.format(
     'RESULT {"requests": %d, "duration_s": %.2f, "rps": %.2f, "lat_avg_ms": %.2f, ' ..
-    '"lat_p50_ms": %.2f, "lat_p95_ms": %.2f, "lat_p99_ms": %.2f, "lat_max_ms": %.2f, ' ..
+    '"ok_rps": %.2f, "lat_p50_ms": %.2f, "lat_p95_ms": %.2f, "lat_p99_ms": %.2f, "lat_max_ms": %.2f, ' ..
     '"errors": %d, "timeouts": %d, "non_2xx": %d, "error_rate_pct": %.3f}\n',
     summary.requests, summary.duration / 1e6, summary.requests / (summary.duration / 1e6),
-    latency.mean / 1000, latency:percentile(50) / 1000, latency:percentile(95) / 1000,
+    latency.mean / 1000, (summary.requests - errors) / (summary.duration / 1e6),
+    latency:percentile(50) / 1000, latency:percentile(95) / 1000,
     latency:percentile(99) / 1000, latency.max / 1000,
     errors, e.timeout, e.status, 100 * errors / math.max(summary.requests, 1)))
 end

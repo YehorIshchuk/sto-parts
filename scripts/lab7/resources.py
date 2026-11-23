@@ -6,7 +6,7 @@
     python3 scripts/lab7/resources.py proc   > stats.json   # процеси Linux (/proc)
     python3 scripts/lab7/resources.py docker > stats.json   # контейнери (docker stats)
 
-CPU — у «ядрах» (1.0 = одне повністю завантажене ядро), RAM — у МБ.
+CPU — у «ядрах» (1.0 = одне повністю завантажене ядро), RAM — у МБ (PSS для proc).
 """
 
 import json
@@ -39,6 +39,17 @@ def _group_from_cmdline(cmd: str) -> str | None:
     return None
 
 
+def _pss_mb(proc: Path, rss_bytes: int) -> float:
+    """PSS: спільна пам'ять ділиться між процесами (інакше PostgreSQL рахується в рази більше)."""
+    try:
+        for line in (proc / "smaps_rollup").read_text().splitlines():
+            if line.startswith("Pss:"):
+                return int(line.split()[1]) / 1024
+    except OSError:
+        pass
+    return rss_bytes / 2**20
+
+
 def sample_proc() -> tuple[dict[str, float], dict[str, float]]:
     """Сумарні CPU-тіки та RSS (МБ) по групах процесів."""
     hz, page = os.sysconf("SC_CLK_TCK"), os.sysconf("SC_PAGE_SIZE")
@@ -55,7 +66,7 @@ def sample_proc() -> tuple[dict[str, float], dict[str, float]]:
         group = _group_from_cmdline(cmd)
         if group:
             ticks[group] = ticks.get(group, 0) + (int(fields[11]) + int(fields[12])) / hz
-            rss[group] = rss.get(group, 0) + int(fields[21]) * page / 2**20
+            rss[group] = rss.get(group, 0) + _pss_mb(proc, int(fields[21]) * page)
     return ticks, rss
 
 

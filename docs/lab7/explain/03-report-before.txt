@@ -1,0 +1,11 @@
+-- Базова версія звіту: вивантаження ВСІХ залишків у Python
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM stock_items;
+                                                   QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------
+ Seq Scan on stock_items  (cost=0.00..1467.00 rows=80000 width=40) (actual time=0.008..4.881 rows=80000 loops=1)
+   Buffers: shared hit=667
+ Planning:
+   Buffers: shared hit=111
+ Planning Time: 0.350 ms
+ Execution Time: 7.971 ms
+(6 rows)
