@@ -16,6 +16,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from app.core.config import settings
 from app.db.session import get_session
 from app.main import app
 from app.models import Base
@@ -68,7 +69,8 @@ SEED_SQL = [
 
 
 @pytest.fixture
-async def pg_client():
+async def pg_client(monkeypatch):
+    monkeypatch.setattr(settings, "cache_enabled", False)
     if not await _ensure_database():
         pytest.skip("PostgreSQL недоступний")
     engine = create_async_engine(TEST_URL)

@@ -48,8 +48,11 @@ class Settings(BaseSettings):
     db_max_overflow: int = 0
     db_echo: bool = False
 
-    # --- Redis (кешування, наступні етапи) ---
+    # --- Redis: кеш «важких» агрегатів (ЛР7) ---
     redis_url: str = "redis://localhost:6379/0"
+    cache_enabled: bool = True
+    cache_ttl_tree_s: int = 30  # дерево складів (дашборд логіста)
+    cache_ttl_report_s: int = 60  # звіт про дефіцит (аналітика)
 
     # Дозволяє повністю перевизначити рядок підключення (наприклад, для тестів).
     database_url_override: str | None = Field(default=None, alias="DATABASE_URL")

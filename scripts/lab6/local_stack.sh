@@ -59,6 +59,11 @@ nginx_running() { [ -f /tmp/nginx.pid ] && kill -0 "$(cat /tmp/nginx.pid)" 2>/de
 
 case "${1:-}" in
     up)
+        # Redis для кешу (ЛР7), якщо встановлений і ще не запущений.
+        if command -v redis-server >/dev/null && ! redis-cli ping >/dev/null 2>&1; then
+            redis-server --daemonize yes --save "" --appendonly no >/dev/null
+        fi
+        redis-cli flushall >/dev/null 2>&1 || true   # кожен прогін — з холодним кешем
         render_nginx "${2:-round_robin}"
         for n in 1 2 3; do start_replica "$n"; done
         nginx_running && nginx -s stop -p "$PREFIX" -c "$PREFIX/nginx.conf" && sleep 0.5

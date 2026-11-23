@@ -1,0 +1,14 @@
+=== Етап: indexes (local, http://localhost) ===
+Прогрів 10 с...
+1) Робочий профіль: 60 с, 8 клієнтів
+   {"requests": 21014, "duration_s": 60.05, "rps": 349.96, "lat_avg_ms": 23.59, "ok_rps": 349.96, "lat_p50_ms": 21.64, "lat_p95_ms": 49.29, "lat_p99_ms": 65.53, "lat_max_ms": 159.97, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+   ресурси: {"api": {"cpu_avg_cores": 1.04, "cpu_max_cores": 1.19, "mem_avg_mb": 219.3, "mem_max_mb": 222.8}, "postgres": {"cpu_avg_cores": 0.84, "cpu_max_cores": 0.94, "mem_avg_mb": 215.9, "mem_max_mb": 217.3}, "nginx": {"cpu_avg_cores": 0.04, "cpu_max_cores": 0.07, "mem_avg_mb": 6.0, "mem_max_mb": 6.1}, "total": {"cpu_avg_cores": 1.92, "mem_max_mb": 446.1}, "samples": 55}
+2) По ендпоінтах: по 15 с, 8 клієнтів
+   availability: {"requests": 7183, "duration_s": 15.04, "rps": 477.74, "lat_avg_ms": 17.89, "ok_rps": 477.74, "lat_p50_ms": 15.64, "lat_p95_ms": 35.97, "lat_p99_ms": 74.53, "lat_max_ms": 139.25, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+   stock: {"requests": 6884, "duration_s": 15.05, "rps": 457.53, "lat_avg_ms": 18.01, "ok_rps": 457.53, "lat_p50_ms": 16.38, "lat_p95_ms": 35.14, "lat_p99_ms": 54.30, "lat_max_ms": 117.69, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+   movements: {"requests": 8236, "duration_s": 15.04, "rps": 547.70, "lat_avg_ms": 15.44, "ok_rps": 547.70, "lat_p50_ms": 13.69, "lat_p95_ms": 30.70, "lat_p99_ms": 63.48, "lat_max_ms": 113.36, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+   tree: {"requests": 2348, "duration_s": 15.04, "rps": 156.10, "lat_avg_ms": 51.47, "ok_rps": 156.10, "lat_p50_ms": 49.38, "lat_p95_ms": 88.54, "lat_p99_ms": 114.44, "lat_max_ms": 187.67, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+   report: {"requests": 1670, "duration_s": 15.09, "rps": 110.70, "lat_avg_ms": 72.20, "ok_rps": 110.70, "lat_p50_ms": 71.53, "lat_p95_ms": 112.10, "lat_p99_ms": 139.69, "lat_max_ms": 200.16, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+3) Стрес: 30 с, 50 клієнтів
+   {"requests": 10230, "duration_s": 30.04, "rps": 340.56, "lat_avg_ms": 154.41, "ok_rps": 340.56, "lat_p50_ms": 136.69, "lat_p95_ms": 349.84, "lat_p99_ms": 470.19, "lat_max_ms": 737.29, "errors": 0, "timeouts": 0, "non_2xx": 0, "error_rate_pct": 0.000}
+Збережено: /home/claude/sto-parts/docs/lab7/results/indexes.json

@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 
 from app.api.router import api_router
+from app.core.cache import close_redis
 from app.core.config import settings
 from app.core.instance import next_request_number
 from app.db.session import db_query_count, engine
@@ -15,8 +16,9 @@ from app.db.session import db_query_count, engine
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
-    # Коректно закриваємо пул з'єднань при зупинці екземпляра.
+    # Коректно закриваємо пули з'єднань при зупинці екземпляра.
     await engine.dispose()
+    await close_redis()
 
 
 def create_app() -> FastAPI:

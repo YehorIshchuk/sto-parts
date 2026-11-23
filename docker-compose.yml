@@ -3,7 +3,7 @@
 #   docker compose up --build -d
 #   curl -s localhost/api/v1/whoami          # через балансувальник
 #
-# Алгоритм балансування: LB_ALGO=round_robin | least_conn | weighted | ip_hash
+# Алгоритм балансування: LB_ALGO=round_robin | least_conn | weighted | ip_hash | single
 #   LB_ALGO=least_conn docker compose up -d --force-recreate nginx
 
 x-api: &api
@@ -15,6 +15,8 @@ x-api: &api
   depends_on:
     migrate:
       condition: service_completed_successfully
+    redis:
+      condition: service_healthy
   healthcheck:
     test: ["CMD", "python", "-c",
            "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
@@ -44,7 +46,8 @@ services:
 
   migrate:
     build: .
-    command: sh -c "alembic upgrade head && python -m scripts.seed"
+    # Великий детермінований набір даних для навантажувальних тестів (ЛР7).
+    command: sh -c "alembic upgrade head && python -m scripts.seed_large --if-empty"
     env_file: .env.example
     environment:
       POSTGRES_HOST: db
@@ -94,9 +97,16 @@ services:
       api-3:
         condition: service_healthy
 
+  # Кеш «важких» агрегатів (ЛР7). Без persistence: це кеш, а не сховище.
   redis:
     image: redis:7-alpine
-    profiles: ["full"]
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb",
+              "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
 
 volumes:
   pgdata:

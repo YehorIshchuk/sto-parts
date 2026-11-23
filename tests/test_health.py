@@ -2,13 +2,15 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
+from app.core.config import settings
 from app.db.session import build_engine, get_session
 from app.main import app
 from app.models import Base
 
 
 @pytest.fixture
-async def client():
+async def client(monkeypatch):
+    monkeypatch.setattr(settings, "cache_enabled", False)
     # Ізольована in-memory БД, щоб тести не залежали від запущеного PostgreSQL.
     engine = build_engine("sqlite+aiosqlite:///:memory:")
     async with engine.begin() as conn:
