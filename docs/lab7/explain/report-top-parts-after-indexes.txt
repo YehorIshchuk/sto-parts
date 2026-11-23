@@ -1,0 +1,37 @@
+-- report-top-parts
+SELECT p.sku, p.name, COUNT(*) AS low_locations,
+       SUM(si.min_level - si.quantity) AS deficit_units
+FROM stock_items si JOIN parts p ON p.id = si.part_id
+WHERE si.quantity < si.min_level
+GROUP BY p.sku, p.name ORDER BY deficit_units DESC, p.sku LIMIT 10
+
+-- Медіана Execution Time за 7 запусків: 6.172 ms (окремі: 5.887 9.290 6.172 10.494 6.239 5.887 5.677)
+
+                                                                                   QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1163.11..1163.14 rows=10 width=60) (actual time=5.470..5.473 rows=10 loops=1)
+   Buffers: shared hit=115
+   ->  Sort  (cost=1163.11..1175.61 rows=5000 width=60) (actual time=5.468..5.471 rows=10 loops=1)
+         Sort Key: (sum((si.min_level - si.quantity))) DESC, p.sku
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=115
+         ->  HashAggregate  (cost=1005.07..1055.07 rows=5000 width=60) (actual time=4.579..4.949 rows=3624 loops=1)
+               Group Key: p.sku, p.name
+               Batches: 1  Memory Usage: 721kB
+               Buffers: shared hit=109
+               ->  Hash Join  (cost=194.78..671.73 rows=26667 width=52) (actual time=1.446..2.917 rows=6444 loops=1)
+                     Hash Cond: (si.part_id = p.id)
+                     Buffers: shared hit=109
+                     ->  Index Only Scan using ix_stock_items_low_stock on stock_items si  (cost=0.28..407.17 rows=26667 width=12) (actual time=0.016..0.534 rows=6444 loops=1)
+                           Heap Fetches: 0
+                           Buffers: shared hit=27
+                     ->  Hash  (cost=132.00..132.00 rows=5000 width=48) (actual time=1.396..1.397 rows=5000 loops=1)
+                           Buckets: 8192  Batches: 1  Memory Usage: 463kB
+                           Buffers: shared hit=82
+                           ->  Seq Scan on parts p  (cost=0.00..132.00 rows=5000 width=48) (actual time=0.007..0.418 rows=5000 loops=1)
+                                 Buffers: shared hit=82
+ Planning:
+   Buffers: shared hit=350
+ Planning Time: 0.870 ms
+ Execution Time: 5.677 ms
+(25 rows)

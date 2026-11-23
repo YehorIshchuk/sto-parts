@@ -203,22 +203,28 @@ async def get_part_movements(session: AsyncSession, sku: str, limit: int) -> lis
 
 
 # Регіон складу: для СТО — батьківський регіональний склад, для інших — сам склад.
+# Етап 2 (за EXPLAIN): спершу агрегуємо 80 тис. залишків до 206 рядків «по складу»
+# (один HashAggregate), і лише потім зводимо склади в регіони. Попередній варіант
+# з'єднував усі 80 тис. рядків за виразом CASE і сортував їх для COUNT(DISTINCT).
 REPORT_BY_REGION_SQL = text(
     """
-    WITH s AS (
-        SELECT si.warehouse_id, si.quantity, si.min_level,
-               CASE WHEN w.level = 'station' THEN w.parent_id ELSE w.id END AS region_id
-        FROM stock_items si
-        JOIN warehouses w ON w.id = si.warehouse_id
+    WITH per_warehouse AS (
+        SELECT warehouse_id,
+               COUNT(*) AS positions,
+               COUNT(*) FILTER (WHERE quantity < min_level) AS low_positions,
+               COALESCE(SUM(min_level - quantity) FILTER (WHERE quantity < min_level), 0)
+                   AS deficit_units
+        FROM stock_items
+        GROUP BY warehouse_id
     )
     SELECT r.code, r.name,
-           COUNT(DISTINCT s.warehouse_id) AS warehouses,
-           COUNT(*) AS positions,
-           COUNT(*) FILTER (WHERE s.quantity < s.min_level) AS low_positions,
-           COALESCE(SUM(s.min_level - s.quantity) FILTER (WHERE s.quantity < s.min_level), 0)
-               AS deficit_units
-    FROM s
-    JOIN warehouses r ON r.id = s.region_id
+           COUNT(*) AS warehouses,
+           SUM(pw.positions) AS positions,
+           SUM(pw.low_positions) AS low_positions,
+           SUM(pw.deficit_units) AS deficit_units
+    FROM per_warehouse pw
+    JOIN warehouses w ON w.id = pw.warehouse_id
+    JOIN warehouses r ON r.id = CASE WHEN w.level = 'station' THEN w.parent_id ELSE w.id END
     GROUP BY r.code, r.name
     ORDER BY deficit_units DESC, r.code
 """

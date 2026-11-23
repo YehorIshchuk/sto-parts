@@ -1,0 +1,26 @@
+-- stock-central
+SELECT p.sku, p.name, si.quantity, si.reserved, si.min_level, COUNT(*) OVER () AS total
+FROM stock_items si JOIN parts p ON p.id = si.part_id
+WHERE si.warehouse_id = 1 AND si.quantity < si.min_level
+ORDER BY p.sku LIMIT 50
+
+-- Медіана Execution Time за 7 запусків: 6.812 ms (окремі: 5.899 7.595 6.681 7.166 6.812 7.461 4.196)
+
+                                                                          QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.56..138.47 rows=50 width=64) (actual time=4.109..4.119 rows=50 loops=1)
+   Buffers: shared hit=10486
+   ->  WindowAgg  (cost=0.56..4556.86 rows=1652 width=64) (actual time=4.108..4.114 rows=50 loops=1)
+         Buffers: shared hit=10486
+         ->  Nested Loop  (cost=0.56..4536.21 rows=1652 width=56) (actual time=0.064..3.987 rows=383 loops=1)
+               Buffers: shared hit=10486
+               ->  Index Scan using ix_parts_sku on parts p  (cost=0.28..248.28 rows=5000 width=48) (actual time=0.010..0.598 rows=5000 loops=1)
+                     Buffers: shared hit=103
+               ->  Index Scan using ix_stock_items_low_stock on stock_items si  (cost=0.28..0.86 rows=1 width=16) (actual time=0.001..0.001 rows=0 loops=5000)
+                     Index Cond: ((warehouse_id = 1) AND (part_id = p.id))
+                     Buffers: shared hit=10383
+ Planning:
+   Buffers: shared hit=334
+ Planning Time: 0.792 ms
+ Execution Time: 4.196 ms
+(15 rows)

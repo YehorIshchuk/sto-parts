@@ -1,0 +1,43 @@
+-- report-by-region
+WITH s AS (
+    SELECT si.warehouse_id, si.quantity, si.min_level,
+           CASE WHEN w.level = 'station' THEN w.parent_id ELSE w.id END AS region_id
+    FROM stock_items si JOIN warehouses w ON w.id = si.warehouse_id)
+SELECT r.code, COUNT(DISTINCT s.warehouse_id), COUNT(*),
+       COUNT(*) FILTER (WHERE s.quantity < s.min_level),
+       COALESCE(SUM(s.min_level - s.quantity) FILTER (WHERE s.quantity < s.min_level), 0)
+FROM s JOIN warehouses r ON r.id = s.region_id GROUP BY r.code
+
+-- Медіана Execution Time за 7 запусків: 59.645 ms (окремі: 46.465 46.974 71.347 59.645 63.519 69.692 40.605)
+
+                                                                              QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=43.14..11402.50 rows=206 width=46) (actual time=7.613..40.466 rows=6 loops=1)
+   Group Key: r.code
+   Buffers: shared hit=1319
+   ->  Incremental Sort  (cost=43.14..9800.44 rows=80000 width=26) (actual time=1.706..34.489 rows=80000 loops=1)
+         Sort Key: r.code, si.warehouse_id
+         Presorted Key: r.code
+         Full-sort Groups: 6  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+         Pre-sorted Groups: 6  Sort Method: quicksort  Average Memory: 977kB  Peak Memory: 1088kB
+         Buffers: shared hit=1319
+         ->  Nested Loop  (cost=0.44..5355.84 rows=80000 width=26) (actual time=0.027..18.157 rows=80000 loops=1)
+               Buffers: shared hit=1313
+               ->  Nested Loop  (cost=0.14..773.56 rows=206 width=18) (actual time=0.015..3.574 rows=206 loops=1)
+                     Join Filter: (r.id = CASE WHEN (w.level = 'station'::warehouse_level) THEN w.parent_id ELSE w.id END)
+                     Rows Removed by Join Filter: 42230
+                     Buffers: shared hit=16
+                     ->  Index Scan using ix_warehouses_code on warehouses r  (cost=0.14..24.36 rows=206 width=18) (actual time=0.004..0.033 rows=206 loops=1)
+                           Buffers: shared hit=12
+                     ->  Materialize  (cost=0.00..7.09 rows=206 width=12) (actual time=0.000..0.007 rows=206 loops=206)
+                           Buffers: shared hit=4
+                           ->  Seq Scan on warehouses w  (cost=0.00..6.06 rows=206 width=12) (actual time=0.004..0.024 rows=206 loops=1)
+                                 Buffers: shared hit=4
+               ->  Index Scan using ix_stock_items_warehouse_id on stock_items si  (cost=0.29..18.36 rows=388 width=12) (actual time=0.003..0.037 rows=388 loops=206)
+                     Index Cond: (warehouse_id = w.id)
+                     Buffers: shared hit=1297
+ Planning:
+   Buffers: shared hit=231
+ Planning Time: 0.601 ms
+ Execution Time: 40.605 ms
+(28 rows)

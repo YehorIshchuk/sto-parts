@@ -3,7 +3,7 @@
 import enum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, Enum, ForeignKey, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, Enum, ForeignKey, Index, String, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin
@@ -21,6 +21,16 @@ class StockItem(TimestampMixin, Base):
         UniqueConstraint("warehouse_id", "part_id", name="uq_stock_items_warehouse_part"),
         CheckConstraint("quantity >= 0", name="quantity_non_negative"),
         CheckConstraint("reserved >= 0 AND reserved <= quantity", name="reserved_valid"),
+        # ЛР7: частковий покривний індекс лише для дефіцитних позицій (~8% рядків).
+        # Обслуговує фільтр low_only у залишках складу та топ дефіциту у звіті
+        # (index-only scan замість повного перебору таблиці).
+        Index(
+            "ix_stock_items_low_stock",
+            "warehouse_id",
+            "part_id",
+            postgresql_include=["quantity", "min_level"],
+            postgresql_where=text("quantity < min_level"),
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -74,6 +84,9 @@ class TransferItem(Base):
     __tablename__ = "transfer_items"
     __table_args__ = (
         UniqueConstraint("transfer_id", "part_id", name="uq_transfer_items_transfer_part"),
+        # ЛР7: історія переміщень запчастини шукає позиції за part_id.
+        # transfer_id окремого індексу не потребує — його покриває унікальний індекс вище.
+        Index("ix_transfer_items_part_id", "part_id"),
         CheckConstraint("quantity > 0", name="quantity_positive"),
     )
 

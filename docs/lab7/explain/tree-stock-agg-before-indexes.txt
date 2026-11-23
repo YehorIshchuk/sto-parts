@@ -1,0 +1,20 @@
+-- tree-stock-agg
+SELECT warehouse_id, COALESCE(SUM(quantity), 0),
+       COUNT(*) FILTER (WHERE quantity < min_level)
+FROM stock_items GROUP BY warehouse_id
+
+-- Медіана Execution Time за 7 запусків: 13.905 ms (окремі: 13.567 21.090 13.558 13.272 13.905 23.810 23.435)
+
+                                                      QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=2267.00..2269.06 rows=206 width=20) (actual time=23.241..23.274 rows=206 loops=1)
+   Group Key: warehouse_id
+   Batches: 1  Memory Usage: 64kB
+   Buffers: shared hit=667
+   ->  Seq Scan on stock_items  (cost=0.00..1467.00 rows=80000 width=12) (actual time=0.008..7.273 rows=80000 loops=1)
+         Buffers: shared hit=667
+ Planning:
+   Buffers: shared hit=112
+ Planning Time: 0.439 ms
+ Execution Time: 23.435 ms
+(10 rows)

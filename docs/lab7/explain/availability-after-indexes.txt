@@ -1,0 +1,37 @@
+-- availability
+SELECT w.id, w.code, si.quantity - si.reserved AS available
+FROM stock_items si JOIN warehouses w ON w.id = si.warehouse_id
+WHERE si.part_id = 123 AND si.quantity > si.reserved
+ORDER BY available DESC LIMIT 20
+
+-- Медіана Execution Time за 7 запусків: 0.262 ms (окремі: 0.166 0.243 0.297 0.249 0.301 0.267 0.262)
+
+                                                                       QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=67.97..67.98 rows=5 width=22) (actual time=0.184..0.188 rows=11 loops=1)
+   Buffers: shared hit=20
+   ->  Sort  (cost=67.97..67.98 rows=5 width=22) (actual time=0.182..0.184 rows=11 loops=1)
+         Sort Key: ((si.quantity - si.reserved)) DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=20
+         ->  Hash Join  (cost=61.28..67.91 rows=5 width=22) (actual time=0.111..0.152 rows=11 loops=1)
+               Hash Cond: (w.id = si.warehouse_id)
+               Buffers: shared hit=17
+               ->  Seq Scan on warehouses w  (cost=0.00..6.06 rows=206 width=18) (actual time=0.004..0.024 rows=206 loops=1)
+                     Buffers: shared hit=4
+               ->  Hash  (cost=61.22..61.22 rows=5 width=12) (actual time=0.089..0.090 rows=11 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=13
+                     ->  Bitmap Heap Scan on stock_items si  (cost=4.41..61.22 rows=5 width=12) (actual time=0.031..0.077 rows=11 loops=1)
+                           Recheck Cond: (part_id = 123)
+                           Filter: (quantity > reserved)
+                           Heap Blocks: exact=11
+                           Buffers: shared hit=13
+                           ->  Bitmap Index Scan on ix_stock_items_part_id  (cost=0.00..4.41 rows=16 width=0) (actual time=0.022..0.022 rows=11 loops=1)
+                                 Index Cond: (part_id = 123)
+                                 Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=227
+ Planning Time: 0.826 ms
+ Execution Time: 0.262 ms
+(26 rows)

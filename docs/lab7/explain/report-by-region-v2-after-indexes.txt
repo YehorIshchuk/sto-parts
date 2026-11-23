@@ -1,0 +1,52 @@
+-- report-by-region-v2
+WITH per_warehouse AS (
+    SELECT warehouse_id, COUNT(*) AS positions,
+           COUNT(*) FILTER (WHERE quantity < min_level) AS low_positions,
+           COALESCE(SUM(min_level - quantity) FILTER (WHERE quantity < min_level), 0) AS deficit_units
+    FROM stock_items GROUP BY warehouse_id)
+SELECT r.code, COUNT(*), SUM(pw.positions), SUM(pw.low_positions), SUM(pw.deficit_units)
+FROM per_warehouse pw
+JOIN warehouses w ON w.id = pw.warehouse_id
+JOIN warehouses r ON r.id = CASE WHEN w.level = 'station' THEN w.parent_id ELSE w.id END
+GROUP BY r.code
+
+-- Медіана Execution Time за 7 запусків: 13.654 ms (окремі: 12.010 11.483 22.226 22.292 16.006 11.570 13.654)
+
+                                                                        QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=2897.44..2904.13 rows=206 width=118) (actual time=13.525..13.557 rows=6 loops=1)
+   Group Key: r.code
+   Buffers: shared hit=678
+   ->  Sort  (cost=2897.44..2897.95 rows=206 width=38) (actual time=13.518..13.528 rows=206 loops=1)
+         Sort Key: r.code
+         Sort Method: quicksort  Memory: 37kB
+         Buffers: shared hit=678
+         ->  Hash Join  (cost=2882.33..2889.52 rows=206 width=38) (actual time=13.377..13.464 rows=206 loops=1)
+               Hash Cond: (CASE WHEN (w.level = 'station'::warehouse_level) THEN w.parent_id ELSE w.id END = r.id)
+               Buffers: shared hit=675
+               ->  Hash Join  (cost=2873.69..2880.31 rows=206 width=36) (actual time=13.310..13.370 rows=206 loops=1)
+                     Hash Cond: (w.id = pw.warehouse_id)
+                     Buffers: shared hit=671
+                     ->  Seq Scan on warehouses w  (cost=0.00..6.06 rows=206 width=12) (actual time=0.001..0.016 rows=206 loops=1)
+                           Buffers: shared hit=4
+                     ->  Hash  (cost=2871.12..2871.12 rows=206 width=28) (actual time=13.298..13.298 rows=206 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                           Buffers: shared hit=667
+                           ->  Subquery Scan on pw  (cost=2867.00..2871.12 rows=206 width=28) (actual time=13.228..13.265 rows=206 loops=1)
+                                 Buffers: shared hit=667
+                                 ->  HashAggregate  (cost=2867.00..2869.06 rows=206 width=28) (actual time=13.227..13.248 rows=206 loops=1)
+                                       Group Key: stock_items.warehouse_id
+                                       Batches: 1  Memory Usage: 64kB
+                                       Buffers: shared hit=667
+                                       ->  Seq Scan on stock_items  (cost=0.00..1467.00 rows=80000 width=12) (actual time=0.004..4.279 rows=80000 loops=1)
+                                             Buffers: shared hit=667
+               ->  Hash  (cost=6.06..6.06 rows=206 width=18) (actual time=0.057..0.057 rows=206 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 19kB
+                     Buffers: shared hit=4
+                     ->  Seq Scan on warehouses r  (cost=0.00..6.06 rows=206 width=18) (actual time=0.006..0.023 rows=206 loops=1)
+                           Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=218
+ Planning Time: 0.676 ms
+ Execution Time: 13.654 ms
+(35 rows)

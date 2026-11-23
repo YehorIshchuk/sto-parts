@@ -1,0 +1,43 @@
+-- movements
+SELECT t.id, t.created_at, t.status, src.code, dst.code, ti.quantity
+FROM transfer_items ti
+JOIN transfers t ON t.id = ti.transfer_id
+JOIN warehouses src ON src.id = t.source_id
+JOIN warehouses dst ON dst.id = t.destination_id
+WHERE ti.part_id = 123
+ORDER BY t.created_at DESC, t.id DESC LIMIT 20
+
+-- Медіана Execution Time за 7 запусків: 5.121 ms (окремі: 9.543 7.996 6.737 5.121 5.074 3.997 4.948)
+
+                                                                        QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2370.77..2370.82 rows=20 width=48) (actual time=4.869..4.874 rows=20 loops=1)
+   Buffers: shared hit=853
+   ->  Sort  (cost=2370.77..2370.83 rows=24 width=48) (actual time=4.867..4.870 rows=20 loops=1)
+         Sort Key: t.created_at DESC, t.id DESC
+         Sort Method: quicksort  Memory: 27kB
+         Buffers: shared hit=853
+         ->  Nested Loop  (cost=0.58..2370.22 rows=24 width=48) (actual time=0.064..4.836 rows=25 loops=1)
+               Buffers: shared hit=847
+               ->  Nested Loop  (cost=0.43..2366.31 rows=24 width=38) (actual time=0.060..4.805 rows=25 loops=1)
+                     Buffers: shared hit=797
+                     ->  Nested Loop  (cost=0.29..2362.39 rows=24 width=28) (actual time=0.055..4.776 rows=25 loops=1)
+                           Buffers: shared hit=747
+                           ->  Seq Scan on transfer_items ti  (cost=0.00..2171.01 rows=24 width=8) (actual time=0.047..4.644 rows=25 loops=1)
+                                 Filter: (part_id = 123)
+                                 Rows Removed by Filter: 119896
+                                 Buffers: shared hit=672
+                           ->  Index Scan using pk_transfers on transfers t  (cost=0.29..7.97 rows=1 width=24) (actual time=0.005..0.005 rows=1 loops=25)
+                                 Index Cond: (id = ti.transfer_id)
+                                 Buffers: shared hit=75
+                     ->  Index Scan using pk_warehouses on warehouses src  (cost=0.14..0.16 rows=1 width=18) (actual time=0.001..0.001 rows=1 loops=25)
+                           Index Cond: (id = t.source_id)
+                           Buffers: shared hit=50
+               ->  Index Scan using pk_warehouses on warehouses dst  (cost=0.14..0.16 rows=1 width=18) (actual time=0.001..0.001 rows=1 loops=25)
+                     Index Cond: (id = t.destination_id)
+                     Buffers: shared hit=50
+ Planning:
+   Buffers: shared hit=306
+ Planning Time: 0.889 ms
+ Execution Time: 4.948 ms
+(29 rows)
