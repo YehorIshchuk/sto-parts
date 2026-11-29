@@ -5,9 +5,6 @@ Revises: a5c42f2cf5bc
 Create Date: 2026-11-27 13:30:00
 """
 
-import base64
-import hashlib
-import os
 from collections.abc import Sequence
 
 import sqlalchemy as sa
@@ -18,25 +15,9 @@ down_revision: str | None = "a5c42f2cf5bc"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
-# Демо-облікові записи для показу входу (паролі відомі — це навчальний стенд).
-DEMO_USERS = [
-    ("mechanic", "mechanic123", "Механік СТО №17", "mechanic", 17),
-    ("logist", "logist123", "Логіст мережі", "logistician", None),
-]
-
-
-def _hash(password: str, iterations: int = 200_000) -> str:
-    # Той самий формат, що й app/core/security.hash_password (міграція не імпортує код застосунку).
-    salt = os.urandom(16)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, iterations)
-    return (
-        f"pbkdf2_sha256${iterations}$"
-        f"{base64.b64encode(salt).decode()}${base64.b64encode(digest).decode()}"
-    )
-
 
 def upgrade() -> None:
-    users = op.create_table(
+    op.create_table(
         "users",
         sa.Column("id", sa.Integer(), nullable=False),
         sa.Column("username", sa.String(length=64), nullable=False),
@@ -59,23 +40,9 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id", name="pk_users"),
         sa.UniqueConstraint("username", name="uq_users_username"),
     )
-    # СТО №17 може бути відсутня в порожній БД — тоді механік без прив'язки.
-    has_station = (
-        op.get_bind().execute(sa.text("SELECT 1 FROM service_stations WHERE id = 17")).first()
-    )
-    op.bulk_insert(
-        users,
-        [
-            {
-                "username": u,
-                "full_name": name,
-                "password_hash": _hash(pw),
-                "role": role,
-                "station_id": station if has_station else None,
-            }
-            for u, pw, name, role, station in DEMO_USERS
-        ],
-    )
+    # ЛР3: демо-облікові записи більше не створюються міграцією (у ній були паролі у відкритому
+    # вигляді). Міграції описують лише схему; користувачів створює scripts/bootstrap.py
+    # відповідно до середовища: sandbox — демо-акаунти, production — адміністратор з .env.
 
 
 def downgrade() -> None:

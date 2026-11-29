@@ -70,3 +70,14 @@ async def login(body: LoginRequest, session: AsyncSession = Depends(get_session)
 async def me(user: User = Depends(get_current_user)) -> UserOut:
     """Хто увійшов — працює лише з дійсним токеном."""
     return user_out(user)
+
+
+@router.get("/demo-accounts")
+async def demo_accounts() -> list[dict]:
+    """Демо-акаунти для кнопок швидкого входу. Лише sandbox; у production — порожній список."""
+    if settings.is_production:
+        return []
+    return [
+        {"username": a["username"], "password": a["password"], "role": a["role"]}
+        for a in settings.parsed_demo_accounts()
+    ]

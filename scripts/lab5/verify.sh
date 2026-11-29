@@ -13,8 +13,8 @@ HOST="$(echo "$BASE_URL" | sed -E 's#^https?://##; s#[:/].*$##')"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
-[ -f .env ] || { echo "Немає файлу .env — виконайте: cp .env.example .env"; exit 1; }
-set -a; . ./.env; set +a
+[ -f .env.sandbox ] || { echo "Немає файлу .env.sandbox — виконайте: bash scripts/lab3/init_env.sh"; exit 1; }
+set -a; . ./.env.sandbox; set +a
 
 step() { printf '\n\033[1m========== %s ==========\033[0m\n' "$1"; }
 wait_api() {

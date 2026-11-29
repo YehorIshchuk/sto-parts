@@ -3,7 +3,7 @@
 Уся система піднімається однією командою:
 
 ```bash
-cp .env.example .env          # один раз
+bash scripts/lab3/init_env.sh  # один раз (ЛР3: .env.sandbox і .env.production)
 docker compose up --build -d
 ```
 
@@ -13,7 +13,7 @@ docker compose up --build -d
 |---|---|
 | Базовий образ | `python:3.12-slim` (Debian slim: glibc, готові wheel для asyncpg/uvloop, на відміну від Alpine з musl) |
 | Робоча директорія | `WORKDIR /srv` |
-| `.dockerignore` | виключає `.git`, `__pycache__`, `*.pyc`, `.env` (крім `.env.example`), логи, кеші тестів і лінтерів, `tests/`, `docs/`, IDE-файли |
+| `.dockerignore` | виключає `.git`, `__pycache__`, `*.pyc`, `.env*` (секрети передаються контейнеру під час запуску, а не вшиваються в образ), логи, кеші тестів і лінтерів, `tests/`, `docs/`, IDE-файли |
 | Команда запуску | `uvicorn app.main:app --host 0.0.0.0 --port 8000` |
 | Безпека | застосунок працює від непривілейованого користувача `app` |
 | Кешування шарів | спершу копіюється лише `requirements.txt`: при зміні коду залежності не перевстановлюються |
@@ -23,7 +23,7 @@ docker compose up --build -d
 - Офіційний образ `postgres:16-alpine`.
 - Дані — в іменованому томі `pgdata:/var/lib/postgresql/data`: переживають `docker compose down`,
   видалення й перестворення контейнера (видаляються лише явно — `docker compose down -v`).
-- Облікові дані БД (`POSTGRES_USER/PASSWORD/DB`) зчитуються з `.env`.
+- Облікові дані БД (`POSTGRES_USER/PASSWORD/DB`) зчитуються з `.env.sandbox` / `.env.production` (ЛР3).
 - Готовність перевіряє `pg_isready` (healthcheck).
 
 ## 3. Оркестрація (`docker-compose.yml`)
@@ -31,7 +31,7 @@ docker compose up --build -d
 | Вимога | Реалізація |
 |---|---|
 | Сервіси в одному файлі | `db`, `redis`, `migrate`, `api-1..3`, `nginx` (+ профіль `monitoring` з ЛР8) |
-| Змінні з `.env` | `env_file: .env` у `db`, `migrate`, репліках API; шаблон — `.env.example` |
+| Змінні з `.env` | `env_file: .env.${APP_ENV}` у `db`, `migrate`, репліках API; шаблони — `.env.sandbox.example`, `.env.production.example` |
 | Внутрішні мережі | `frontend` (Nginx, API, моніторинг; лише тут публікуються порти) і `backend` з `internal: true` (PostgreSQL, Redis — недоступні ззовні й без виходу в інтернет) |
 | Черговість запуску | `db` (healthy) → `migrate` (completed successfully) → `redis` (healthy) → `api-1..3` (healthy) → `nginx` |
 

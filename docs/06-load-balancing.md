@@ -216,7 +216,7 @@ p99 452 мс). Діагностика через `pg_stat_database.sessions`:
 обробки. Це більше за `pool_size`, тому SQLAlchemy відкривала тимчасові overflow-з'єднання і
 закривала їх одразу після повернення в пул. Кожне таке з'єднання коштує PostgreSQL `fork`
 процесу та SCRAM-автентифікацію. Виправлення: постійний пул на 30 з'єднань без overflow
-(`app/core/config.py`, `.env.example`). Обмеження, яке треба перевіряти при кожному
+(`app/core/config.py`, `.env.sandbox.example`). Обмеження, яке треба перевіряти при кожному
 масштабуванні: **репліки × (pool_size + max_overflow) < max_connections**.
 Для трьох реплік це 3 × 30 = 90; у `docker-compose.yml` для PostgreSQL задано
 `max_connections=200`. Docker-прогін вище виконано вже з виправленим пулом.

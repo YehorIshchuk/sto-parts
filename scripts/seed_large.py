@@ -153,28 +153,34 @@ KEYS = {
 }
 
 
-async def seed(if_empty: bool) -> None:
+# Лише структура мережі (склади і СТО) — довідник, без тестових запчастин, залишків і заявок.
+STRUCTURE_TABLES = ("warehouses", "service_stations")
+
+
+async def seed(if_empty: bool, structure_only: bool = False) -> None:
     conn = await asyncpg.connect(_asyncpg_dsn())
     try:
         if if_empty and await conn.fetchval("SELECT count(*) FROM warehouses") > 0:
             print("БД вже містить дані — пропускаю.")
             return
         data = generate()
+        tables = {t: c for t, c in TABLES.items() if not structure_only or t in STRUCTURE_TABLES}
         async with conn.transaction():
             await conn.execute(
                 "TRUNCATE transfer_items, transfers, stock_items, service_stations, parts,"
                 " warehouses RESTART IDENTITY CASCADE"
             )
-            for table, columns in TABLES.items():
+            for table, columns in tables.items():
                 await conn.copy_records_to_table(table, records=data[KEYS[table]], columns=columns)
             # Синхронізуємо послідовності з явно вставленими id.
             for table in ("warehouses", "service_stations", "parts", "transfers", "transfer_items"):
-                await conn.execute(
-                    f"SELECT setval(pg_get_serial_sequence('{table}', 'id'),"
-                    f" (SELECT max(id) FROM {table}))"
-                )
+                if table in tables:
+                    await conn.execute(
+                        f"SELECT setval(pg_get_serial_sequence('{table}', 'id'),"
+                        f" (SELECT max(id) FROM {table}))"
+                    )
         await conn.execute("ANALYZE")
-        counts = {t: len(data[KEYS[t]]) for t in TABLES}
+        counts = {t: len(data[KEYS[t]]) for t in tables}
         print("Згенеровано:", ", ".join(f"{t}={n}" for t, n in counts.items()))
     finally:
         await conn.close()
@@ -183,4 +189,6 @@ async def seed(if_empty: bool) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--if-empty", action="store_true")
-    asyncio.run(seed(parser.parse_args().if_empty))
+    parser.add_argument("--structure-only", action="store_true", help="лише склади і СТО")
+    args = parser.parse_args()
+    asyncio.run(seed(args.if_empty, args.structure_only))

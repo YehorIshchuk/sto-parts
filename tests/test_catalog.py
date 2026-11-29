@@ -5,7 +5,8 @@
          └── R2 ── S3 (СТО 3)
 
 Ці тести фіксують поведінку MVP: вони мають проходити і до, і після оптимізацій.
-Потрібен PostgreSQL (TEST_DATABASE_URL, за замовчуванням локальний sto_parts_test).
+Потрібен PostgreSQL: рядок підключення задається змінною TEST_DATABASE_URL (локально або в CI);
+якщо її немає — тести пропускаються.
 """
 
 import os
@@ -21,12 +22,12 @@ from app.db.session import get_session
 from app.main import app
 from app.models import Base
 
-TEST_URL = os.getenv(
-    "TEST_DATABASE_URL", "postgresql+asyncpg://sto:sto@localhost:5432/sto_parts_test"
-)
+TEST_URL = os.getenv("TEST_DATABASE_URL", "")
 
 
 async def _ensure_database() -> bool:
+    if not TEST_URL:
+        return False
     dsn = TEST_URL.replace("postgresql+asyncpg://", "postgresql://")
     base, db_name = dsn.rsplit("/", 1)
     try:

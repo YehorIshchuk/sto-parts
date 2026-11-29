@@ -35,7 +35,10 @@ async def health_db(
         await session.execute(text("SELECT 1"))
     except (SQLAlchemyError, OSError) as exc:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+        # Тип помилки показуємо лише з DEBUG (sandbox); у production — без внутрішніх деталей.
         return DatabaseHealthResponse(
-            status="error", database="unavailable", detail=exc.__class__.__name__
+            status="error",
+            database="unavailable",
+            detail=exc.__class__.__name__ if settings.debug else None,
         )
     return DatabaseHealthResponse(status="ok", database="connected")

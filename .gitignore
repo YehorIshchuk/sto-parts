@@ -2,7 +2,10 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+# Справжні файли змінних оточення (секрети). У git — лише шаблони *.example.
 .env
+.env.*
+!.env.*.example
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -18,3 +21,4 @@ docs/lab8/**/*.log.gz
 
 # ЛР4: повний журнал запитів Locust (десятки МБ) — лише локально
 docs/lab4/**/*_requests.csv
+dump.rdb

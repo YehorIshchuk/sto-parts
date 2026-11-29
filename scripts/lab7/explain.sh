@@ -3,13 +3,16 @@
 #   bash scripts/lab7/explain.sh <суфікс>   # напр. before-indexes / after-indexes
 # Результат: docs/lab7/explain/<запит>-<суфікс>.txt
 #
-# Підключення: PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE (за замовч. локальна sto_parts).
+# Підключення: PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE; якщо не задано — з .env.sandbox (ЛР3).
 set -euo pipefail
 SUFFIX="$1"
-OUT="$(cd "$(dirname "$0")/../.." && pwd)/docs/lab7/explain"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+OUT="$ROOT/docs/lab7/explain"
 mkdir -p "$OUT"
-export PGHOST="${PGHOST:-localhost}" PGUSER="${PGUSER:-sto}" PGPASSWORD="${PGPASSWORD:-sto}"
-export PGDATABASE="${PGDATABASE:-sto_parts}"
+# shellcheck disable=SC1091
+[ -f "$ROOT/.env.sandbox" ] && { set -a; . "$ROOT/.env.sandbox"; set +a; }
+export PGHOST="${PGHOST:-localhost}" PGUSER="${PGUSER:-$POSTGRES_USER}"
+export PGPASSWORD="${PGPASSWORD:-$POSTGRES_PASSWORD}" PGDATABASE="${PGDATABASE:-$POSTGRES_DB}"
 
 RUNS="${RUNS:-7}"
 

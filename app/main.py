@@ -12,7 +12,8 @@ from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from app.api.router import api_router
 from app.core.cache import close_redis
-from app.core.config import settings
+from app.core.config import Settings, settings
+from app.core.errors import register_error_handlers
 from app.core.instance import next_request_number
 from app.core.metrics import HTTP_IN_PROGRESS, HTTP_LATENCY, HTTP_REQUESTS, register_db_pool
 from app.db.session import db_query_count, engine
@@ -26,15 +27,19 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     await close_redis()
 
 
-def create_app() -> FastAPI:
+def create_app(config: Settings = settings) -> FastAPI:
+    docs = config.show_docs  # у production Swagger і схема API не публікуються
     app = FastAPI(
-        title=settings.app_name,
-        version=settings.app_version,
+        title=config.app_name,
+        version=config.app_version,
         description="Система обліку та розподілу запчастин для мережі СТО з ієрархією складів",
-        debug=settings.debug,
+        debug=config.debug,
         lifespan=lifespan,
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
     )
-
+    register_error_handlers(app)
     register_db_pool(engine)
 
     @app.middleware("http")
@@ -85,7 +90,15 @@ def create_app() -> FastAPI:
     async def ui() -> HTMLResponse:
         return HTMLResponse(web_page)
 
-    app.include_router(api_router, prefix=settings.api_v1_prefix)
+    if config.error_demo_enabled:
+
+        @app.get("/debug/error", include_in_schema=False)  # сторінка (HTML для браузера)
+        @app.get(f"{config.api_v1_prefix}/debug/error", include_in_schema=False)  # API (JSON)
+        async def error_demo() -> None:
+            # Імітація помилки в коді: «внутрішні» деталі, які не можна показувати користувачу.
+            raise RuntimeError("DB password for host db-internal:5432 is wrong (demo)")
+
+    app.include_router(api_router, prefix=config.api_v1_prefix)
     return app
 
 

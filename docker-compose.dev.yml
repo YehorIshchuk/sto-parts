@@ -1,6 +1,7 @@
 # Режим розробки з hot-reload (ЛР5, додаткове завдання 2).
 #
-#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#   docker compose --env-file .env.sandbox -f docker-compose.yml -f docker-compose.dev.yml up --build
+#   (лише для sandbox: DEBUG=true у production заборонено конфігурацією)
 #
 # - локальний каталог ./app прокидається в контейнери через bind mount — образ
 #   перезбирати не потрібно, контейнер бачить зміни коду одразу;
@@ -17,7 +18,6 @@ x-dev: &dev
   environment:
     WATCHFILES_FORCE_POLLING: "true"
     DEBUG: "true"
-    ENVIRONMENT: dev
 
 services:
   api-1: *dev

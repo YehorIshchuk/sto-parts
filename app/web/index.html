@@ -66,6 +66,11 @@
   .tile { border: 1px solid var(--line); border-radius: 10px; padding: 16px; cursor: pointer; background: #fafbfc; }
   .tile:hover { border-color: var(--accent); }
   .tile b { display: block; margin-bottom: 4px; } .tile span { color: var(--muted); font-size: 14px; }
+  .env { font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 10px;
+         vertical-align: middle; text-transform: uppercase; }
+  .env.sandbox { background: #fff4e5; color: #9a5b00; }
+  .env.production { background: #e6f4ec; color: var(--ok); }
+  .env.test { background: #eef2f8; color: var(--accent); }
   .status { margin-top: 14px; font-size: 13px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
   .empty { color: var(--muted); }
   .toolbar { display: flex; gap: 12px; align-items: end; margin-bottom: 14px; }
@@ -78,7 +83,7 @@
 <section id="login-view" class="hidden">
   <main>
     <div class="card login">
-      <h1>Мережа СТО</h1>
+      <h1>Мережа СТО <span class="env" id="env-login"></span></h1>
       <p class="sub">Облік і розподіл запчастин</p>
       <div class="tabs">
         <button type="button" id="tab-login">Вхід</button>
@@ -92,12 +97,8 @@
           <input id="password" type="password" autocomplete="current-password" required></div>
         <button type="submit">Увійти</button>
         <p class="msg err" id="login-msg"></p>
-        <div class="demo">
-          Демо-облікові записи:<br>
-          <button type="button" class="secondary" data-u="mechanic" data-p="mechanic123">Механік</button>
-          <button type="button" class="secondary" data-u="logist" data-p="logist123">Логіст</button>
-          <button type="button" class="secondary" data-u="admin" data-p="admin123">Адміністратор</button>
-        </div>
+        <!-- Кнопки демо-входу приходять з API лише в sandbox (у production їх немає). -->
+        <div class="demo hidden" id="demo"></div>
       </form>
 
       <form id="register-form" class="hidden">
@@ -121,7 +122,7 @@
 <!-- ================= Робоча частина ================= -->
 <section id="app-view" class="hidden">
   <header>
-    <div class="brand">Мережа СТО</div>
+    <div class="brand">Мережа СТО <span class="env" id="env-header"></span></div>
     <nav id="nav"></nav>
     <div class="who"><span id="who-name"></span><span class="badge" id="who-role"></span></div>
     <button class="link" id="logout">Вийти</button>
@@ -339,9 +340,26 @@ $("login-form").addEventListener("submit", async (e) => {
   try { await doLogin($("username").value.trim(), $("password").value); $("password").value = ""; }
   catch (err) { msg("login-msg", err.message); }
 });
-document.querySelectorAll(".demo button").forEach((b) => b.addEventListener("click", () => {
-  $("username").value = b.dataset.u; $("password").value = b.dataset.p;
-}));
+$("demo").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-u]");
+  if (b) { $("username").value = b.dataset.u; $("password").value = b.dataset.p; }
+});
+
+// Середовище (sandbox / production) і демо-акаунти — лише з сервера.
+async function loadEnvironment() {
+  try {
+    const h = await (await fetch(API + "/health")).json();
+    for (const id of ["env-login", "env-header"]) {
+      $(id).textContent = h.environment; $(id).className = "env " + h.environment;
+    }
+    const accounts = await (await fetch(API + "/auth/demo-accounts")).json();
+    if (accounts.length) {
+      $("demo").innerHTML = "Демо-облікові записи:<br>" + accounts.map((a) =>
+        `<button type="button" class="secondary" data-u="${esc(a.username)}" data-p="${esc(a.password)}">${ROLE[a.role] || esc(a.role)}</button>`).join("");
+      $("demo").classList.remove("hidden");
+    }
+  } catch { /* сторінка працює і без цього */ }
+}
 
 $("register-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -469,6 +487,7 @@ $("profile-form").addEventListener("submit", async (e) => {
 // ---------- Старт ----------
 (async () => {
   loginTab(true);
+  loadEnvironment();
   if (!token) return show("login");
   try { enterApp(await api("/auth/me")); }
   catch { token = null; sessionStorage.removeItem("token"); show("login"); }

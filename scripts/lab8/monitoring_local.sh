@@ -9,6 +9,9 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 RUN=/tmp/sto-monitoring
 DATA="${PROM_DATA:-/tmp/prom-lab8}"
 mkdir -p "$RUN" "$DATA"
+# Облікові дані БД — з .env.sandbox (ЛР3), а не з коду.
+# shellcheck disable=SC1091
+set -a; . "$ROOT/.env.sandbox"; set +a
 
 start() {  # $1 = ім'я, далі — команда
     local name="$1"; shift
@@ -21,7 +24,7 @@ start() {  # $1 = ім'я, далі — команда
 case "${1:-}" in
     up)
         start node-exporter prometheus-node-exporter --web.listen-address=127.0.0.1:9100
-        DATA_SOURCE_NAME="postgresql://sto:sto@localhost:5432/sto_parts?sslmode=disable" \
+        DATA_SOURCE_NAME="postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5432/$POSTGRES_DB?sslmode=disable" \
             start postgres-exporter prometheus-postgres-exporter --web.listen-address=127.0.0.1:9187
         start redis-exporter prometheus-redis-exporter -web.listen-address 127.0.0.1:9121 \
             -redis.addr redis://localhost:6379
