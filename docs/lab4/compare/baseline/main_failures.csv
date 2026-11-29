@@ -1,0 +1,11 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/warehouses/[id]/stock,LocustBadStatusCode(code=502),44372,2026-11-27T00:11:18Z,2026-11-27T00:18:06Z
+GET,/reports/low-stock,LocustBadStatusCode(code=504),6,2026-11-27T00:13:03Z,2026-11-27T00:17:05Z
+GET,/warehouses/tree,LocustBadStatusCode(code=502),13748,2026-11-27T00:11:19Z,2026-11-27T00:18:06Z
+GET,/reports/low-stock,LocustBadStatusCode(code=502),8965,2026-11-27T00:11:19Z,2026-11-27T00:18:06Z
+GET,/parts/[sku]/availability,LocustBadStatusCode(code=502),75579,2026-11-27T00:11:18Z,2026-11-27T00:18:06Z
+GET,/warehouses/tree,LocustBadStatusCode(code=504),5,2026-11-27T00:12:53Z,2026-11-27T00:14:48Z
+GET,/parts/[sku]/availability,LocustBadStatusCode(code=504),47,2026-11-27T00:12:52Z,2026-11-27T00:17:05Z
+GET,/parts/[sku]/movements,LocustBadStatusCode(code=504),24,2026-11-27T00:12:42Z,2026-11-27T00:17:02Z
+GET,/warehouses/[id]/stock,LocustBadStatusCode(code=504),68,2026-11-27T00:12:01Z,2026-11-27T00:17:05Z
+GET,/parts/[sku]/movements,LocustBadStatusCode(code=502),35212,2026-11-27T00:11:19Z,2026-11-27T00:18:06Z

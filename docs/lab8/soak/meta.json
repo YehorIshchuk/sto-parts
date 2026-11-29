@@ -1,0 +1,9 @@
+{
+  "rate_rps": 360,
+  "minutes": 60,
+  "connections": 32,
+  "start": 1795397688,
+  "end": 1795401288,
+  "mode": "local",
+  "nginx_log_bytes": 212929467
+}

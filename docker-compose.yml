@@ -1,17 +1,25 @@
-# STO Parts Network — 3 репліки API за балансувальником Nginx.
+# STO Parts Network — уся система однією командою (ЛР5):
 #
-#   docker compose up --build -d
-#   curl -s localhost/api/v1/whoami          # через балансувальник
+#   cp .env.example .env            # один раз: змінні оточення
+#   docker compose up --build -d    # БД + міграції + 3 репліки API + Redis + Nginx
+#   curl -s localhost/api/v1/whoami
 #
-# Алгоритм балансування: LB_ALGO=round_robin | least_conn | weighted | ip_hash | single
-#   LB_ALGO=least_conn docker compose up -d --force-recreate nginx
+# Режим розробки з hot-reload:  docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Моніторинг (ЛР8):             docker compose --profile monitoring up -d
+# Алгоритм балансування (ЛР6):  LB_ALGO=least_conn docker compose up -d --force-recreate nginx
+#
+# Мережі:
+#   frontend — Nginx, репліки API, моніторинг; лише тут публікуються порти назовні;
+#   backend  — внутрішня (internal: true): PostgreSQL і Redis недоступні ззовні та
+#              самі не мають виходу в інтернет; до них звертаються лише API і міграції.
 
 x-api: &api
   build: .
-  env_file: .env.example
+  env_file: .env
   environment: &api-env
     POSTGRES_HOST: db
     REDIS_URL: redis://redis:6379/0
+  networks: [frontend, backend]
   depends_on:
     migrate:
       condition: service_completed_successfully
@@ -23,49 +31,62 @@ x-api: &api
     interval: 5s
     timeout: 2s
     retries: 3
+    start_period: 10s
   restart: unless-stopped
 
 services:
+  # ---------- Дані ----------
   db:
     image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-sto}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sto}
-      POSTGRES_DB: ${POSTGRES_DB:-sto_parts}
-      # Більше з'єднань: 3 репліки x (pool_size + max_overflow).
+    env_file: .env                  # POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB
+    # Більше з'єднань: 3 репліки x (pool_size + max_overflow).
     command: ["postgres", "-c", "max_connections=200"]
-    ports:
-      - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data   # дані переживають зупинку і видалення контейнера
+    networks: [backend]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
 
+  # Кеш «важких» агрегатів (ЛР7). Без persistence: це кеш, а не сховище.
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb",
+              "--maxmemory-policy", "allkeys-lru"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+
+  # Міграції Alembic + демо-дані; завершується після виконання, API стартує лише після успіху.
   migrate:
     build: .
-    # Великий детермінований набір даних для навантажувальних тестів (ЛР7).
     command: sh -c "alembic upgrade head && python -m scripts.seed_large --if-empty"
-    env_file: .env.example
+    env_file: .env
     environment:
       POSTGRES_HOST: db
+    networks: [backend]
     depends_on:
       db:
         condition: service_healthy
 
-  # --- Репліки бекенду (однаковий образ, різні INSTANCE_ID) ---
+  # ---------- Репліки бекенду (однаковий образ, різні INSTANCE_ID) ----------
   api-1:
     <<: *api
     hostname: api-1
     environment:
       <<: *api-env
       INSTANCE_ID: api-1
-      # Для експерименту з least_conn: API1_LATENCY_MS=150 docker compose up -d api-1
+      # Для експерименту з least_conn (ЛР6): API1_LATENCY_MS=150 docker compose up -d api-1
       SIMULATED_LATENCY_MS: ${API1_LATENCY_MS:-0}
     ports:
-      - "8001:8000"   # прямий доступ лише для порівняльного навантажувального тесту
+      - "8001:8000"   # прямий доступ лише для порівняльних навантажувальних тестів
 
   api-2:
     <<: *api
@@ -81,7 +102,7 @@ services:
       <<: *api-env
       INSTANCE_ID: api-3
 
-  # --- Балансувальник — єдина точка входу ---
+  # ---------- Балансувальник — єдина точка входу ----------
   nginx:
     image: nginx:1.27-alpine
     volumes:
@@ -89,6 +110,7 @@ services:
       - ./config/nginx/upstreams/${LB_ALGO:-round_robin}.conf:/etc/nginx/upstream.conf:ro
     ports:
       - "80:80"
+    networks: [frontend]
     depends_on:
       api-1:
         condition: service_healthy
@@ -96,17 +118,90 @@ services:
         condition: service_healthy
       api-3:
         condition: service_healthy
+    restart: unless-stopped
 
-  # Кеш «важких» агрегатів (ЛР7). Без persistence: це кеш, а не сховище.
-  redis:
-    image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb",
-              "--maxmemory-policy", "allkeys-lru"]
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 2s
-      retries: 10
+  # ---------- Моніторинг (ЛР8): docker compose --profile monitoring up -d ----------
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    profiles: ["monitoring"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    ports:
+      - "9090:9090"
+    networks: [frontend, backend]   # опитує API (frontend) і експортери БД/Redis (backend)
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/sto-parts.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    networks: [frontend]
+    depends_on:
+      - prometheus
+
+  node-exporter:            # CPU / RAM / диск віртуальної машини Docker
+    image: prom/node-exporter:v1.8.1
+    profiles: ["monitoring"]
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    networks: [frontend]
+
+  cadvisor:                 # ресурси кожного контейнера
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    profiles: ["monitoring"]
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks: [frontend]
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.15.0
+    profiles: ["monitoring"]
+    environment:
+      DATA_SOURCE_NAME: postgresql://${POSTGRES_USER:-sto}:${POSTGRES_PASSWORD:-sto}@db:5432/${POSTGRES_DB:-sto_parts}?sslmode=disable
+    networks: [backend]
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.62.0
+    profiles: ["monitoring"]
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    networks: [backend]
+
+  # ---------- Навантажувальне тестування (ЛР4) ----------
+  # Веб-інтерфейс:  docker compose --profile loadtest up -d locust  ->  http://localhost:8089
+  # Без інтерфейсу: bash scripts/lab4/run.sh
+  locust:
+    build: ./loadtest
+    profiles: ["loadtest"]
+    volumes:
+      - ./loadtest:/mnt/locust:ro
+      - ./scripts/lab4:/mnt/scripts:ro
+      - ./docs/lab4:/mnt/results
+    ports:
+      - "8089:8089"
+    networks: [frontend]   # бачить лише Nginx — як зовнішній клієнт
+
+networks:
+  frontend:
+  backend:
+    internal: true
 
 volumes:
   pgdata:
+  promdata:

@@ -1,0 +1,142 @@
+{
+  "stage": "queries",
+  "measured_at": "2026-11-23T15:47:36",
+  "mixed": {
+    "requests": 34320,
+    "duration_s": 60.09,
+    "rps": 571.12,
+    "lat_avg_ms": 21.27,
+    "ok_rps": 571.12,
+    "lat_p50_ms": 10.99,
+    "lat_p95_ms": 79.08,
+    "lat_p99_ms": 109.98,
+    "lat_max_ms": 280.06,
+    "errors": 0,
+    "timeouts": 0,
+    "non_2xx": 0,
+    "error_rate_pct": 0.0
+  },
+  "resources": {
+    "api": {
+      "cpu_avg_cores": 1.19,
+      "cpu_max_cores": 1.67,
+      "mem_avg_mb": 181.6,
+      "mem_max_mb": 215.3
+    },
+    "postgres": {
+      "cpu_avg_cores": 2.46,
+      "cpu_max_cores": 2.68,
+      "mem_avg_mb": 191.1,
+      "mem_max_mb": 197.9
+    },
+    "nginx": {
+      "cpu_avg_cores": 0.06,
+      "cpu_max_cores": 0.08,
+      "mem_avg_mb": 9.7,
+      "mem_max_mb": 10.0
+    },
+    "redis": {
+      "cpu_avg_cores": 0.01,
+      "cpu_max_cores": 0.02,
+      "mem_avg_mb": 3.8,
+      "mem_max_mb": 3.8
+    },
+    "total": {
+      "cpu_avg_cores": 3.72,
+      "mem_max_mb": 421.7
+    },
+    "samples": 28
+  },
+  "endpoints": {
+    "availability": {
+      "requests": 26203,
+      "duration_s": 15.02,
+      "rps": 1744.94,
+      "lat_avg_ms": 5.15,
+      "ok_rps": 1744.94,
+      "lat_p50_ms": 4.26,
+      "lat_p95_ms": 9.23,
+      "lat_p99_ms": 27.52,
+      "lat_max_ms": 98.41,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    },
+    "stock": {
+      "requests": 19749,
+      "duration_s": 15.02,
+      "rps": 1314.66,
+      "lat_avg_ms": 6.42,
+      "ok_rps": 1314.66,
+      "lat_p50_ms": 5.69,
+      "lat_p95_ms": 11.09,
+      "lat_p99_ms": 24.45,
+      "lat_max_ms": 68.52,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    },
+    "movements": {
+      "requests": 8069,
+      "duration_s": 15.05,
+      "rps": 536.16,
+      "lat_avg_ms": 15.69,
+      "ok_rps": 536.16,
+      "lat_p50_ms": 13.93,
+      "lat_p95_ms": 26.69,
+      "lat_p99_ms": 54.17,
+      "lat_max_ms": 165.62,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    },
+    "tree": {
+      "requests": 4653,
+      "duration_s": 15.07,
+      "rps": 308.74,
+      "lat_avg_ms": 26.3,
+      "ok_rps": 308.74,
+      "lat_p50_ms": 24.13,
+      "lat_p95_ms": 45.31,
+      "lat_p99_ms": 68.06,
+      "lat_max_ms": 131.06,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    },
+    "report": {
+      "requests": 1275,
+      "duration_s": 15.01,
+      "rps": 84.97,
+      "lat_avg_ms": 94.22,
+      "ok_rps": 84.97,
+      "lat_p50_ms": 93.45,
+      "lat_p95_ms": 142.05,
+      "lat_p99_ms": 200.19,
+      "lat_max_ms": 257.49,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    }
+  },
+  "stress": {
+    "requests": 16215,
+    "duration_s": 30.01,
+    "rps": 540.29,
+    "lat_avg_ms": 217.59,
+    "ok_rps": 540.29,
+    "lat_p50_ms": 74.8,
+    "lat_p95_ms": 963.47,
+    "lat_p99_ms": 1303.68,
+    "lat_max_ms": 1731.28,
+    "errors": 0,
+    "timeouts": 0,
+    "non_2xx": 0,
+    "error_rate_pct": 0.0
+  }
+}

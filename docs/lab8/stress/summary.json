@@ -1,0 +1,253 @@
+{
+  "criteria": {
+    "slo_p95_ms": 500,
+    "max_error_rate_pct": 1,
+    "min_rps_share": 0.95
+  },
+  "steps": [
+    {
+      "target_rps": 240,
+      "achieved_rps": 236.86,
+      "ok_rps": 236.86,
+      "p50_ms": 51.36,
+      "p95_ms": 152.96,
+      "p99_ms": 184.83,
+      "max_ms": 303.87,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 168.0,
+      "statuses": {
+        "200": 10596
+      },
+      "broken": []
+    },
+    {
+      "target_rps": 360,
+      "achieved_rps": 360.11,
+      "ok_rps": 360.11,
+      "p50_ms": 9.67,
+      "p95_ms": 42.21,
+      "p99_ms": 73.41,
+      "max_ms": 153.73,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 44.0,
+      "statuses": {
+        "200": 16021,
+        "499": 63
+      },
+      "broken": []
+    },
+    {
+      "target_rps": 480,
+      "achieved_rps": 479.29,
+      "ok_rps": 479.29,
+      "p50_ms": 31.7,
+      "p95_ms": 192.13,
+      "p99_ms": 288.0,
+      "max_ms": 446.98,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 210.0,
+      "statuses": {
+        "200": 21453
+      },
+      "broken": []
+    },
+    {
+      "target_rps": 600,
+      "achieved_rps": 536.96,
+      "ok_rps": 536.96,
+      "p50_ms": 2406.4,
+      "p95_ms": 6361.09,
+      "p99_ms": 8056.83,
+      "max_ms": 10518.53,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 625.0,
+      "statuses": {
+        "200": 24132,
+        "499": 12
+      },
+      "broken": [
+        "p95 > 500 мс",
+        "RPS < 95% цілі"
+      ]
+    },
+    {
+      "target_rps": 720,
+      "achieved_rps": 543.63,
+      "ok_rps": 543.63,
+      "p50_ms": 6336.51,
+      "p95_ms": 11583.49,
+      "p99_ms": 13688.83,
+      "max_ms": 15925.25,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 605.0,
+      "statuses": {
+        "200": 24447,
+        "499": 112
+      },
+      "broken": [
+        "p95 > 500 мс",
+        "RPS < 95% цілі"
+      ]
+    },
+    {
+      "target_rps": 900,
+      "achieved_rps": 541.36,
+      "ok_rps": 541.36,
+      "p50_ms": 10780.67,
+      "p95_ms": 17514.49,
+      "p99_ms": 19005.44,
+      "max_ms": 22167.55,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 612.0,
+      "statuses": {
+        "200": 24404,
+        "499": 122
+      },
+      "broken": [
+        "p95 > 500 мс",
+        "RPS < 95% цілі"
+      ]
+    },
+    {
+      "target_rps": 1200,
+      "achieved_rps": 524.7,
+      "ok_rps": 524.7,
+      "p50_ms": 15106.05,
+      "p95_ms": 24166.4,
+      "p99_ms": 26034.17,
+      "max_ms": 28852.22,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 685.0,
+      "statuses": {
+        "200": 24087,
+        "499": 120
+      },
+      "broken": [
+        "p95 > 500 мс",
+        "RPS < 95% цілі"
+      ]
+    },
+    {
+      "target_rps": 1500,
+      "achieved_rps": 521.74,
+      "ok_rps": 521.74,
+      "p50_ms": 18251.78,
+      "p95_ms": 28246.01,
+      "p99_ms": 29540.35,
+      "max_ms": 31588.35,
+      "error_rate_pct": 0.0,
+      "server_p95_ms": 647.8,
+      "statuses": {
+        "200": 23462,
+        "499": 124
+      },
+      "broken": [
+        "p95 > 500 мс",
+        "RPS < 95% цілі"
+      ]
+    }
+  ],
+  "max_stable_rps": 480,
+  "break_point_rps": 600,
+  "break_reasons": [
+    "p95 > 500 мс",
+    "RPS < 95% цілі"
+  ],
+  "recovery_after_overload": {
+    "work_rps": 360,
+    "threshold_p95_ms": 100.0,
+    "recovery_s": 5,
+    "first_windows": [
+      {
+        "t": 0,
+        "requests": 1926,
+        "p95_ms": 194.8,
+        "errors": 0
+      },
+      {
+        "t": 5,
+        "requests": 1802,
+        "p95_ms": 21.0,
+        "errors": 0
+      },
+      {
+        "t": 10,
+        "requests": 1797,
+        "p95_ms": 15.0,
+        "errors": 0
+      },
+      {
+        "t": 15,
+        "requests": 1800,
+        "p95_ms": 15.0,
+        "errors": 0
+      },
+      {
+        "t": 20,
+        "requests": 1801,
+        "p95_ms": 17.0,
+        "errors": 0
+      },
+      {
+        "t": 25,
+        "requests": 1801,
+        "p95_ms": 14.0,
+        "errors": 0
+      }
+    ],
+    "client_result": {
+      "requests": 43202,
+      "duration_s": 120.01,
+      "rps": 359.99,
+      "lat_avg_ms": 10.83,
+      "ok_rps": 359.99,
+      "lat_p50_ms": 7.24,
+      "lat_p95_ms": 29.47,
+      "lat_p99_ms": 70.14,
+      "lat_max_ms": 233.34,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    }
+  },
+  "spike": {
+    "base_rps": 300,
+    "extra_rps": 1200,
+    "base_p95_ms": 25.5,
+    "threshold_p95_ms": 100.0,
+    "peak_p95_ms": 1034.0,
+    "errors_during_spike": 0,
+    "recovery_s_after_spike_end": 30,
+    "spike_client": {
+      "requests": 11640,
+      "duration_s": 30.0,
+      "rps": 388.03,
+      "lat_avg_ms": 13045.74,
+      "ok_rps": 388.03,
+      "lat_p50_ms": 12894.21,
+      "lat_p95_ms": 19382.27,
+      "lat_p99_ms": 20594.69,
+      "lat_max_ms": 22036.48,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    },
+    "base_client": {
+      "requests": 54005,
+      "duration_s": 180.01,
+      "rps": 300.01,
+      "lat_avg_ms": 3561.58,
+      "ok_rps": 300.01,
+      "lat_p50_ms": 13.01,
+      "lat_p95_ms": 17612.8,
+      "lat_p99_ms": 20037.63,
+      "lat_max_ms": 21692.42,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    }
+  }
+}

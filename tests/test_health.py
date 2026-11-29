@@ -65,3 +65,13 @@ async def test_warehouse_tree_empty(client: AsyncClient):
     response = await client.get("/api/v1/warehouses/tree")
     assert response.status_code == 200
     assert response.json() == []
+
+
+async def test_metrics_endpoint(client: AsyncClient):
+    await client.get("/api/v1/health")
+    body = (await client.get("/metrics")).text
+    assert 'http_requests_total{method="GET",route="/api/v1/health",status="200"}' in body
+    assert "http_request_duration_seconds_bucket" in body
+    assert "db_pool_checked_out" in body
+    assert "process_resident_memory_bytes" in body
+    assert 'route="/metrics"' not in body  # опитування Prometheus не рахується

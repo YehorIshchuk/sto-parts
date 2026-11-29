@@ -12,3 +12,9 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+
+# ЛР8: сирі access-логи навантажувальних тестів (у git — лише підсумки)
+docs/lab8/**/*.log.gz
+
+# ЛР4: повний журнал запитів Locust (десятки МБ) — лише локально
+docs/lab4/**/*_requests.csv

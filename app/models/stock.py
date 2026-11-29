@@ -10,6 +10,7 @@ from app.db.base import Base, TimestampMixin
 
 if TYPE_CHECKING:
     from app.models.part import Part
+    from app.models.user import User
     from app.models.warehouse import Warehouse
 
 
@@ -74,10 +75,17 @@ class Transfer(TimestampMixin, Base):
         index=True,
     )
     comment: Mapped[str | None] = mapped_column(String(500))
+    # ЛР2: хто створив заявку (механік СТО). NULL — історичні заявки з початкових даних.
+    created_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
 
     items: Mapped[list["TransferItem"]] = relationship(
         back_populates="transfer", cascade="all, delete-orphan"
     )
+    source: Mapped["Warehouse"] = relationship(foreign_keys=[source_id])
+    destination: Mapped["Warehouse"] = relationship(foreign_keys=[destination_id])
+    created_by: Mapped["User | None"] = relationship()
 
 
 class TransferItem(Base):

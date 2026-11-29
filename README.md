@@ -4,7 +4,7 @@
 (центральний склад → регіональні склади → склади СТО).
 
 Стек: Python 3.12 · FastAPI · SQLAlchemy 2 (async) · PostgreSQL 16 · Alembic · Docker ·
-Ruff · Black · pre-commit · Nginx (балансування на 3 репліки) · Redis (кеш).
+Ruff · Black · pre-commit · Nginx (балансування на 3 репліки) · Redis (кеш) · Prometheus + Grafana.
 
 ![Архітектура](docs/diagrams/01-architecture.png)
 
@@ -36,7 +36,8 @@ sto-parts/
 ### Варіант A — Docker
 
 ```bash
-docker compose up --build        # PostgreSQL + міграції + 3 репліки API + Nginx
+cp .env.example .env             # змінні оточення (один раз)
+docker compose up --build        # PostgreSQL + міграції + 3 репліки API + Redis + Nginx
 curl localhost/api/v1/whoami     # яка репліка відповіла
 # Swagger: http://localhost/docs (через балансувальник) або http://localhost:8001/docs
 ```
@@ -74,5 +75,10 @@ bash scripts/precommit_demo.sh   # демонстрація блокування
 1. [Предметна область та обґрунтування](docs/01-domain.md)
 2. [Архітектура](docs/02-architecture.md)
 3. [Контроль якості коду](docs/03-code-quality.md)
-4. [ЛР6: балансування навантаження Nginx](docs/06-load-balancing.md)
-5. [ЛР7: оптимізація продуктивності](docs/07-optimization.md)
+4. [ЛР4: первинне навантажувальне тестування (Locust)](docs/04-load-testing.md)
+5. [ЛР5: контейнеризація Docker](docs/05-docker.md)
+6. [ЛР6: балансування навантаження Nginx](docs/06-load-balancing.md)
+7. [ЛР7: оптимізація продуктивності](docs/07-optimization.md)
+8. [ЛР8: фінальне тестування стабільності](docs/08-stability.md)
+9. [Вхід (JWT) і веб-сторінка пошуку](docs/09-auth-ui.md)
+10. [ЛР2: користувачі, ролі, розмежування доступу, MVP заявок](docs/10-roles-access.md)

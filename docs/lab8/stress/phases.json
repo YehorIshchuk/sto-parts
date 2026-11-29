@@ -1,0 +1,64 @@
+{
+  "steps": {
+    "start": 1795401457,
+    "end": 1795401818
+  },
+  "recovery": {
+    "start": 1795401818,
+    "end": 1795401938,
+    "rps": 360,
+    "result": {
+      "requests": 43202,
+      "duration_s": 120.01,
+      "rps": 359.99,
+      "lat_avg_ms": 10.83,
+      "ok_rps": 359.99,
+      "lat_p50_ms": 7.24,
+      "lat_p95_ms": 29.47,
+      "lat_p99_ms": 70.14,
+      "lat_max_ms": 233.34,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    }
+  },
+  "spike": {
+    "start": 1795401944,
+    "end": 1795402124,
+    "spike_start": 1795402004,
+    "spike_end": 1795402034,
+    "base_rps": 300,
+    "extra_rps": 1200,
+    "spike_result": {
+      "requests": 11640,
+      "duration_s": 30.0,
+      "rps": 388.03,
+      "lat_avg_ms": 13045.74,
+      "ok_rps": 388.03,
+      "lat_p50_ms": 12894.21,
+      "lat_p95_ms": 19382.27,
+      "lat_p99_ms": 20594.69,
+      "lat_max_ms": 22036.48,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    },
+    "base_result": {
+      "requests": 54005,
+      "duration_s": 180.01,
+      "rps": 300.01,
+      "lat_avg_ms": 3561.58,
+      "ok_rps": 300.01,
+      "lat_p50_ms": 13.01,
+      "lat_p95_ms": 17612.8,
+      "lat_p99_ms": 20037.63,
+      "lat_max_ms": 21692.42,
+      "errors": 0,
+      "timeouts": 0,
+      "non_2xx": 0,
+      "error_rate_pct": 0.0
+    }
+  }
+}

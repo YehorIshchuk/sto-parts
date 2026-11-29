@@ -1,0 +1,21 @@
+# Prometheus для локального стеку без Docker (scripts/lab6/local_stack.sh).
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: api
+    static_configs:
+      - targets: ["127.0.0.1:8001", "127.0.0.1:8002", "127.0.0.1:8003"]
+  - job_name: node
+    static_configs:
+      - targets: ["127.0.0.1:9100"]
+  - job_name: postgres
+    static_configs:
+      - targets: ["127.0.0.1:9187"]
+  - job_name: redis
+    static_configs:
+      - targets: ["127.0.0.1:9121"]
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]

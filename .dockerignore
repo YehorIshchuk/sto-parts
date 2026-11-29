@@ -1,0 +1,43 @@
+# Що НЕ потрапляє в контекст збирання Docker (ЛР5).
+# Менший контекст = швидше збирання; секрети й сміття не потрапляють в образ.
+
+# Система контролю версій
+.git
+.gitignore
+.gitattributes
+.pre-commit-config.yaml
+
+# Секрети та локальні налаштування (шаблон .env.example залишаємо)
+.env
+.env.*
+!.env.example
+
+# Python-кеш і віртуальні оточення
+**/__pycache__
+**/*.py[cod]
+.venv
+venv
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+
+# Логи
+*.log
+*.log.gz
+logs/
+
+# Не потрібне для роботи застосунку в контейнері
+tests/
+docs/
+monitoring/
+config/
+*.md
+Dockerfile*
+docker-compose*.yml
+
+# IDE та ОС
+.idea/
+.vscode/
+.DS_Store

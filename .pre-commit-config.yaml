@@ -1,5 +1,9 @@
 # Встановлення: pre-commit install
 # Ручний запуск на всіх файлах: pre-commit run --all-files
+# Згенеровані результати лабораторних (звіти Locust, логи вимірювань, графіки) не перевіряються
+# і не переформатовуються: це артефакти, а не код.
+exclude: ^docs/lab\d+/
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

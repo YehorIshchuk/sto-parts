@@ -1,0 +1,30 @@
+
+[1m========== 1. Запуск у режимі розробки ==========[0m
+$ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-api-3-1 Healthy
+
+Команда та монтування в api-1:
+  command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /srv/app
+  mount: /Users/yehorishchuk/Downloads/lab7-8/sto-parts/app -> /srv/app (bind)
+
+Версія до зміни коду: 0.1.0
+
+[1m========== 2. Змінюємо код на хості (образ не перезбирається) ==========[0m
+  app/core/config.py:  app_version: str = "0.1.0"  ->  app_version: str = "0.1.0-hot-reload"
+
+[1m========== 3. Сервер перезапускається автоматично ==========[0m
+Версія після зміни коду: 0.1.0-hot-reload  (через 2 с, без docker build)
+
+Лог api-1 (uvicorn --reload):
+  INFO:     Waiting for application startup.
+  INFO:     Application startup complete.
+  WARNING:  WatchFiles detected changes in 'app/core/config.py'. Reloading...
+  INFO:     Started server process [16]
+  INFO:     Waiting for application startup.
+  INFO:     Application startup complete.
+
+[1m========== Повернення до звичайного режиму (без bind mount і --reload) ==========[0m
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-1-1 Healthy

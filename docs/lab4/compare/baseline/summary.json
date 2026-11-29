@@ -1,0 +1,323 @@
+{
+  "overall": {
+    "requests": 180221,
+    "duration_s": 418.2,
+    "rps_avg": 431.0,
+    "lat_avg_ms": 749.0,
+    "lat_min_ms": 0.13,
+    "lat_max_ms": 30396.6,
+    "lat_p50_ms": 5.8,
+    "lat_p95_ms": 1708.3,
+    "lat_p99_ms": 20006.2,
+    "errors": 178159,
+    "error_rate_pct": 98.856
+  },
+  "endpoints": [
+    {
+      "name": "/parts/[sku]/availability",
+      "label": "Наявність запчастини",
+      "requests": 76734,
+      "share_pct": 42.6,
+      "rps": 183.5,
+      "lat_avg_ms": 724.3,
+      "lat_min_ms": 0.14,
+      "lat_max_ms": 30363.9,
+      "lat_p50_ms": 5.7,
+      "lat_p95_ms": 1595.6,
+      "error_rate_pct": 98.641
+    },
+    {
+      "name": "/warehouses/[id]/stock",
+      "label": "Залишки складу",
+      "requests": 44777,
+      "share_pct": 24.8,
+      "rps": 107.1,
+      "lat_avg_ms": 791.3,
+      "lat_min_ms": 0.15,
+      "lat_max_ms": 30066.7,
+      "lat_p50_ms": 5.7,
+      "lat_p95_ms": 1903.1,
+      "error_rate_pct": 99.31
+    },
+    {
+      "name": "/parts/[sku]/movements",
+      "label": "Історія переміщень",
+      "requests": 35730,
+      "share_pct": 19.8,
+      "rps": 85.4,
+      "lat_avg_ms": 744.2,
+      "lat_min_ms": 0.15,
+      "lat_max_ms": 30396.6,
+      "lat_p50_ms": 5.6,
+      "lat_p95_ms": 1931.2,
+      "error_rate_pct": 98.668
+    },
+    {
+      "name": "/warehouses/tree",
+      "label": "Дерево складів",
+      "requests": 13929,
+      "share_pct": 7.7,
+      "rps": 33.3,
+      "lat_avg_ms": 735.6,
+      "lat_min_ms": 0.14,
+      "lat_max_ms": 30011.2,
+      "lat_p50_ms": 7.0,
+      "lat_p95_ms": 1495.0,
+      "error_rate_pct": 98.858
+    },
+    {
+      "name": "/reports/low-stock",
+      "label": "Звіт про дефіцит",
+      "requests": 9051,
+      "share_pct": 5.0,
+      "rps": 21.6,
+      "lat_avg_ms": 788.4,
+      "lat_min_ms": 0.13,
+      "lat_max_ms": 30052.4,
+      "lat_p50_ms": 5.6,
+      "lat_p95_ms": 1774.1,
+      "error_rate_pct": 99.171
+    }
+  ],
+  "steps": [
+    {
+      "users": 100,
+      "duration_s": 53.9,
+      "rps": 48.5,
+      "lat_avg_ms": 1023.4,
+      "lat_p50_ms": 1.3,
+      "lat_p95_ms": 5734.2,
+      "lat_p99_ms": 14000.9,
+      "lat_max_ms": 30004.0,
+      "error_rate_pct": 63.045,
+      "transition_p95_ms": 4324.5,
+      "server_cpu_pct": 68.5,
+      "server_mem_mb": 852.6,
+      "cpu_cores": {
+        "api": 2.29,
+        "locust": 0.03,
+        "nginx": 0.01,
+        "postgres": 0.44
+      },
+      "slowest_endpoint_p95": [
+        "/warehouses/[id]/stock",
+        10002.2
+      ]
+    },
+    {
+      "users": 250,
+      "duration_s": 53.1,
+      "rps": 49.5,
+      "lat_avg_ms": 4591.2,
+      "lat_p50_ms": 1.7,
+      "lat_p95_ms": 20005.7,
+      "lat_p99_ms": 30004.6,
+      "lat_max_ms": 30015.0,
+      "error_rate_pct": 82.254,
+      "transition_p95_ms": 10002.0,
+      "server_cpu_pct": 84.1,
+      "server_mem_mb": 1137.8,
+      "cpu_cores": {
+        "api": 2.86,
+        "locust": 0.03,
+        "nginx": 0.01,
+        "postgres": 0.5
+      },
+      "slowest_endpoint_p95": [
+        "/warehouses/[id]/stock",
+        30002.8
+      ]
+    },
+    {
+      "users": 500,
+      "duration_s": 50.3,
+      "rps": 185.5,
+      "lat_avg_ms": 1690.8,
+      "lat_p50_ms": 1.3,
+      "lat_p95_ms": 20001.0,
+      "lat_p99_ms": 20025.3,
+      "lat_max_ms": 30396.6,
+      "error_rate_pct": 97.901,
+      "transition_p95_ms": 24.3,
+      "server_cpu_pct": 82.1,
+      "server_mem_mb": 1371.0,
+      "cpu_cores": {
+        "api": 2.84,
+        "locust": 0.12,
+        "nginx": 0.03,
+        "postgres": 0.41
+      },
+      "slowest_endpoint_p95": [
+        "/warehouses/[id]/stock",
+        20001.8
+      ]
+    },
+    {
+      "users": 750,
+      "duration_s": 51.1,
+      "rps": 372.1,
+      "lat_avg_ms": 1204.7,
+      "lat_p50_ms": 1.0,
+      "lat_p95_ms": 10022.1,
+      "lat_p99_ms": 20009.8,
+      "lat_max_ms": 30035.2,
+      "error_rate_pct": 99.695,
+      "transition_p95_ms": 92.2,
+      "server_cpu_pct": 80.3,
+      "server_mem_mb": 1443.3,
+      "cpu_cores": {
+        "api": 2.83,
+        "locust": 0.16,
+        "nginx": 0.05,
+        "postgres": 0.34
+      },
+      "slowest_endpoint_p95": [
+        "/warehouses/tree",
+        10044.0
+      ]
+    },
+    {
+      "users": 1000,
+      "duration_s": 50.1,
+      "rps": 598.9,
+      "lat_avg_ms": 682.3,
+      "lat_p50_ms": 1.0,
+      "lat_p95_ms": 30.3,
+      "lat_p99_ms": 20009.3,
+      "lat_max_ms": 30010.1,
+      "error_rate_pct": 99.587,
+      "transition_p95_ms": 22.4,
+      "server_cpu_pct": 80.9,
+      "server_mem_mb": 1468.0,
+      "cpu_cores": {
+        "api": 2.83,
+        "locust": 0.21,
+        "nginx": 0.05,
+        "postgres": 0.36
+      },
+      "slowest_endpoint_p95": [
+        "/parts/[sku]/movements",
+        39.3
+      ]
+    },
+    {
+      "users": 1250,
+      "duration_s": 51.1,
+      "rps": 481.3,
+      "lat_avg_ms": 1591.7,
+      "lat_p50_ms": 6.1,
+      "lat_p95_ms": 20000.9,
+      "lat_p99_ms": 20030.4,
+      "lat_max_ms": 30066.7,
+      "error_rate_pct": 99.711,
+      "transition_p95_ms": 95.6,
+      "server_cpu_pct": 80.5,
+      "server_mem_mb": 1491.3,
+      "cpu_cores": {
+        "api": 2.82,
+        "locust": 0.25,
+        "nginx": 0.06,
+        "postgres": 0.34
+      },
+      "slowest_endpoint_p95": [
+        "/reports/low-stock",
+        20003.6
+      ]
+    },
+    {
+      "users": 1500,
+      "duration_s": 50.8,
+      "rps": 1037.8,
+      "lat_avg_ms": 377.3,
+      "lat_p50_ms": 118.4,
+      "lat_p95_ms": 1091.1,
+      "lat_p99_ms": 8219.4,
+      "lat_max_ms": 20516.6,
+      "error_rate_pct": 100.0,
+      "transition_p95_ms": 203.8,
+      "server_cpu_pct": 70.6,
+      "server_mem_mb": 1500.2,
+      "cpu_cores": {
+        "api": 2.54,
+        "locust": 0.75,
+        "nginx": 0.11,
+        "postgres": 0.18
+      },
+      "slowest_endpoint_p95": [
+        "/warehouses/[id]/stock",
+        1109.6
+      ]
+    }
+  ],
+  "resources": {
+    "api": {
+      "cpu_avg_cores": 2.7,
+      "cpu_max_cores": 3.28,
+      "mem_avg_mb": 973.5,
+      "mem_max_mb": 1211.3
+    },
+    "locust": {
+      "cpu_avg_cores": 0.23,
+      "cpu_max_cores": 0.91,
+      "mem_avg_mb": 64.5,
+      "mem_max_mb": 97.8
+    },
+    "nginx": {
+      "cpu_avg_cores": 0.05,
+      "cpu_max_cores": 0.19,
+      "mem_avg_mb": 15.7,
+      "mem_max_mb": 30.8
+    },
+    "postgres": {
+      "cpu_avg_cores": 0.36,
+      "cpu_max_cores": 0.78,
+      "mem_avg_mb": 333.0,
+      "mem_max_mb": 342.7
+    },
+    "server": {
+      "cpu_avg_cores": 3.1,
+      "cpu_max_cores": 3.85,
+      "cpu_avg_pct": 77.6,
+      "cpu_max_pct": 96.3,
+      "mem_avg_mb": 1322.2,
+      "mem_max_mb": 1544.2,
+      "mem_max_pct": 26.1,
+      "machine_cpu_max_pct": 98.7
+    },
+    "capacity": {
+      "cores": 4.0,
+      "mem_mb": 5911.8
+    }
+  },
+  "findings": [
+    {
+      "kind": "peak_throughput",
+      "text": "Максимальна пропускна здатність — 1037.8 RPS при 1500 VUsers (p95 = 1091.1 мс)."
+    },
+    {
+      "kind": "saturation",
+      "users": 250,
+      "text": "Насичення: з 250 VUsers пропускна здатність перестає зростати пропорційно кількості користувачів (49.5 RPS замість очікуваних ~121)."
+    },
+    {
+      "kind": "latency_knee",
+      "users": 250,
+      "text": "Різке зростання затримки: при 250 VUsers p95 = 20005.7 мс — у 3 рази більше, ніж при 100 VUsers (5734.2 мс)."
+    },
+    {
+      "kind": "errors",
+      "users": 100,
+      "text": "Помилки: з 100 VUsers частка помилок 63.045%."
+    },
+    {
+      "kind": "cpu",
+      "users": 250,
+      "text": "Ресурси при 250 VUsers: завантаження CPU машини 85% (3.4 з 4 ядер); найбільший споживач — API (3 репліки) (2.86 ядра), PostgreSQL — 0.50, генератор Locust — 0.03."
+    },
+    {
+      "kind": "slowest_endpoint",
+      "text": "Найповільніший ендпоінт — «Історія переміщень» (/parts/[sku]/movements): p95 = 1931.2 мс, максимум 30396.6 мс."
+    }
+  ],
+  "smoke": null
+}

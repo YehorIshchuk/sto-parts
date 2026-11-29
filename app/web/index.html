@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мережа СТО — облік запчастин</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --ink: #1d2433; --muted: #5d6677; --line: #e1e4ea;
+    --accent: #1f4e8c; --accent-ink: #fff; --ok: #1d7a46; --err: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  .hidden { display: none !important; }
+  header { background: var(--accent); color: var(--accent-ink); padding: 0 24px;
+           display: flex; align-items: center; gap: 18px; min-height: 56px; }
+  header .brand { font-weight: 600; font-size: 16px; }
+  nav { display: flex; gap: 4px; flex: 1; }
+  nav button { background: none; border: none; color: rgba(255,255,255,.8); padding: 18px 10px 16px;
+               border-bottom: 3px solid transparent; border-radius: 0; }
+  nav button.active { color: #fff; border-bottom-color: #fff; }
+  header .who { font-size: 14px; white-space: nowrap; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px;
+           background: rgba(255,255,255,.18); margin-left: 6px; }
+  main { max-width: 1000px; margin: 28px auto; padding: 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .card + .card { margin-top: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 9px 11px; border: 1px solid #c9ced8; border-radius: 7px;
+                  font: inherit; background: #fff; }
+  input:focus, select:focus { outline: 2px solid #9db8e0; border-color: var(--accent); }
+  button { font: inherit; padding: 9px 18px; border-radius: 7px; border: 1px solid var(--accent);
+           background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button.small { padding: 4px 10px; font-size: 13px; }
+  button.danger { background: #fff; color: var(--err); border-color: #e7b4ae; }
+  button.link { background: none; border: none; color: inherit; padding: 4px 8px; text-decoration: underline; }
+  button:disabled { opacity: .55; cursor: default; }
+  .field { margin-bottom: 14px; }
+  .row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; }
+  .msg { margin: 10px 0 0; min-height: 1.2em; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+  .login { max-width: 420px; margin: 48px auto; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 18px; }
+  .tabs button { flex: 1; }
+  .demo { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .demo button { padding: 3px 10px; font-size: 13px; margin: 4px 6px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td input, td select { padding: 5px 8px; }
+  .summary { display: flex; gap: 28px; margin-bottom: 14px; flex-wrap: wrap; }
+  .summary div span { display: block; color: var(--muted); font-size: 13px; }
+  .summary div b { font-size: 20px; }
+  .pill { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #eef2f8; color: var(--accent); white-space: nowrap; }
+  .pill.draft { background: #fff4e5; color: #9a5b00; } .pill.approved { background: #e6f4ec; color: var(--ok); }
+  .pill.cancelled { background: #f1f1f3; color: var(--muted); }
+  .order { display: flex; gap: 6px; justify-content: flex-end; }
+  .order input { width: 70px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 16px; cursor: pointer; background: #fafbfc; }
+  .tile:hover { border-color: var(--accent); }
+  .tile b { display: block; margin-bottom: 4px; } .tile span { color: var(--muted); font-size: 14px; }
+  .status { margin-top: 14px; font-size: 13px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .empty { color: var(--muted); }
+  .toolbar { display: flex; gap: 12px; align-items: end; margin-bottom: 14px; }
+  .toolbar select { width: 200px; }
+</style>
+</head>
+<body>
+
+<!-- ================= Вхід і реєстрація ================= -->
+<section id="login-view" class="hidden">
+  <main>
+    <div class="card login">
+      <h1>Мережа СТО</h1>
+      <p class="sub">Облік і розподіл запчастин</p>
+      <div class="tabs">
+        <button type="button" id="tab-login">Вхід</button>
+        <button type="button" id="tab-register" class="secondary">Реєстрація</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field"><label for="username">Логін</label>
+          <input id="username" autocomplete="username" required></div>
+        <div class="field"><label for="password">Пароль</label>
+          <input id="password" type="password" autocomplete="current-password" required></div>
+        <button type="submit">Увійти</button>
+        <p class="msg err" id="login-msg"></p>
+        <div class="demo">
+          Демо-облікові записи:<br>
+          <button type="button" class="secondary" data-u="mechanic" data-p="mechanic123">Механік</button>
+          <button type="button" class="secondary" data-u="logist" data-p="logist123">Логіст</button>
+          <button type="button" class="secondary" data-u="admin" data-p="admin123">Адміністратор</button>
+        </div>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <div class="field"><label for="r-username">Логін (латиниця, цифри)</label>
+          <input id="r-username" autocomplete="username" required minlength="3"></div>
+        <div class="field"><label for="r-fullname">Ім'я та прізвище</label>
+          <input id="r-fullname" required minlength="2"></div>
+        <div class="field"><label for="r-password">Пароль (мінімум 8 символів)</label>
+          <input id="r-password" type="password" autocomplete="new-password" required minlength="8"></div>
+        <div class="field"><label for="r-station">Номер вашої СТО (1–200)</label>
+          <input id="r-station" type="number" min="1" max="200" required></div>
+        <button type="submit">Зареєструватися</button>
+        <p class="msg err" id="register-msg"></p>
+        <p class="sub" style="font-size:13px;margin:12px 0 0">Після реєстрації ви отримуєте роль механіка.
+          Роль логіста чи адміністратора призначає адміністратор.</p>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- ================= Робоча частина ================= -->
+<section id="app-view" class="hidden">
+  <header>
+    <div class="brand">Мережа СТО</div>
+    <nav id="nav"></nav>
+    <div class="who"><span id="who-name"></span><span class="badge" id="who-role"></span></div>
+    <button class="link" id="logout">Вийти</button>
+  </header>
+  <main>
+    <!-- Домашня сторінка (своя для кожної ролі) -->
+    <div class="page" id="page-home">
+      <div class="card">
+        <h1 id="home-title"></h1>
+        <p class="sub" id="home-text"></p>
+        <div class="tiles" id="home-tiles"></div>
+      </div>
+    </div>
+
+    <!-- Пошук запчастин -->
+    <div class="page" id="page-search">
+      <div class="card">
+        <h2>Де є запчастина</h2>
+        <form id="search-form" class="row">
+          <div><label for="sku">Артикул (SKU)</label><input id="sku" value="P-000123" required></div>
+          <div><label for="station">СТО №</label><input id="station" type="number" min="1" max="200" required></div>
+          <button type="submit">Знайти</button>
+        </form>
+        <p class="msg" id="search-msg"></p>
+      </div>
+      <div class="card hidden" id="result-card">
+        <div class="summary">
+          <div><span>Запчастина</span><b id="r-name"></b></div>
+          <div><span>Доступно по мережі</span><b id="r-total"></b></div>
+          <div><span>Складів</span><b id="r-count"></b></div>
+        </div>
+        <table>
+          <thead><tr><th>Склад</th><th>Код</th><th>Рівень</th><th>Як далеко</th>
+            <th class="num">Доступно</th><th class="num" id="order-th">Замовити на свою СТО</th></tr></thead>
+          <tbody id="r-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Заявки: «Мої заявки» механіка / розгляд логістом і адміністратором -->
+    <div class="page" id="page-transfers">
+      <div class="card">
+        <div class="toolbar">
+          <div style="flex:1"><h2 id="transfers-title" style="margin:0"></h2></div>
+          <div><label for="t-filter">Статус</label>
+            <select id="t-filter">
+              <option value="">усі</option><option value="draft">чернетка</option>
+              <option value="approved">погоджено</option><option value="cancelled">скасовано</option>
+            </select></div>
+        </div>
+        <table>
+          <thead><tr><th>№</th><th>Запчастина</th><th>Звідки → куди</th><th class="num">К-сть</th>
+            <th>Автор</th><th>Статус</th><th>Створено</th><th></th></tr></thead>
+          <tbody id="t-rows"></tbody>
+        </table>
+        <p class="msg" id="transfers-msg"></p>
+      </div>
+    </div>
+
+    <!-- Адмін-панель: користувачі -->
+    <div class="page" id="page-users">
+      <div class="card">
+        <h2>Користувачі системи</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Логін</th><th>Ім'я</th><th>Роль</th><th>СТО №</th><th></th></tr></thead>
+          <tbody id="u-rows"></tbody>
+        </table>
+        <p class="msg" id="users-msg"></p>
+      </div>
+    </div>
+
+    <!-- Профіль -->
+    <div class="page" id="page-profile">
+      <div class="card" style="max-width:480px">
+        <h2>Мій профіль</h2>
+        <form id="profile-form">
+          <div class="field"><label>Логін</label><input id="p-username" disabled></div>
+          <div class="field"><label for="p-fullname">Ім'я та прізвище</label><input id="p-fullname" required minlength="2"></div>
+          <div class="field"><label for="p-password">Новий пароль (залиште порожнім, щоб не змінювати)</label>
+            <input id="p-password" type="password" minlength="8" autocomplete="new-password"></div>
+          <button type="submit">Зберегти</button>
+          <p class="msg" id="profile-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <p class="status" id="status"></p>
+  </main>
+</section>
+
+<script>
+const API = "/api/v1";
+const ROLE = { admin: "адміністратор", logistician: "логіст", mechanic: "механік" };
+const LEVEL = { central: "центральний", regional: "регіональний", station: "СТО" };
+const DIST = ["свій склад СТО", "свій регіон", "сусідня СТО регіону", "центральний склад",
+              "інший регіон", "СТО іншого регіону"];
+const STATUS = { draft: "чернетка", approved: "погоджено", in_transit: "у дорозі",
+                 received: "отримано", cancelled: "скасовано" };
+
+// Домашня сторінка і меню — свої для кожної ролі.
+const HOME = {
+  mechanic: {
+    title: "Домашня сторінка механіка",
+    text: "Знайдіть потрібну запчастину на складах мережі та замовте її на склад своєї СТО.",
+    tabs: [["home", "Головна"], ["search", "Пошук запчастин"], ["transfers", "Мої заявки"], ["profile", "Профіль"]],
+    tiles: [["search", "Пошук запчастин", "Наявність на складах від найближчого"],
+            ["transfers", "Мої заявки", "Стан замовлень на вашу СТО"]],
+  },
+  logistician: {
+    title: "Домашня сторінка логіста",
+    text: "Розглядайте заявки механіків на переміщення запчастин між складами мережі.",
+    tabs: [["home", "Головна"], ["transfers", "Заявки на розгляд"], ["search", "Пошук запчастин"], ["profile", "Профіль"]],
+    tiles: [["transfers", "Заявки на розгляд", "Погодити або відхилити нові заявки"],
+            ["search", "Пошук запчастин", "Залишки на будь-якій СТО"]],
+  },
+  admin: {
+    title: "Адмін-панель",
+    text: "Керування користувачами і ролями, перегляд усіх заявок мережі.",
+    tabs: [["home", "Головна"], ["users", "Користувачі"], ["transfers", "Усі заявки"], ["profile", "Профіль"]],
+    tiles: [["users", "Користувачі", "Ролі та прив'язка до СТО"],
+            ["transfers", "Усі заявки", "Заявки всіх СТО мережі"]],
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+let token = sessionStorage.getItem("token");
+let me = null;
+
+async function api(path, options = {}) {
+  const started = performance.now();
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (token) headers.Authorization = "Bearer " + token;
+  const res = await fetch(API + path, { ...options, headers });
+  // Заголовки з ЛР6 і ЛР7: яка репліка відповіла і скільки SQL-запитів виконано.
+  $("status").textContent =
+    `${options.method || "GET"} ${API}${path} → ${res.status} · репліка ${res.headers.get("X-Instance-Id") || "?"}` +
+    ` · SQL-запитів: ${res.headers.get("X-DB-Queries") ?? "?"} · ${Math.round(performance.now() - started)} мс`;
+  const body = res.status === 204 ? {} : await res.json().catch(() => ({}));
+  if (!res.ok) {
+    let detail = body.detail;
+    if (Array.isArray(detail)) detail = detail.map((d) => d.msg).join("; ");
+    const err = new Error(detail || `Помилка ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+function msg(id, text, ok = false) {
+  $(id).textContent = text;
+  $(id).className = "msg " + (ok ? "ok" : "err");
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const fmtDate = (d) => new Date(d).toLocaleString("uk-UA", { dateStyle: "short", timeStyle: "short" });
+
+// ---------- Навігація ----------
+function show(view) {
+  $("login-view").classList.toggle("hidden", view !== "login");
+  $("app-view").classList.toggle("hidden", view !== "app");
+}
+
+function openPage(page) {
+  document.querySelectorAll(".page").forEach((p) => p.classList.toggle("hidden", p.id !== "page-" + page));
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
+  if (page === "transfers") loadTransfers();
+  if (page === "users") loadUsers();
+  if (page === "profile") { $("p-username").value = me.username; $("p-fullname").value = me.full_name; $("p-password").value = ""; msg("profile-msg", ""); }
+}
+
+function enterApp(user) {
+  me = user;
+  const home = HOME[user.role];
+  $("who-name").textContent = user.full_name;
+  $("who-role").textContent = ROLE[user.role] || user.role;
+  $("nav").innerHTML = home.tabs.map(([p, t]) => `<button data-page="${p}">${t}</button>`).join("");
+  $("home-title").textContent = home.title;
+  $("home-text").textContent = home.text;
+  $("home-tiles").innerHTML = home.tiles.map(([p, t, s]) => `<div class="tile" data-page="${p}"><b>${t}</b><span>${s}</span></div>`).join("");
+  $("transfers-title").textContent = { mechanic: "Мої заявки", logistician: "Заявки на розгляд", admin: "Усі заявки" }[user.role];
+  $("t-filter").value = user.role === "logistician" ? "draft" : "";
+  $("station").value = user.station_id || 1;
+  $("order-th").classList.toggle("hidden", user.role !== "mechanic");
+  $("result-card").classList.add("hidden");
+  show("app");
+  openPage("home");
+}
+
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("[data-page]");
+  if (target && !$("app-view").classList.contains("hidden")) openPage(target.dataset.page);
+});
+
+// ---------- Вхід / реєстрація ----------
+function loginTab(isLogin) {
+  $("login-form").classList.toggle("hidden", !isLogin);
+  $("register-form").classList.toggle("hidden", isLogin);
+  $("tab-login").classList.toggle("secondary", !isLogin);
+  $("tab-register").classList.toggle("secondary", isLogin);
+}
+$("tab-login").onclick = () => loginTab(true);
+$("tab-register").onclick = () => loginTab(false);
+
+async function doLogin(username, password) {
+  const data = await api("/auth/login", { method: "POST", body: JSON.stringify({ username, password }) });
+  token = data.access_token;
+  sessionStorage.setItem("token", token);
+  enterApp(data.user);
+}
+
+$("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg("login-msg", "");
+  try { await doLogin($("username").value.trim(), $("password").value); $("password").value = ""; }
+  catch (err) { msg("login-msg", err.message); }
+});
+document.querySelectorAll(".demo button").forEach((b) => b.addEventListener("click", () => {
+  $("username").value = b.dataset.u; $("password").value = b.dataset.p;
+}));
+
+$("register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg("register-msg", "");
+  const body = { username: $("r-username").value.trim(), full_name: $("r-fullname").value.trim(),
+                 password: $("r-password").value, station_id: Number($("r-station").value) };
+  try {
+    await api("/auth/register", { method: "POST", body: JSON.stringify(body) });
+    await doLogin(body.username, body.password);  // одразу входимо
+  } catch (err) { msg("register-msg", err.message); }
+});
+
+$("logout").onclick = () => { token = null; me = null; sessionStorage.removeItem("token"); loginTab(true); show("login"); };
+
+// ---------- Пошук і замовлення ----------
+$("search-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg("search-msg", "");
+  const sku = $("sku").value.trim().toUpperCase();
+  try {
+    const d = await api(`/parts/${encodeURIComponent(sku)}/availability?station_id=${$("station").value}&limit=20`);
+    $("r-name").textContent = `${d.part_name} (${d.sku})`;
+    $("r-total").textContent = `${d.total_available} шт`;
+    $("r-count").textContent = d.locations.length;
+    const canOrder = me.role === "mechanic" && Number($("station").value) === me.station_id;
+    $("r-rows").innerHTML = d.locations.length ? d.locations.map((l) => {
+      const order = !canOrder || l.distance === 0 ? "" :
+        `<div class="order"><input type="number" min="1" max="${l.available}" value="1">
+         <button class="small" data-order="${l.warehouse_id}" data-sku="${esc(d.sku)}">Замовити</button></div>`;
+      return `<tr><td>${esc(l.name)}</td><td>${esc(l.code)}</td><td><span class="pill">${LEVEL[l.level] || l.level}</span></td>
+        <td>${DIST[l.distance] ?? l.distance}</td><td class="num">${l.available}</td>
+        <td class="num ${me.role === "mechanic" ? "" : "hidden"}">${order}</td></tr>`;
+    }).join("") : `<tr><td colspan="6" class="empty">Немає в наявності на жодному складі</td></tr>`;
+    $("result-card").classList.remove("hidden");
+  } catch (err) {
+    $("result-card").classList.add("hidden");
+    msg("search-msg", err.status === 404 ? `Запчастину ${sku} не знайдено` : err.message);
+  }
+});
+
+$("r-rows").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-order]");
+  if (!b) return;
+  const quantity = Number(b.parentElement.querySelector("input").value);
+  try {
+    const t = await api("/transfers", { method: "POST", body: JSON.stringify({
+      sku: b.dataset.sku, quantity, source_warehouse_id: Number(b.dataset.order) }) });
+    msg("search-msg", `Заявку №${t.id} створено: ${quantity} шт з ${t.source.code} на ${t.destination.code}. Стан — у «Мої заявки».`, true);
+  } catch (err) { msg("search-msg", err.message); }
+});
+
+// ---------- Заявки ----------
+async function loadTransfers() {
+  msg("transfers-msg", "");
+  const f = $("t-filter").value;
+  try {
+    const rows = await api(`/transfers${f ? "?status=" + f : ""}`);
+    const staff = me.role !== "mechanic";
+    $("t-rows").innerHTML = rows.length ? rows.map((t) => {
+      const item = t.items[0] || {};
+      let actions = "";
+      if (t.status === "draft") {
+        actions = staff
+          ? `<button class="small" data-act="approve" data-id="${t.id}">Погодити</button> <button class="small danger" data-act="cancel" data-id="${t.id}">Відхилити</button>`
+          : `<button class="small danger" data-act="cancel" data-id="${t.id}">Скасувати</button>`;
+      }
+      return `<tr><td>${t.id}</td><td>${esc(item.part_name)}<br><span class="empty">${esc(item.sku)}</span></td>
+        <td>${esc(t.source.code)} → ${esc(t.destination.code)}</td><td class="num">${item.quantity}</td>
+        <td>${esc(t.created_by?.full_name || "—")}</td><td><span class="pill ${t.status}">${STATUS[t.status] || t.status}</span></td>
+        <td>${fmtDate(t.created_at)}</td><td style="white-space:nowrap">${actions}</td></tr>`;
+    }).join("") : `<tr><td colspan="8" class="empty">Заявок немає</td></tr>`;
+  } catch (err) { msg("transfers-msg", err.message); }
+}
+$("t-filter").onchange = loadTransfers;
+$("t-rows").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  try {
+    const t = await api(`/transfers/${b.dataset.id}/${b.dataset.act}`, { method: "POST" });
+    await loadTransfers();
+    msg("transfers-msg", `Заявка №${t.id}: ${STATUS[t.status]}`, true);
+  } catch (err) { msg("transfers-msg", err.message); }
+});
+
+// ---------- Адмін-панель ----------
+async function loadUsers() {
+  msg("users-msg", "");
+  try {
+    const users = await api("/admin/users");
+    $("u-rows").innerHTML = users.map((u) => {
+      const self = u.id === me.id;
+      const opts = Object.entries(ROLE).map(([v, t]) => `<option value="${v}" ${v === u.role ? "selected" : ""}>${t}</option>`).join("");
+      return `<tr data-uid="${u.id}"><td>${u.id}</td><td>${esc(u.username)}</td><td>${esc(u.full_name)}</td>
+        <td><select ${self ? "disabled" : ""}>${opts}</select></td>
+        <td><input type="number" min="1" max="200" style="width:80px" value="${u.station_id ?? ""}" ${self ? "disabled" : ""}></td>
+        <td>${self ? '<span class="empty">це ви</span>' : '<button class="small" data-save>Зберегти</button>'}</td></tr>`;
+    }).join("");
+  } catch (err) { msg("users-msg", err.message); }
+}
+$("u-rows").addEventListener("click", async (e) => {
+  if (!e.target.matches("[data-save]")) return;
+  const tr = e.target.closest("tr");
+  const station = tr.querySelector("input").value;
+  try {
+    const u = await api(`/admin/users/${tr.dataset.uid}/role`, { method: "PATCH", body: JSON.stringify({
+      role: tr.querySelector("select").value, station_id: station ? Number(station) : null }) });
+    await loadUsers();
+    msg("users-msg", `${u.username}: роль — ${ROLE[u.role]}`, true);
+  } catch (err) { msg("users-msg", err.message); }
+});
+
+// ---------- Профіль ----------
+$("profile-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = { full_name: $("p-fullname").value.trim() };
+  if ($("p-password").value) body.password = $("p-password").value;
+  try {
+    me = await api(`/users/${me.id}`, { method: "PATCH", body: JSON.stringify(body) });
+    $("who-name").textContent = me.full_name;
+    $("p-password").value = "";
+    msg("profile-msg", "Збережено", true);
+  } catch (err) { msg("profile-msg", err.message); }
+});
+
+// ---------- Старт ----------
+(async () => {
+  loginTab(true);
+  if (!token) return show("login");
+  try { enterApp(await api("/auth/me")); }
+  catch { token = null; sessionStorage.removeItem("token"); show("login"); }
+})();
+</script>
+</body>
+</html>

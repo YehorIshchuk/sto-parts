@@ -14,6 +14,7 @@ from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
 from app.core.config import settings
+from app.core.metrics import CACHE_REQUESTS
 
 log = logging.getLogger(__name__)
 
@@ -51,18 +52,22 @@ async def cached_json(
     redis = get_redis()
     try:
         if (value := await redis.get(key)) is not None:
+            CACHE_REQUESTS.labels(key, "hit").inc()
             return value.decode(), True
     except RedisError as exc:
         log.warning("Redis недоступний (%s) — працюємо без кешу", exc)
+        CACHE_REQUESTS.labels(key, "error").inc()
         return await produce(), False
 
     lock = _locks.setdefault(key, asyncio.Lock())
     async with lock:
         try:  # поки чекали на lock, значення міг покласти інший запит
             if (value := await redis.get(key)) is not None:
+                CACHE_REQUESTS.labels(key, "hit").inc()
                 return value.decode(), True
         except RedisError:
             return await produce(), False
+        CACHE_REQUESTS.labels(key, "miss").inc()
         value = await produce()
         try:
             await redis.set(key, value, ex=ttl)

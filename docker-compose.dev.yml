@@ -1,0 +1,30 @@
+# Режим розробки з hot-reload (ЛР5, додаткове завдання 2).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# - локальний каталог ./app прокидається в контейнери через bind mount — образ
+#   перезбирати не потрібно, контейнер бачить зміни коду одразу;
+# - uvicorn --reload перезапускає сервер при зміні .py-файлів;
+# - WATCHFILES_FORCE_POLLING: на macOS/Windows (Docker у VM) події зміни файлів
+#   через bind mount можуть не доходити, тому зміни відстежуються опитуванням;
+# - PostgreSQL публікується на localhost:5432 для локальних інструментів (psql, IDE).
+
+x-dev: &dev
+  command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000",
+            "--reload", "--reload-dir", "/srv/app"]
+  volumes:
+    - ./app:/srv/app
+  environment:
+    WATCHFILES_FORCE_POLLING: "true"
+    DEBUG: "true"
+    ENVIRONMENT: dev
+
+services:
+  api-1: *dev
+  api-2: *dev
+  api-3: *dev
+
+  db:
+    networks: [backend, frontend]   # з внутрішньої мережі порт не публікується
+    ports:
+      - "5432:5432"

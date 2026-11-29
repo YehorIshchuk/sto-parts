@@ -1,0 +1,206 @@
+
+[1m========== Підготовка: образ Locust ==========[0m
+sha256:2dad9c544dda63d5a9c1aff11b21be334557ee6a5f89814974f7fa38d28c3c54
+
+[1m========== ЛР6: одна репліка за Nginx (LB_ALGO=single) ==========[0m
+ Container sto-parts-api-1-1 Running
+ Container sto-parts-api-2-1 Running
+ Container sto-parts-redis-1 Running
+ Container sto-parts-nginx-1 Running
+ Container sto-parts-db-1 Running
+ Container sto-parts-api-3-1 Running
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Running
+ Container sto-parts-api-1-1 Running
+ Container sto-parts-api-3-1 Running
+ Container sto-parts-redis-1 Running
+ Container sto-parts-db-1 Running
+ Container sto-parts-nginx-1 Recreate
+ Container sto-parts-nginx-1 Recreated
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-nginx-1 Starting
+ Container sto-parts-nginx-1 Started
+Мережа: sto-parts_frontend; ступені: 100,250,500,750,1000,1250,1500 по 60 с
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /parts/[sku]/availability                                                      93206  1170(1.26%) |    468       0   10001     62 |  222.59        2.79
+GET      /parts/[sku]/movements                                                         43349   480(1.11%) |    457       1   10003     54 |  103.53        1.15
+GET      /reports/low-stock                                                             12249   172(1.40%) |     34       0    1626     14 |   29.25        0.41
+GET      /warehouses/[id]/stock                                                         56822   763(1.34%) |    491       0    9501     81 |  135.70        1.82
+GET      /warehouses/tree                                                               18986   305(1.61%) |     70       0    4799     15 |   45.34        0.73
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    224612  2890(1.29%) |    415       0   10003     34 |  536.42        6.90
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /parts/[sku]/availability                                                              62    290    800   1000   1500   1800   2600   3200   5200   7500  10000  93206
+GET      /parts/[sku]/movements                                                                 54    280    790    960   1500   1800   2500   3100   5000   7000  10000  43349
+GET      /reports/low-stock                                                                     14     18     21     24     59    150    320    480   1400   1600   1600  12249
+GET      /warehouses/[id]/stock                                                                 81    400    840   1000   1500   1900   2600   3200   5200   7600   9500  56822
+GET      /warehouses/tree                                                                       15     19     23     27     88    200    610   1300   4600   4800   4800  18986
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             34    190    700    870   1500   1800   2400   3100   5000   7500  10000 224612
+
+Error report
+# occurrences      Error
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1169               GET /parts/[sku]/availability: LocustBadStatusCode(code=502)
+479                GET /parts/[sku]/movements: LocustBadStatusCode(code=502)
+763                GET /warehouses/[id]/stock: LocustBadStatusCode(code=502)
+172                GET /reports/low-stock: LocustBadStatusCode(code=502)
+305                GET /warehouses/tree: LocustBadStatusCode(code=502)
+1                  GET /parts/[sku]/availability: LocustBadStatusCode(code=504)
+1                  GET /parts/[sku]/movements: LocustBadStatusCode(code=504)
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+## Підсумкова таблиця (основний тест)
+
+| Метрика | Значення |
+|---|---|
+| Тривалість | 418.6 с |
+| Запитів усього | 224612 |
+| RPS середній / піковий (ступінь) | 536.6 / 835.4 |
+| Latency середня | 415.0 мс |
+| Latency min / max | 0.53 / 10003.2 мс |
+| Latency p50 / p95 / p99 | 33.6 / 1760.6 / 3093.9 мс |
+| Error Rate | 1.287% (2890 помилок) |
+| CPU сервера середнє / пік | 30.7% / 55.1% (1.23 / 2.2 з 4 ядер) |
+| RAM сервера середня / пік | 465.3 / 533.3 МБ (9.0% з 5.8 ГБ) |
+
+## За ендпоінтами
+## Виявлені вузькі місця
+
+- Максимальна пропускна здатність — 835.4 RPS при 1000 VUsers (p95 = 581.4 мс).
+- Насичення: з 1250 VUsers пропускна здатність перестає зростати пропорційно кількості користувачів (711.9 RPS замість очікуваних ~1264).
+- Різке зростання затримки: при 750 VUsers p95 = 46.3 мс — у 4 рази більше, ніж при 100 VUsers (11.2 мс).
+- Помилки: з 1500 VUsers частка помилок 7.807%.
+- Ресурси при 1250 VUsers: завантаження CPU машини 47% (1.9 з 4 ядер); найбільший споживач — API (3 репліки) (1.13 ядра), PostgreSQL — 0.45, генератор Locust — 0.22.
+- Найповільніший ендпоінт — «Залишки складу» (/warehouses/[id]/stock): p95 = 1852.4 мс, максимум 9501.6 мс.
+ Container sto-parts-api-3-1 Running
+ Container sto-parts-db-1 Running
+ Container sto-parts-api-1-1 Running
+ Container sto-parts-api-2-1 Running
+ Container sto-parts-redis-1 Running
+ Container sto-parts-nginx-1 Recreate
+ Container sto-parts-nginx-1 Recreated
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-nginx-1 Starting
+ Container sto-parts-nginx-1 Started
+
+[1m========== Порівняльні графіки ==========[0m
+# Порівняння (Locust, профіль ЛР4)
+
+## ЛР7: ДО і ПІСЛЯ оптимізації
+
+| Метрика | ДО (lab7-baseline) | ПІСЛЯ (поточна версія) |
+|---|---|---|
+| Запитів за тест | 180221 | 292807 |
+| RPS середній | 431.0 | 700.1 |
+| RPS піковий (VUsers) | 1037.8 (1500) | 1217.4 (1250) |
+| Latency середня, мс | 749.0 | 84.5 |
+| Latency p50 / p95 / p99, мс | 5.8 / 1708.3 / 20006.2 | 6.0 / 436.9 / 1137.3 |
+| Latency max, мс | 30396.6 | 5186.6 |
+| Error Rate | 98.856% | 0.0% |
+| CPU сервера сер. / пік | 77.6% / 96.3% | 45.8% / 82.8% |
+| RAM сервера пік, МБ | 1544.2 | 671.9 |
+
+| VUsers | ДО (lab7-baseline): RPS / p95 / помилки | ПІСЛЯ (поточна версія): RPS / p95 / помилки |
+|---|---|---|
+| 100 | 48.5 / 5734.2 мс / 63.045% | 100.2 / 9.5 мс / 0.0% |
+| 250 | 49.5 / 20005.7 мс / 82.254% | 250.8 / 5.8 мс / 0.0% |
+| 500 | 185.5 / 20001.0 мс / 97.901% | 494.7 / 15.1 мс / 0.0% |
+| 750 | 372.1 / 10022.1 мс / 99.695% | 743.1 / 75.9 мс / 0.0% |
+| 1000 | 598.9 / 30.3 мс / 99.587% | 999.4 / 25.6 мс / 0.0% |
+| 1250 | 481.3 / 20000.9 мс / 99.711% | 1217.4 / 132.4 мс / 0.0% |
+| 1500 | 1037.8 / 1091.1 мс / 100.0% | 1121.2 / 1125.4 мс / 0.0% |
+
+## ЛР6: одна репліка і три репліки
+
+| Метрика | 1 репліка | 3 репліки (round robin) |
+|---|---|---|
+| Запитів за тест | 224612 | 292807 |
+| RPS середній | 536.6 | 700.1 |
+| RPS піковий (VUsers) | 835.4 (1000) | 1217.4 (1250) |
+| Latency середня, мс | 415.0 | 84.5 |
+| Latency p50 / p95 / p99, мс | 33.6 / 1760.6 / 3093.9 | 6.0 / 436.9 / 1137.3 |
+| Latency max, мс | 10003.2 | 5186.6 |
+| Error Rate | 1.287% | 0.0% |
+| CPU сервера сер. / пік | 30.7% / 55.1% | 45.8% / 82.8% |
+| RAM сервера пік, МБ | 533.3 | 671.9 |
+
+| VUsers | 1 репліка: RPS / p95 / помилки | 3 репліки (round robin): RPS / p95 / помилки |
+|---|---|---|
+| 100 | 101.1 / 11.2 мс / 0.0% | 100.2 / 9.5 мс / 0.0% |
+| 250 | 249.5 / 6.5 мс / 0.0% | 250.8 / 5.8 мс / 0.0% |
+| 500 | 497.7 / 11.4 мс / 0.0% | 494.7 / 15.1 мс / 0.0% |
+| 750 | 742.7 / 46.3 мс / 0.0% | 743.1 / 75.9 мс / 0.0% |
+| 1000 | 835.4 / 581.4 мс / 0.0% | 999.4 / 25.6 мс / 0.0% |
+| 1250 | 711.9 / 1612.6 мс / 0.0% | 1217.4 / 132.4 мс / 0.0% |
+| 1500 | 642.0 / 3249.6 мс / 7.807% | 1121.2 / 1125.4 мс / 0.0% |
+
+
+Готово: docs/lab4/compare/ (summary.json кожного етапу, compare.md, *.png)

@@ -1,0 +1,120 @@
+
+[1m========== 1. Збирання і запуск однією командою: docker compose up --build -d ==========[0m
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-3-1 Starting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-2-1 Starting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Starting
+ Container sto-parts-api-3-1 Started
+ Container sto-parts-api-2-1 Started
+ Container sto-parts-api-1-1 Started
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+API відповідає: http://192.168.64.6
+
+[1m========== 2. Стан контейнерів (docker compose ps) ==========[0m
+SERVICE   IMAGE                STATUS                        PORTS
+api-1     sto-parts-api-1      Up 5 seconds (healthy)        0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+api-2     sto-parts-api-2      Up 6 seconds (healthy)        8000/tcp
+api-3     sto-parts-api-3      Up 6 seconds (healthy)        8000/tcp
+db        postgres:16-alpine   Up About a minute (healthy)   5432/tcp
+nginx     nginx:1.27-alpine    Up About a minute             0.0.0.0:80->80/tcp, [::]:80->80/tcp
+redis     redis:7-alpine       Up About a minute (healthy)   6379/tcp
+
+migrate (одноразовий сервіс міграцій):
+migrate: Exited (0) 6 seconds ago
+
+[1m========== 3. Мережі та ізоляція бази даних ==========[0m
+NAME                 DRIVER    INTERNAL
+sto-parts_backend    bridge    true
+sto-parts_frontend   bridge    false
+  frontend : api-1 api-2 api-3 nginx
+  backend  : api-1 api-2 api-3 db redis
+
+Порт PostgreSQL 5432 на хості 192.168.64.6: закритий — БД недоступна ззовні ✓
+Nginx (лише frontend) -> db:            недоступний — Nginx не бачить БД ✓
+API (frontend + backend) -> db:5432:    доступний ✓
+
+[1m========== 4. Доступність API ==========[0m
+GET /api/v1/health
+{"status":"ok","app":"STO Parts Network","version":"0.1.0","environment":"local","instance_id":"api-1"}
+
+GET /api/v1/health/db
+{"status":"ok","database":"connected","detail":null}
+
+GET /api/v1/whoami
+{"instance_id":"api-3","hostname":"api-3","pid":1,"uptime_s":6.8,"requests_served":3}
+
+GET /api/v1/parts/P-000123/availability?station_id=17&limit=3
+{"sku":"P-000123","part_name":"Салонний фільтр SKF 538","station_id":17,"total_available":556,"locations":[{"warehouse_id":2,"code":"REG-WEST","name":"Регіональний склад Захід","level":"regional","distance":1,"available":25},{"warehouse_id":40,"code":"REG-WEST-ST34","name":"Склад СТО Тернопіль-34","level":"station","distance":2,"available":9},{"
+
+
+[1m========== 5. Міграції Alembic у контейнері ==========[0m
+Лог сервісу migrate:
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  БД вже містить дані — пропускаю.
+
+Поточна версія схеми (alembic_version) і таблиці:
+ alembic_version
+-----------------
+ a5c42f2cf5bc
+(1 row)
+
+      table       | rows
+------------------+------
+ alembic_version  |    0
+ parts            |    0
+ service_stations |    0
+ stock_items      |    0
+ transfer_items   |    0
+ transfers        |    0
+ warehouses       |    0
+(7 rows)
+
+
+[1m========== 6. Збереження даних у Docker Volume (Data Persistence) ==========[0m
+Записано тестовий рядок:
+  id  |     sku      |       name       |          created_at
+------+--------------+------------------+-------------------------------
+ 5002 | LAB5-PERSIST | Перевірка volume | 2026-11-26 22:48:47.225588+00
+(1 row)
+
+-> docker compose down (контейнери видаляються, volume — ні)
+ Network sto-parts_frontend Removing
+ Network sto-parts_frontend Removed
+ Network sto-parts_backend Removed
+
+Контейнерів проєкту після down: 0
+Volume на місці: sto-parts_pgdata (local)
+
+-> docker compose up -d
+ Container sto-parts-nginx-1 Starting
+ Container sto-parts-nginx-1 Started
+Рядок після перестворення контейнерів:
+  id  |     sku      |       name       |          created_at
+------+--------------+------------------+-------------------------------
+ 5002 | LAB5-PERSIST | Перевірка volume | 2026-11-26 22:48:47.225588+00
+(1 row)
+
+(тестовий рядок видалено)
+
+[1m========== 7. Розмір образу: одноетапний vs багатоетапний (multi-stage) ==========[0m
+REPOSITORY:TAG     SIZE
+sto-parts:single   824MB
+sto-parts:multi    356MB
+
+sto-parts:single  gcc: /usr/bin/gcc                 користувач: root
+sto-parts:multi   gcc: відсутній           користувач: app
+
+[1m========== Готово ==========[0m

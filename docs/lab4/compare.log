@@ -1,0 +1,553 @@
+
+[1m========== Підготовка: образ Locust ==========[0m
+sha256:12584ca4cff81b59a982a1671056c9ff210dfd9237583b91be2f3faf4540fcee
+
+[1m========== ЛР7 «ДО»: версія lab7-baseline (без оптимізацій) ==========[0m
+ Container sto-parts-api-2-1 Running
+ Container sto-parts-db-1 Running
+ Container sto-parts-api-3-1 Running
+ Container sto-parts-nginx-1 Running
+ Container sto-parts-api-1-1 Running
+ Container sto-parts-redis-1 Running
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-db-1 Running
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-run-d4b25ef9f8fa Creating
+ Container sto-parts-migrate-run-d4b25ef9f8fa Created
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade a5c42f2cf5bc -> b7dd840701d2, lab7 performance indexes
+ Container sto-parts-nginx-1 Stopping
+ Container sto-parts-nginx-1 Stopped
+ Container sto-parts-nginx-1 Removing
+ Container sto-parts-nginx-1 Removed
+ Container sto-parts-api-1-1 Stopping
+ Container sto-parts-api-3-1 Stopping
+ Container sto-parts-api-2-1 Stopping
+ Container sto-parts-api-3-1 Stopped
+ Container sto-parts-api-3-1 Removing
+ Container sto-parts-api-1-1 Stopped
+ Container sto-parts-api-1-1 Removing
+ Container sto-parts-api-3-1 Removed
+ Container sto-parts-api-1-1 Removed
+ Container sto-parts-api-2-1 Stopped
+ Container sto-parts-api-2-1 Removing
+ Container sto-parts-api-2-1 Removed
+ Container sto-parts-redis-1 Stopping
+ Container sto-parts-migrate-1 Stopping
+ Container sto-parts-migrate-1 Stopped
+ Container sto-parts-migrate-1 Removing
+ Container sto-parts-migrate-1 Removed
+ Container sto-parts-db-1 Stopping
+ Container sto-parts-db-1 Stopped
+ Container sto-parts-db-1 Removing
+ Container sto-parts-db-1 Removed
+ Container sto-parts-redis-1 Stopped
+ Container sto-parts-redis-1 Removing
+ Container sto-parts-redis-1 Removed
+ Network sto-parts_backend Removing
+ Network sto-parts_frontend Removing
+ Network sto-parts_backend Removed
+ Network sto-parts_frontend Removed
+ Image sto-parts-migrate Building
+ Image sto-parts-api-1 Building
+ Image sto-parts-api-2 Building
+ Image sto-parts-api-3 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.87kB done
+#1 DONE 0.0s
+
+#2 [api-2 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 388B 0.0s done
+#2 DONE 0.0s
+
+#3 [api-3 internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.3s
+
+#4 [api-3 internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [api-3 internal] load build context
+#5 transferring context: 96.92kB 0.0s done
+#5 DONE 0.0s
+
+#6 [api-2 1/8] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#6 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#6 DONE 0.0s
+
+#7 [api-2 6/8] COPY migrations ./migrations
+#7 CACHED
+
+#8 [api-2 2/8] WORKDIR /srv
+#8 CACHED
+
+#9 [api-2 3/8] COPY requirements.txt .
+#9 CACHED
+
+#10 [api-2 5/8] COPY alembic.ini .
+#10 CACHED
+
+#11 [api-2 4/8] RUN pip install -r requirements.txt
+#11 CACHED
+
+#12 [api-2 7/8] COPY app ./app
+#12 CACHED
+
+#13 [api-2 8/8] COPY scripts ./scripts
+#13 CACHED
+
+#14 [migrate] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:751dce0ed05b424095070498b54b2176a1e8a6bd975aa6c032988b8f06d2ed45 done
+#14 exporting config sha256:252dbc85533a74e4fb3e7bb0e048b9fbb966361b1160d661d1c6fce765de3970 done
+#14 exporting attestation manifest sha256:50cdc8db239c36028ef753047f5bb331068cf5359e33752abef4754c816264e7
+#14 exporting attestation manifest sha256:50cdc8db239c36028ef753047f5bb331068cf5359e33752abef4754c816264e7 0.0s done
+#14 exporting manifest list sha256:2da1f43ee7bb0382d65f5f5f0a35e7fcf128a592098d1c60c3db225af934bfc9 0.0s done
+#14 naming to docker.io/library/sto-parts-migrate:latest done
+#14 unpacking to docker.io/library/sto-parts-migrate:latest
+#14 unpacking to docker.io/library/sto-parts-migrate:latest 1.0s done
+#14 DONE 1.1s
+
+#15 [api-2] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:1e0d06687afba95e9bd10e2f13a0fe35eaa09fc48fcea8f96728e2529cf9e710 done
+#15 exporting config sha256:6fd968f5fb06317a56722c0f8a235c9198d93f7d7f7e50b53652c0c17a0c4cfc done
+#15 exporting attestation manifest sha256:20f1d971ca1ce734ac39acb5ba8bf4c399b7f124b5096047101a259d319f1a51 0.0s done
+#15 exporting manifest list sha256:f08ed6af05fd21e89206fa47e6677eac7a8bdbc11a50d814fbd8c01b4ea90fef 0.0s done
+#15 naming to docker.io/library/sto-parts-api-2:latest done
+#15 unpacking to docker.io/library/sto-parts-api-2:latest 1.0s done
+#15 DONE 1.0s
+
+#16 [api-3] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:8ae97c0706c936bc99d7822a688e687e286a00049ec77240e1c8c08f31c3d30f done
+#16 exporting config sha256:f1f8e8631db19d27f99d86b4ba6ea4257d6f93aed9d3e94b20f37fc9f5c47936 done
+#16 exporting attestation manifest sha256:4e232e213d2af7470e4b9098bc259309ff831e4b9145c108495f47308417cfc1 0.0s done
+#16 exporting manifest list sha256:cf19a08589d677d1790e12580b9ecd6825322f168fbd03f925f597ce082801b4 0.0s done
+#16 naming to docker.io/library/sto-parts-api-3:latest done
+#16 unpacking to docker.io/library/sto-parts-api-3:latest 1.0s done
+#16 DONE 1.1s
+
+#17 [api-1] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:b5490ab8afbadf8d8408db3ba487cb8c1ec07537faa514c2a9baeb4c0f3e54b8 done
+#17 exporting config sha256:1779fa7d09239e6f6a13cefc3da57d73c1c7f70f25d45af078a5ab1c4df24d76 done
+#17 exporting attestation manifest sha256:bf4fd9357170be511cbdc66c358642591d15694d67d701e6ec4929b237f19190 0.0s done
+#17 exporting manifest list sha256:24a333f2a51312824819744c3a73b3727194b0d4777dccd71c892139c0de83a2 0.0s done
+#17 naming to docker.io/library/sto-parts-api-1:latest done
+#17 unpacking to docker.io/library/sto-parts-api-1:latest 1.0s done
+#17 DONE 1.1s
+
+#18 [api-2] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [api-1] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [api-3] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [migrate] resolving provenance for metadata file
+#21 DONE 0.0s
+ Image sto-parts-migrate Built
+ Image sto-parts-api-1 Built
+ Image sto-parts-api-2 Built
+ Image sto-parts-api-3 Built
+ Network sto-parts_default Creating
+ Network sto-parts_default Creating
+ Network sto-parts_default Created
+ Network sto-parts_default Created
+ Container sto-parts-db-1 Creating
+ Container sto-parts-db-1 Created
+ Container sto-parts-migrate-1 Creating
+ Container sto-parts-migrate-1 Created
+ Container sto-parts-api-3-1 Creating
+ Container sto-parts-api-1-1 Creating
+ Container sto-parts-api-2-1 Creating
+ Container sto-parts-api-2-1 Created
+ Container sto-parts-api-1-1 Created
+ Container sto-parts-api-3-1 Created
+ Container sto-parts-nginx-1 Creating
+ Container sto-parts-nginx-1 Created
+ Container sto-parts-db-1 Starting
+ Container sto-parts-db-1 Started
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Starting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-2-1 Starting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-3-1 Starting
+ Container sto-parts-api-1-1 Started
+ Container sto-parts-api-2-1 Started
+ Container sto-parts-api-3-1 Started
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-nginx-1 Starting
+ Container sto-parts-nginx-1 Started
+Мережа: sto-parts_default; ступені: 100,250,500,750,1000,1250,1500 по 60 с
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /parts/[sku]/availability                                                      76734 75691(98.64%) |    724       0   30363      6 |  183.12      180.63
+GET      /parts/[sku]/movements                                                         35730 35254(98.67%) |    744       0   30396      6 |   85.27       84.13
+GET      /reports/low-stock                                                              9051 8976(99.17%) |    788       0   30052      6 |   21.60       21.42
+GET      /warehouses/[id]/stock                                                         44777 44468(99.31%) |    791       0   30066      6 |  106.86      106.12
+GET      /warehouses/tree                                                               13929 13770(98.86%) |    735       0   30011      7 |   33.24       32.86
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    180221 178159(98.86%) |    748       0   30396      6 |  430.08      425.16
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /parts/[sku]/availability                                                               6     34     85    150    460   1600  12000  20000  20000  30000  30000  76734
+GET      /parts/[sku]/movements                                                                  6     35     87    150    450   1900  16000  20000  20000  30000  30000  35730
+GET      /reports/low-stock                                                                      6     32     80    140    460   1800  20000  20000  20000  30000  30000   9051
+GET      /warehouses/[id]/stock                                                                  6     34     85    150    460   1900  20000  20000  30000  30000  30000  44777
+GET      /warehouses/tree                                                                        7     38     87    150    450   1500  17000  20000  20000  30000  30000  13929
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              6     34     85    150    460   1700  18000  20000  20000  30000  30000 180221
+
+Error report
+# occurrences      Error
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+44400              GET /warehouses/[id]/stock: LocustBadStatusCode(code=502)
+75644              GET /parts/[sku]/availability: LocustBadStatusCode(code=502)
+35230              GET /parts/[sku]/movements: LocustBadStatusCode(code=502)
+13765              GET /warehouses/tree: LocustBadStatusCode(code=502)
+8970               GET /reports/low-stock: LocustBadStatusCode(code=502)
+68                 GET /warehouses/[id]/stock: LocustBadStatusCode(code=504)
+24                 GET /parts/[sku]/movements: LocustBadStatusCode(code=504)
+47                 GET /parts/[sku]/availability: LocustBadStatusCode(code=504)
+5                  GET /warehouses/tree: LocustBadStatusCode(code=504)
+6                  GET /reports/low-stock: LocustBadStatusCode(code=504)
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+## Підсумкова таблиця (основний тест)
+
+| Метрика | Значення |
+|---|---|
+| Тривалість | 418.2 с |
+| Запитів усього | 180221 |
+| RPS середній / піковий (ступінь) | 431.0 / 1037.8 |
+| Latency середня | 749.0 мс |
+| Latency min / max | 0.13 / 30396.6 мс |
+| Latency p50 / p95 / p99 | 5.8 / 1708.3 / 20006.2 мс |
+| Error Rate | 98.856% (178159 помилок) |
+| CPU сервера середнє / пік | 77.6% / 96.3% (3.1 / 3.85 з 4 ядер) |
+| RAM сервера середня / пік | 1322.2 / 1544.2 МБ (26.1% з 5.8 ГБ) |
+
+## За ендпоінтами
+## Виявлені вузькі місця
+
+- Максимальна пропускна здатність — 1037.8 RPS при 1500 VUsers (p95 = 1091.1 мс).
+- Насичення: з 250 VUsers пропускна здатність перестає зростати пропорційно кількості користувачів (49.5 RPS замість очікуваних ~121).
+- Різке зростання затримки: при 250 VUsers p95 = 20005.7 мс — у 3 рази більше, ніж при 100 VUsers (5734.2 мс).
+- Помилки: з 100 VUsers частка помилок 63.045%.
+- Ресурси при 250 VUsers: завантаження CPU машини 85% (3.4 з 4 ядер); найбільший споживач — API (3 репліки) (2.86 ядра), PostgreSQL — 0.50, генератор Locust — 0.03.
+- Найповільніший ендпоінт — «Історія переміщень» (/parts/[sku]/movements): p95 = 1931.2 мс, максимум 30396.6 мс.
+
+[1m========== Повернення до поточної версії ==========[0m
+ Image sto-parts-api-2 Building
+ Image sto-parts-api-3 Building
+ Image sto-parts-migrate Building
+ Image sto-parts-api-1 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.92kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.28kB 0.0s done
+#2 DONE 0.0s
+
+#3 [api-2] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.1s
+
+#4 [api-2] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [migrate internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.5s
+
+#6 [api-1 internal] load .dockerignore
+#6 transferring context: 895B done
+#6 DONE 0.0s
+
+#7 [api-1 internal] load build context
+#7 transferring context: 9.34kB done
+#7 DONE 0.0s
+
+#8 [migrate builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#8 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#8 DONE 0.0s
+
+#9 [api-2 runtime 3/8] WORKDIR /srv
+#9 CACHED
+
+#10 [api-2 runtime 2/8] RUN groupadd --system app && useradd --system --gid app --home-dir /srv --no-create-home app
+#10 CACHED
+
+#11 [api-2 runtime 6/8] COPY --chown=app:app migrations ./migrations
+#11 CACHED
+
+#12 [api-2 runtime 4/8] COPY --from=builder /opt/venv /opt/venv
+#12 CACHED
+
+#13 [api-2 builder 3/5] WORKDIR /build
+#13 CACHED
+
+#14 [api-2 builder 4/5] COPY requirements.txt .
+#14 CACHED
+
+#15 [api-2 builder 5/5] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install --upgrade pip     && /opt/venv/bin/pip install -r requirements.txt
+#15 CACHED
+
+#16 [api-2 runtime 5/8] COPY --chown=app:app alembic.ini ./
+#16 CACHED
+
+#17 [api-2 builder 2/5] RUN apt-get update     && apt-get install -y --no-install-recommends build-essential libpq-dev     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [api-2 runtime 7/8] COPY --chown=app:app app ./app
+#18 CACHED
+
+#13 [api-1 builder 3/5] WORKDIR /build
+#13 CACHED
+
+#14 [api-1 builder 4/5] COPY requirements.txt .
+#14 CACHED
+
+#11 [api-1 runtime 6/8] COPY --chown=app:app migrations ./migrations
+#11 CACHED
+
+#17 [api-1 builder 2/5] RUN apt-get update     && apt-get install -y --no-install-recommends build-essential libpq-dev     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#9 [api-1 runtime 3/8] WORKDIR /srv
+#9 CACHED
+
+#15 [api-1 builder 5/5] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install --upgrade pip     && /opt/venv/bin/pip install -r requirements.txt
+#15 CACHED
+
+#16 [api-1 runtime 5/8] COPY --chown=app:app alembic.ini ./
+#16 CACHED
+
+#12 [api-1 runtime 4/8] COPY --from=builder /opt/venv /opt/venv
+#12 CACHED
+
+#10 [api-1 runtime 2/8] RUN groupadd --system app && useradd --system --gid app --home-dir /srv --no-create-home app
+#10 CACHED
+
+#19 [api-3 runtime 8/8] COPY --chown=app:app scripts ./scripts
+#19 DONE 0.0s
+
+#20 [migrate] exporting to image
+#20 exporting layers 0.0s done
+#20 exporting manifest sha256:212142f0a6caa5c1fba335d78d9c16e4610affb3434020666d10d53f1d81e3b6 done
+#20 exporting config sha256:908c9004222ce2c29b9763bcf1fbf6e7da8f54280223deb24d16dafce59ae3d1 0.0s done
+#20 exporting attestation manifest sha256:d15a55a43d52a87a47644482e6b5042338c809177ce08f0c7d366f4f01ad0155 0.0s done
+#20 exporting manifest list sha256:56074b444da5661dd4c70100b7d915a19ea4427a22daee763a6dc37e1eadbdbd
+#20 exporting manifest list sha256:56074b444da5661dd4c70100b7d915a19ea4427a22daee763a6dc37e1eadbdbd 0.0s done
+#20 naming to docker.io/library/sto-parts-migrate:latest done
+#20 unpacking to docker.io/library/sto-parts-migrate:latest 0.0s done
+#20 DONE 0.1s
+
+#21 [api-2] exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:18f1c83605f5194ded1801de8c9d45b14f6184cfdc48f722c22fcae261acc4b5 0.0s done
+#21 exporting config sha256:05d02953ecae2a7fc2f1a28b9b9ccced703921b5ffa1337d37c8e57354088703 0.0s done
+#21 exporting attestation manifest sha256:d8d02c15b7a4ac0f47d58270a2d2e74d27ccc00099e40a021a27aacaa1dc3ee4 0.0s done
+#21 exporting manifest list sha256:f9709e5cf0b73e4c2976d2defb474bddabb1edc79f39cd07f673199fbae3e903 0.0s done
+#21 naming to docker.io/library/sto-parts-api-2:latest done
+#21 unpacking to docker.io/library/sto-parts-api-2:latest 0.0s done
+#21 DONE 0.1s
+
+#22 [api-1] exporting to image
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:f847823e3fe2df0b46d0577c8cd3cc223816302ef57342d2ff4e0272a0a23ab5 0.0s done
+#22 exporting config sha256:ca40e2732b16c834f8d070fb128c2608346ba763c6a2569ad199be1bf49a152e 0.0s done
+#22 exporting attestation manifest sha256:cee1063281d06a2a4d69a9898d771b9ed49a9cadfe73a576823089618b9bce07 0.0s done
+#22 exporting manifest list sha256:4fded2ea86078a649ec37522933715e6569798fea3a1b7dff3ee4edae8675255 0.0s done
+#22 naming to docker.io/library/sto-parts-api-1:latest done
+#22 unpacking to docker.io/library/sto-parts-api-1:latest 0.0s done
+#22 DONE 0.1s
+
+#23 [api-3] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:3b20483a18672f0aebe4571559061440a3f578be1ccd00905ee30e751bed82ee 0.0s done
+#23 exporting config sha256:07b0d1fd14c656ab4a82ef86997dbed4ecaaa9c9870b6c5b987564af5ab6d655 0.0s done
+#23 exporting attestation manifest sha256:322fc1d1d6aa9630a30d4a5c1fbf3e6a79540bf52638a73d13bda273e05ca190 0.0s done
+#23 exporting manifest list sha256:3901a680d757f72d1bc55a6fad6133bb6e8be34b3eb09c780da688a01ae84706 0.0s done
+#23 naming to docker.io/library/sto-parts-api-3:latest done
+#23 unpacking to docker.io/library/sto-parts-api-3:latest 0.0s done
+#23 DONE 0.1s
+
+#24 [migrate] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#25 [api-2] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#26 [api-1] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [api-3] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image sto-parts-api-1 Built
+ Image sto-parts-api-2 Built
+ Image sto-parts-migrate Built
+ Image sto-parts-api-3 Built
+ Network sto-parts_backend Creating
+ Network sto-parts_frontend Creating
+ Network sto-parts_frontend Creating
+ Network sto-parts_backend Creating
+ Network sto-parts_frontend Created
+ Network sto-parts_frontend Created
+ Network sto-parts_backend Created
+ Network sto-parts_backend Created
+ Container sto-parts-db-1 Creating
+ Container sto-parts-redis-1 Creating
+ Container sto-parts-redis-1 Created
+ Container sto-parts-db-1 Created
+ Container sto-parts-migrate-1 Creating
+ Container sto-parts-migrate-1 Created
+ Container sto-parts-api-1-1 Creating
+ Container sto-parts-api-2-1 Creating
+ Container sto-parts-api-3-1 Creating
+ Container sto-parts-api-1-1 Created
+ Container sto-parts-api-2-1 Created
+ Container sto-parts-api-3-1 Created
+ Container sto-parts-nginx-1 Creating
+ Container sto-parts-nginx-1 Created
+ Container sto-parts-db-1 Starting
+ Container sto-parts-redis-1 Starting
+ Container sto-parts-db-1 Started
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-redis-1 Started
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-2-1 Starting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-1-1 Starting
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-3-1 Starting
+ Container sto-parts-api-2-1 Started
+ Container sto-parts-api-1-1 Started
+ Container sto-parts-api-3-1 Started
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-nginx-1 Starting
+ Container sto-parts-nginx-1 Started
+
+[1m========== ЛР6: одна репліка за Nginx (LB_ALGO=single) ==========[0m
+ Container sto-parts-nginx-1 Running
+ Container sto-parts-api-2-1 Running
+ Container sto-parts-db-1 Running
+ Container sto-parts-redis-1 Running
+ Container sto-parts-api-3-1 Running
+ Container sto-parts-api-1-1 Running
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-api-1-1 Running
+ Container sto-parts-api-2-1 Running
+ Container sto-parts-api-3-1 Running
+ Container sto-parts-db-1 Running
+ Container sto-parts-redis-1 Running
+ Container sto-parts-nginx-1 Recreate
+ Container sto-parts-nginx-1 Recreated
+ Container sto-parts-db-1 Waiting
+ Container sto-parts-db-1 Healthy
+ Container sto-parts-migrate-1 Starting
+ Container sto-parts-migrate-1 Started
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Waiting
+ Container sto-parts-migrate-1 Waiting
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-redis-1 Healthy
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-migrate-1 Exited
+ Container sto-parts-api-2-1 Waiting
+ Container sto-parts-api-3-1 Waiting
+ Container sto-parts-api-1-1 Waiting
+ Container sto-parts-api-3-1 Healthy
+ Container sto-parts-api-1-1 Healthy
+ Container sto-parts-api-2-1 Healthy
+ Container sto-parts-nginx-1 Starting
+ Container sto-parts-nginx-1 Started
+Мережа: sto-parts_frontend; ступені: 100,250,500,750,1000,1250,1500 по 60 с
+time="2026-11-27T02:32:29+02:00" level=error msg="error waiting for container: unexpected EOF"
+Cannot connect to the Docker daemon at unix:///Users/yehorishchuk/.colima/default/docker.sock. Is the docker daemon running?
+Cannot connect to the Docker daemon at unix:///Users/yehorishchuk/.colima/default/docker.sock. Is the docker daemon running?

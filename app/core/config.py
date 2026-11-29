@@ -54,6 +54,11 @@ class Settings(BaseSettings):
     cache_ttl_tree_s: int = 30  # дерево складів (дашборд логіста)
     cache_ttl_report_s: int = 60  # звіт про дефіцит (аналітика)
 
+    # --- Вхід користувачів (JWT) ---
+    # У продакшені секрет обов'язково задається через .env / змінну оточення.
+    jwt_secret: str = "dev-only-change-me"
+    jwt_ttl_min: int = 60
+
     # Дозволяє повністю перевизначити рядок підключення (наприклад, для тестів).
     database_url_override: str | None = Field(default=None, alias="DATABASE_URL")
 
