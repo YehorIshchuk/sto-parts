@@ -1,3 +1,5 @@
+import sys
+
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import async_sessionmaker
@@ -73,5 +75,8 @@ async def test_metrics_endpoint(client: AsyncClient):
     assert 'http_requests_total{method="GET",route="/api/v1/health",status="200"}' in body
     assert "http_request_duration_seconds_bucket" in body
     assert "db_pool_checked_out" in body
-    assert "process_resident_memory_bytes" in body
+    if sys.platform.startswith("linux"):
+        # Метрики процесу prometheus_client читає з /proc — вони є лише в Linux
+        # (Docker, GitHub Actions); на macOS їх немає.
+        assert "process_resident_memory_bytes" in body
     assert 'route="/metrics"' not in body  # опитування Prometheus не рахується
